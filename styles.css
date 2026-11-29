@@ -1331,6 +1331,80 @@ html[data-lang="en"] .ex-zh, html[data-lang="en"] .trans-btn { display: none; }
 }
 .collins-zh { font-weight: 500; color: var(--text); }
 .collins-en { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
+
+/* Consolidated Definitions (Consolidation #2) */
+.def-group { margin-top: 2px; }
+.def-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
+.pos-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft, rgba(196, 120, 44, .1));
+  border: 1px solid var(--accent-line, rgba(196, 120, 44, .25));
+  border-radius: 4px;
+  padding: 1px 6px;
+  line-height: 1.4;
+}
+.def-head .def-line { margin-top: 0; font-size: 16px; font-weight: 500; }
+.def-rest { margin-top: 8px; padding-left: 2px; }
+.def-subhead { font-size: 12px; color: var(--sub); font-weight: 600; margin-bottom: 4px; }
+.def-xr { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 14px; }
+.def-xr-tag { font-size: 12px; color: var(--accent); font-weight: 600; }
+.def-en-wrap { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
+.def-en-tag { display: inline-block; font-size: 11.5px; font-family: var(--font-mono); color: var(--sub); margin-bottom: 4px; }
+.def-en-body { font-size: 14px; line-height: 1.65; color: var(--text); }
+.def-en-wrap summary { cursor: pointer; font-size: 12.5px; color: var(--accent); user-select: none; }
+
+/* Consolidated Study Tips & Verb Patterns (Consolidation #3) */
+.tips-group { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.tip-row { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; line-height: 1.65; }
+.tip-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-2, rgba(0, 0, 0, .04));
+  border: 1px solid var(--border);
+  color: var(--sub);
+}
+.tip-body { flex: 1; color: var(--text); }
+.ff-vpat { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.vpat-row { font-size: 12.5px; line-height: 1.6; color: var(--sub); }
+
+/* Consolidated Morphology Logic & Etymology Chain (Consolidation #4) */
+.morph-logic {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.morph-logic-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft, rgba(196, 120, 44, .1));
+  border: 1px solid var(--accent-line, rgba(196, 120, 44, .25));
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.morph-logic-body { flex: 1; min-width: 220px; }
+.etym-chain-sub {
+  margin-top: 4px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line-2);
+}
+
 .miss { color: var(--sub); font-size: 14.5px; line-height: 1.8; }
 
 /* Paragraph Reading Mode */

@@ -7000,6 +7000,23 @@ function spellVaccineBlock(w, chain) {
     `<b>${split}</b><br>` +
     `<span style="color:var(--sub);font-size:13px">${expl}</span></div>`;
 }
+function wordTipsHTML(w, chain) {
+  const parts = [normanBlock(w), suffixLoreBlock(w, chain), vowelBlock(w), spellVaccineBlock(w, chain)].filter(Boolean);
+  if (!parts.length) return '';
+  // 将多个分散贴士收拢到同一块，每条保留原本的小标题标签作为行首胶囊
+  const rows = parts.map(p => {
+    const m = p.match(/^<div class="meaning"><div class="label">([^<]+)<\/div>([\s\S]*)<\/div>$/);
+    if (!m) return p;
+    return `<div class="tip-row"><span class="tip-tag">${m[1]}</span><div class="tip-body">${m[2]}</div></div>`;
+  }).join('');
+  return `<div class="meaning tips-group"><div class="label">${EN_MODE() ? 'Memory &amp; Spelling Notes' : '记忆与构词规律'}</div>${rows}</div>`;
+}
+function verbPatternRows(w) {
+  const ps = verbPatterns(w);
+  if (!ps.length) return '';
+  return ps.slice(0, 2).map(([lab, eg]) =>
+    `<div class="vpat-row"><b>${escapeHtml(lab)}</b> <span>${escapeHtml(eg)}</span></div>`).join('');
+}
 function normanBlock(w) {
   const g = normanOf(w);
   const tri = tricolonOf(w);
@@ -22657,6 +22674,7 @@ function wordGuideHTML(r) {
   const col = own(COLLINS, hw) ? COLLINS[hw] : null;
   const gram = (col && Array.isArray(col.g)) ? col.g : [];
   const senses = (col && Array.isArray(col.s)) ? col.s : [];
+  const vpHTML = verbPatternRows(hw);
   const tips = (col && Array.isArray(col.t)) ? col.t : [];
   const finePos = [];
   for (const s of senses) {
@@ -22758,7 +22776,7 @@ function wordGuideHTML(r) {
     const arr = posBuckets.get(p);
     if (arr.length < 4) arr.push(cw);
   }
-  const posTagsHTML = POS_ORDER.filter(p => posBuckets.has(p)).map(p => {
+  let posTagsHTML = POS_ORDER.filter(p => posBuckets.has(p)).map(p => {
     const lblMap = en
       ? { 'v.': 'v.', 'n.': 'n.', 'adj.': 'adj.', 'adv.': 'adv.' }
       : { 'v.': '动', 'n.': '名', 'adj.': '形', 'adv.': '副' };
@@ -22766,8 +22784,13 @@ function wordGuideHTML(r) {
       posBuckets.get(p).map(x => `<span class="cog" data-w="${escapeHtml(x)}">${escapeHtml(x)}</span>`).join('') +
       `</span>`;
   }).join('');
+  if (!posTagsHTML && famCands.length) {
+    posTagsHTML = `<span class="pos-grp"><i>${en ? 'rel.' : '衍生'}</i>` +
+      famCands.slice(0, 8).map(x => `<span class="cog" data-w="${escapeHtml(x)}">${escapeHtml(x)}</span>`).join('') +
+      `</span>`;
+  }
 
-  if (!finePos.length && !gram.length && !infItems.length && !posTagsHTML && !senses.length && !tips.length) return '';
+  if (!finePos.length && !gram.length && !infItems.length && !posTagsHTML && !vpHTML && !senses.length && !tips.length) return '';
 
   let out = `<div class="meaning forms-fam-box collins-box"><div class="label">${en ? 'Grammar, Forms &amp; Family' : '词形、语法与词性家族'}</div>`;
   if (finePos.length || gram.length || infItems.length) {
@@ -22777,6 +22800,7 @@ function wordGuideHTML(r) {
     if (infItems.length) out += infItems.join('');
     out += `</div>`;
   }
+  if (vpHTML) out += `<div class="ff-vpat">${vpHTML}</div>`;
   if (posTagsHTML) out += `<div class="ff-row">${posTagsHTML}</div>`;
   if (tips.length) {
     tips.forEach(t => { out += `<div class="collins-tip">💡 ${escapeHtml(t)}</div>`; });
@@ -23197,8 +23221,45 @@ const LABEL_ICON = [
   ['词根词缀分解', '🧩'], ['词源演变链', '🧬'], ['词源(Etymonline)', '🏛'], ['词源', '🏛'],
   ['例句', '✍️'], ['同源 / 同根词', '🌿'], ['同根词', '🌿'], ['近义词 / 反义词', '🔁'],
   ['参见', '↪'], ['构成逻辑', '🧠'], ['后缀溯源', '🧾'], ['动词句型', '🧱'], ['诺曼双轨', '⚔'],
-  ['词光', '📖'], ['词形、语法与词性家族', '🔄'],
+  ['词光', '📖'], ['词形、语法与词性家族', '🔄'], ['记忆与构词规律', '💡'],
 ];
+function defGroupHTML({ pos, zh, senses, xr, enDef, enLines, foldEn }) {
+  const enMode = EN_MODE();
+  const hasZh = !!(zh && !(enMode && enDef));
+  const hasSenses = Array.isArray(senses) && senses.length > 1;
+  const hasEn = !!(enDef || (Array.isArray(enLines) && enLines.length));
+  if (!pos && !hasZh && !hasSenses && !xr && !hasEn) return '';
+
+  let h = `<div class="meaning def-group"><div class="label">释义</div>`;
+  if (pos || hasZh) {
+    h += `<div class="def-head">`;
+    if (pos) h += `<span class="pos-pill">${escapeHtml(pos)}</span>`;
+    if (hasZh) h += `<span class="def-main">${escapeHtml(zh).replace(/\n/g, '<br>')}</span>`;
+    h += `</div>`;
+  }
+  if (hasSenses) {
+    const rest = senses.slice(1, 7);
+    h += `<div class="def-rest"><div class="def-subhead">${enMode ? `Other senses (${senses.length} total)` : `其它义项（共 ${senses.length} 个）`}</div>` +
+      rest.map((s, i) => `<div class="def-line"><span class="sx-num">${i + 2}.</span>` +
+        escapeHtml(enMode ? (s.en || s.zh || '') : (s.zh || s.en || '')) + `</div>`).join('') +
+      (senses.length > 7 ? `<div class="def-line sx-more">…还有 ${senses.length - 7} 个义项</div>` : '') +
+      `</div>`;
+  }
+  if (xr) {
+    const xh = xrBlock(xr);
+    if (xh) h += xh.replace(/^<div class="meaning"><div class="label">参见<\/div>/, '<div class="def-xr"><span class="def-xr-tag">' + (enMode ? 'See' : '参见') + '</span>').replace(/<\/div>$/, '</div>');
+  }
+  if (enLines && enLines.length) {
+    const dline = ln => `<div class="ex-en def-line"><span class="ex-en-txt">${ln}</span>` +
+      `<button class="tts-btn ex-tts" data-text="${escapeHtml(ln).replace(/"/g, '&quot;')}" title="朗读这条释义" aria-label="朗读这条释义">${uiIcon('speaker')}</button></div>`;
+    const body = foldEn ? foldableHTML(enLines.map(dline).join(''), enLines.join(' ').length) : enLines.map(dline).join('');
+    h += `<div class="def-en-wrap"><span class="def-en-tag">${enMode ? 'EN' : '英释'}</span><div class="def-en-body">${body}</div></div>`;
+  } else if (enDef) {
+    h += `<div class="def-en-wrap"><span class="def-en-tag">${enMode ? 'EN' : '英释'}</span><div class="def-en-body"><div class="ex-en def-line"><span class="ex-en-txt">${escapeHtml(enDef)}</span>` +
+      `<button class="tts-btn ex-tts" data-text="${escapeHtml(enDef).replace(/"/g, '&quot;')}" title="朗读这条释义" aria-label="朗读这条释义">${uiIcon('speaker')}</button></div></div></div>`;
+  }
+  return h + `</div>`;
+}
 function decorateCard(html, r) {
   let out = String(html == null ? '' : html);
   /* 词头行的两个胶囊按钮（深度讲解 / 收藏）挪到第二行（2026-10-05，用户反馈）：
@@ -23243,6 +23304,23 @@ function decorateCard(html, r) {
       out = out.slice(0, wlStart) + wl + out.slice(wlClose + 6);
     }
   }
+  const balancedDivEnd = (htmlStr, openIdx) => {
+    let depth = 0, i = openIdx;
+    while (i < htmlStr.length) {
+      const nextOpen = htmlStr.indexOf('<div', i);
+      const nextClose = htmlStr.indexOf('</div>', i);
+      if (nextClose < 0) return -1;
+      if (nextOpen >= 0 && nextOpen < nextClose) {
+        depth++;
+        i = nextOpen + 4;
+      } else {
+        depth--;
+        i = nextClose + 6;
+        if (depth === 0) return i;
+      }
+    }
+    return -1;
+  };
   const insertBeforeFirst = (htmlStr, block, markers) => {
     if (!block) return htmlStr;
     let best = -1;
@@ -23253,8 +23331,35 @@ function decorateCard(html, r) {
     const ins = best >= 0 ? best : htmlStr.lastIndexOf('</div>');
     return ins >= 0 ? htmlStr.slice(0, ins) + block + htmlStr.slice(ins) : htmlStr;
   };
+  // Consolidation #1: wordGuideHTML 已含按词性分组的家族词时，去掉底部重复的「派生词族」
+  const wg = wordGuideHTML(r);
+  if (wg && wg.indexOf('pos-grp') >= 0) {
+    const famMarker = '<div class="meaning"><div class="label" title="OEWN / UniMorph 派生关系">';
+    const fIdx = out.indexOf(famMarker);
+    if (fIdx >= 0) {
+      const fEnd = balancedDivEnd(out, fIdx);
+      if (fEnd > fIdx) out = out.slice(0, fIdx) + out.slice(fEnd);
+    }
+  }
+  // Consolidation #4b: 合并「词源演变链」与「词源 / 词源(Etymonline)」
+  const chainM = /<div class="meaning"><div class="label"(?:[^>]*)>(?:<span class="sec-ico">[^<]*<\/span>)?\s*词源演变链<\/div>/.exec(out);
+  const etymRe = /<div class="meaning"><div class="label"(?:[^>]*)>(?:<span class="sec-ico">[^<]*<\/span>)?\s*词源(?:\([^<]*\))?<\/div>/;
+  if (chainM && etymRe.test(out)) {
+    const cEnd = balancedDivEnd(out, chainM.index);
+    if (cEnd > chainM.index) {
+      const chainInner = out.slice(chainM.index + chainM[0].length, cEnd - 6).trim();
+      if (chainInner) {
+        const withoutChain = out.slice(0, chainM.index) + out.slice(cEnd);
+        const etymM = etymRe.exec(withoutChain);
+        if (etymM) {
+          const insAt = etymM.index + etymM[0].length;
+          out = withoutChain.slice(0, insAt) + `<div class="etym-chain-sub">${chainInner}</div>` + withoutChain.slice(insAt);
+        }
+      }
+    }
+  }
   // 词形、语法与词性家族（合并词形屈折/词性家族 + 柯林斯语法搭配/整句双解）放在例句之前
-  out = insertBeforeFirst(out, wordGuideHTML(r), [
+  out = insertBeforeFirst(out, wg, [
     '<div class="meaning"><div class="label">例句',
     '<div class="rel-wrap">',
     '<div class="atlas-box"'
@@ -23447,11 +23552,6 @@ function cardHTMLRaw(r) {
       </div>`;
     // 音标 + 重音合成一块（重音是读法的一部分，见 pronBlockHTML）
     html += pronBlockHTML(e.pron ? ipaNorm(e.pron) : '', r.word);
-    html += normanBlock(r.word);
-    html += suffixLoreBlock(r.word, e.chain);
-    html += vowelBlock(r.word);
-    html += verbPatternBlock(r.word);
-    html += spellVaccineBlock(r.word, e.chain);
     // 释义：英文模式优先取牛津 def_en / 全量词典 d（数据层本身就有英文）
     if (EN_MODE()) {
       const ox = oxfordLookup(r.word);
@@ -23460,6 +23560,7 @@ function cardHTMLRaw(r) {
     } else if (e.meaning) {
       html += `<div class="meaning"><div class="label">释义</div>${e.meaning}</div>`;
     }
+    html += wordTipsHTML(r.word, e.chain);
     let mergedEnhancedLayer = false;
     if (e.chain && e.chain.length) {
       /* 有合并表时不再单独画三色块；没有合并表（基本词/纯复合）才用 enhancedMorphBlock。 */
@@ -23533,35 +23634,9 @@ function cardHTMLRaw(r) {
     if (o.bre) prons.push(`BrE /${fixIpaSeg(o.bre)}/`);
     if (o.name) prons.push(`NAmE /${fixIpaSeg(o.name)}/`);
     html += pronBlockHTML(prons.length ? prons.join(' · ') : '', hw);
-    html += normanBlock(hw);
-    html += suffixLoreBlock(hw, (ENHANCED[hw] || {}).chain);
-    html += vowelBlock(hw);
-    html += verbPatternBlock(hw);
-    html += spellVaccineBlock(hw, (ENHANCED[hw] || {}).chain);
-    if (o.pos) html += `<div class="meaning"><div class="label">词性</div>${escapeHtml(o.pos)}</div>`;
-    // 中文释义：def_zh 为空（牛津交叉引用条目，如 polygraph = lie detector）
-    // 或过短疑似主题标签（如 encrypt→"计算机"）时，用全量词典释义兜底
-    // 英文模式下 def_en 已经给出释义，这块中文不再重复显示（与 ecdict 分支同口径：
-    // 有英文用英文，没有才回落中文，卡片不至于空着）
     let defZh = oxDefZh(o, r.word);
-    // 走 ecdict 兜底时可能是多行释义（oxDefZh 返回的是 nl() 过的真实换行），
-    // 不转 <br> 的话几行会挤成一行——对比 ecdict 卡片那条路径。
-    if (defZh && !(EN_MODE() && o.def_en)) html += `<div class="meaning"><div class="label">释义</div>${escapeHtml(defZh).replace(/\n/g, '<br>')}</div>`;
-    // 其它义项（2026-10-03）：build_oxford.py 现在收集词条里全部 <def>，1.2 万词条是多义项
-    // （seizure = 没收 / 夺取 / 发作·癫痫）。首义项走上面那条「释义」，其余在这里编号列出，最多 6 条。
-    if (o.senses && o.senses.length > 1) {
-      const rest = o.senses.slice(1, 7);
-      html += '<div class="meaning"><div class="label">其它义项（共 ' + o.senses.length + ' 个）</div>'
-        + rest.map((s, i) => '<div class="def-line"><span class="sx-num">' + (i + 2) + '.</span>'
-          + escapeHtml(EN_MODE() ? (s.en || s.zh || '') : (s.zh || s.en || '')) + '</div>').join('')
-        + (o.senses.length > 7 ? '<div class="def-line sx-more">…还有 ' + (o.senses.length - 7) + ' 个义项</div>' : '')
-        + '</div>';
-    }
-    if (o.xr) html += xrBlock(o.xr);
-    if (o.def_en) {
-      html += `<div class="meaning"><div class="label">英文释义</div><div class="ex-en def-line"><span class="ex-en-txt">${escapeHtml(o.def_en)}</span>` +
-        `<button class="tts-btn ex-tts" data-text="${escapeHtml(o.def_en).replace(/"/g, '&quot;')}" title="朗读这条释义" aria-label="朗读这条释义">${uiIcon('speaker')}</button></div></div>`;
-    }
+    html += defGroupHTML({ pos: o.pos || '', zh: defZh, senses: o.senses, xr: o.xr, enDef: o.def_en });
+    html += wordTipsHTML(hw, (ENHANCED[hw] || {}).chain);
     html += morphBlockHTML(hw, decompose(hw, 0) || partialDecompose(hw));
     if (ETYM[r.word]) html += `<div class="meaning"><div class="label" title="${ATTEST_TITLE}">词源(Etymonline)${attestLabel(r.word)}</div><div class="etym">${foldableHTML(etymTextHTML(ETYM[r.word]), String(ETYM[r.word]).length)}</div></div>`;
     html += examplesBlock(hw, o.examples);
@@ -23577,23 +23652,10 @@ function cardHTMLRaw(r) {
         <button class="fav-btn${isFav(r.word) ? ' on' : ''}" data-fav="${r.word}">${isFav(r.word) ? uiIcon('starFill') + '已收藏' : uiIcon('star') + '收藏'}</button>
       </div>`;
     html += pronBlockHTML(d.p ? ipa(d.p) : '', r.word);
-    html += normanBlock(r.word);
-    html += suffixLoreBlock(r.word, (ENHANCED[r.word] || {}).chain);
-    html += vowelBlock(r.word);
-    html += verbPatternBlock(r.word);
-    html += spellVaccineBlock(r.word, (ENHANCED[r.word] || {}).chain);
-    if (d.g) html += `<div class="meaning"><div class="label">词性</div>${d.g}</div>`;
-    // 英文模式优先用 ECDICT 的英文释义 d（覆盖 21%）；没有则回落到中文
-    const _t = EN_MODE() ? (nl(d.d) || '') : nl(d.t);
-    if (_t) html += `<div class="meaning"><div class="label">释义</div>${escapeHtml(_t).replace(/\n/g, '<br>')}</div>`;
-    else if (d.t && EN_MODE()) html += `<div class="meaning"><div class="label">释义</div>${nl(d.t).replace(/\n/g, '<br>')}</div>`;
-    if (d.d) {
-      const dls = nl(d.d).split('\n').map(s => s.trim()).filter(Boolean);
-      const dline = ln => `<div class="ex-en def-line"><span class="ex-en-txt">${ln}</span>` +
-        `<button class="tts-btn ex-tts" data-text="${escapeHtml(ln).replace(/"/g, '&quot;')}" title="朗读这条释义" aria-label="朗读这条释义">${uiIcon('speaker')}</button></div>`;
-      html += `<div class="meaning"><div class="label">英文释义</div>`
-        + foldableHTML(dls.map(dline).join(''), dls.join(' ').length) + `</div>`;
-    }
+    const _t = EN_MODE() ? (nl(d.d) || nl(d.t) || '') : nl(d.t);
+    const dls = (d.d && !(EN_MODE() && nl(d.d) === _t)) ? nl(d.d).split('\n').map(s => s.trim()).filter(Boolean) : null;
+    html += defGroupHTML({ pos: d.g || '', zh: _t, enLines: dls, foldEn: true });
+    html += wordTipsHTML(r.word, (ENHANCED[r.word] || {}).chain);
     // 全量词：先拆解（完整优先，失败退回部分拆解，如 binary→bi-+??nary），
     // 再据此生成分解区块与词源演变链（渲染逻辑与 enhanced 兜底共用 morphBlockHTML）
     html += morphBlockHTML(r.word, decompose(r.word, 0) || partialDecompose(r.word));
@@ -23617,17 +23679,12 @@ function cardHTMLRaw(r) {
     if (r.suggestion && r.suggestion !== r.word) {
       html += `<div class="spell-suggest">疑似拼写错误？你想查的是 <span class="cog" data-w="${r.suggestion}">${r.suggestion}</span> 吗？（点击跳转）</div>`;
     }
-    html += morphChunksHTML(chunks);
-    html += layerTreeHTML(b, r.word);
-    if (b.dataSource) html += `<div class="morph-src">${EN_MODE() ? 'Etymology data' : '词源数据'} · ${Math.round((b.confidence || 0.9) * 100)}%</div>`;
-
+    let logicBody = '';
     // 构成逻辑（采用清洗后的自然语义推演）
     if (typeof WREnhance !== 'undefined' && WREnhance.composeNatural) {
       const nat = WREnhance.composeNatural(b, prefMeaning, gl, EN_MODE());
       if (nat.equation && (b.prefix || (b.roots && b.roots.length > 1) || (b.suffixes && b.suffixes.length))) {
-        html += `<div class="meaning"><div class="label">构成逻辑</div>
-          <div class="eq">${escapeHtml(nat.equation)}</div>
-          <div class="eq-sum">${escapeHtml(nat.summary)}</div></div>`;
+        logicBody = `<div class="eq">${escapeHtml(nat.equation)}</div><div class="eq-sum">${escapeHtml(nat.summary)}</div>`;
       }
     } else {
       const eq = [];
@@ -23636,11 +23693,18 @@ function cardHTMLRaw(r) {
       if (b.suffixes) b.suffixes.forEach(s => eq.push(s.m + '(' + gl(s.m, s.meaning) + ')'));
       if (b.unknown) eq.push(b.unknown + '(未识别)');
       if (eq.length > 1) {
-        html += `<div class="meaning"><div class="label">构成逻辑</div>
-          <span class="eq">${eq.join(' + ')}</span>
-          <br>合起来大致是「${compose(b)}」——结合此含义理解单词的完整词义。</div>`;
+        logicBody = `<span class="eq">${eq.join(' + ')}</span><br>合起来大致是「${compose(b)}」——结合此含义理解单词的完整词义。`;
       }
     }
+    const chunksH = morphChunksHTML(chunks);
+    if (chunksH && logicBody && chunksH.endsWith('</div>')) {
+      html += chunksH.slice(0, -6) + `<div class="morph-logic"><span class="morph-logic-tag">${EN_MODE() ? 'Logic' : '构成逻辑'}</span><div class="morph-logic-body">${logicBody}</div></div></div>`;
+    } else {
+      html += chunksH;
+      if (logicBody) html += `<div class="meaning"><div class="label">构成逻辑</div>${logicBody}</div>`;
+    }
+    html += layerTreeHTML(b, r.word);
+    if (b.dataSource) html += `<div class="morph-src">${EN_MODE() ? 'Etymology data' : '词源数据'} · ${Math.round((b.confidence || 0.9) * 100)}%</div>`;
 
     // 同根词：查 MORPH_INDEX（可点击跳转），无结果时回退词根表例词
     const cog2 = findCognates(r.word);
@@ -23782,6 +23846,7 @@ function injectCardNav(scope) {
     if (t.startsWith('词根词缀分解')) return EN_MODE() ? 'Morphology' : '拆解';
     if (t.startsWith('词源演变链')) return EN_MODE() ? 'Chain' : '演变链';
     if (t.startsWith('词源')) return EN_MODE() ? 'Etymology' : '词源';
+    if (t.startsWith('记忆')) return EN_MODE() ? 'Notes' : '规律';
     if (t.startsWith('其它义项')) return EN_MODE() ? 'Senses' : '义项';
     if (t.startsWith('英文释义')) return EN_MODE() ? 'English' : '英释';
     if (t.startsWith('释义')) return EN_MODE() ? 'Meaning' : '释义';
