@@ -1227,6 +1227,110 @@ html[data-lang="en"] .ex-zh, html[data-lang="en"] .trans-btn { display: none; }
   border-radius: 4px;
 }
 .spell-autocorrect .ac-undo:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Lemma Backlink & Inflection / Word-Family Box */
+.lemma-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--accent-soft, rgba(196, 120, 44, .08));
+  border: 1px solid var(--border);
+}
+.lemma-banner .cog { margin: 0 2px; font-weight: 600; }
+.lemma-banner .lemma-hint { font-size: 12px; color: var(--sub); }
+
+.forms-fam-box .ff-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 6px 0 2px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.forms-fam-box .ff-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.forms-fam-box .ff-item > em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--sub);
+}
+.forms-fam-box .ff-row .cog { margin: 0; }
+.forms-fam-box .pos-grp { margin-right: 10px; }
+.forms-fam-box .pos-grp .cog { margin: 0 4px 2px 0; }
+
+/* Collins COBUILD Badges & Learner Guide */
+.badge.collins-star {
+  background: var(--gold-bg, rgba(180, 130, 35, .12));
+  color: var(--gold, #a66d14);
+  border: 1px solid var(--warn-line, rgba(180, 130, 35, .3));
+  letter-spacing: .5px;
+  font-size: 11px;
+}
+.collins-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+.collins-pos {
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--surface-2, rgba(0, 0, 0, .04));
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.collins-gram {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--accent-soft, rgba(196, 120, 44, .1));
+  color: var(--accent);
+  border: 1px solid var(--accent-line, rgba(196, 120, 44, .25));
+}
+.collins-tip {
+  font-size: 12.5px;
+  color: var(--sub);
+  margin: 4px 0 6px;
+  line-height: 1.6;
+}
+.collins-more {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.collins-more > summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 12.5px;
+  user-select: none;
+}
+.collins-senses { margin-top: 6px; }
+.collins-sense {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.collins-sense-body { flex: 1; }
+.collins-mini-pos {
+  font-size: 11px;
+  color: var(--sub);
+  margin-right: 4px;
+}
+.collins-zh { font-weight: 500; color: var(--text); }
+.collins-en { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
 .miss { color: var(--sub); font-size: 14.5px; line-height: 1.8; }
 
 /* Paragraph Reading Mode */
@@ -2100,6 +2204,39 @@ body.in-review .workspace-grid {
 .morph.morph-click.pf:hover { border-color: var(--pf-c); }
 .morph.morph-click.rt:hover { border-color: var(--rt-c); }
 .morph.morph-click.sf:hover { border-color: var(--sf-c); }
+.layer-node.morph-click,
+.chain-morph.morph-click {
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast), box-shadow var(--dur-fast);
+}
+.layer-node.morph-click:hover,
+.chain-morph.morph-click:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+  filter: brightness(0.96);
+}
+.layer-src.src-click,
+.chain-src.src-click {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px 7px;
+  margin: -2px -7px;
+  border-radius: 6px;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.layer-src.src-click:hover,
+.chain-src.src-click:hover {
+  background: var(--accent-soft);
+}
+.layer-src.src-click:hover .w,
+.chain-src.src-click:hover .w {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* Morpheme Drawer */
 .morph-drawer-head {

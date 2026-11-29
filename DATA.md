@@ -23,6 +23,8 @@
 | `thes.json` | 近反义词 | 商业词典派生 | 近反义词区块消失 |
 | `ex.json` | 朗文 / 柯林斯补充例句 | 商业词典派生 | 补充例句消失 |
 | `us_ipa.json` | 美音音标 | 公开数据派生，配套脚本未打包 | 只保留英音 |
+| `forms.json` | 词形屈折变化与反查（过去式/分词/比较级/复数） | `wr_extract_wbd_forms.py` 从本地 WBD2015.mdx 派生 | 回落 BNC 词族与规则变形 |
+| `collins.json` | 柯林斯星级词频 / 语法搭配模式 / 整句双解 | `wr_extract_collins.py` 从本地 COBUILD MDX 派生 | 星级与搭配模式徽章不显示 |
 | `morph.json` | 数据优先形态库（约 22.8 万词） | 见下方「morph.json」 | 拆解全部回落到规则引擎 |
 | `dict.db` | 按需词典 SQLite | 由 `ecdict.json` 生成 | 回落整包 ecdict（慢、占内存） |
 | `history.json` / `favs.json` / `study.json` | 查词历史 / 收藏 / 学习统计 | 用户本地生成 | 对应功能从零开始 |

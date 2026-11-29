@@ -601,6 +601,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 'morph': _has('morph.json'),
                 'bnc': _has('bnc.json'),
                 'stress': _has('stress.json'),
+                'forms': _has('forms.json'),
+                'collins': _has('collins.json'),
                 'atlas': _has('atlas.json'),
                 'atlas_media': os.path.isdir(os.path.join(DIR, 'atlas_media')),
                 'dict_db': bool(_dict_db_path()),
