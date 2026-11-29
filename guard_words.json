@@ -845,7 +845,7 @@
       "d": "de|nat-ion-al-ize"
     },
     "butter": {
-      "d": "but+ter"
+      "d": "butter"
     },
     "summer": {
       "d": "sum-mer"
@@ -2196,6 +2196,129 @@
     },
     "oenophile": {
       "d": "oeno+phile"
+    },
+    "redeveloped": {
+      "d": "re|develop-ed"
+    },
+    "misused": {
+      "d": "mis|use-ed"
+    },
+    "grandmothers": {
+      "d": "grand|mother-s"
+    },
+    "monotonies": {
+      "d": "mono|ton-y-es"
+    },
+    "sterilised": {
+      "d": "steril-ised"
+    },
+    "interspersed": {
+      "d": "inter|spers-ed"
+    },
+    "examinations": {
+      "d": "examin-ation-s"
+    },
+    "reexamined": {
+      "d": "re|examin-ed"
+    },
+    "indescribably": {
+      "d": "in-de|scrib-able-y"
+    },
+    "allotment": {
+      "d": "allot-ment"
+    },
+    "friendliest": {
+      "d": "friend-ly-est"
+    },
+    "widened": {
+      "d": "wide-en-ed"
+    },
+    "complexes": {
+      "d": "com|plex-es"
+    },
+    "simplified": {
+      "d": "simpl-ify-ed"
+    },
+    "services": {
+      "d": "serv-ice-s"
+    },
+    "service": {
+      "d": "serv-ice"
+    },
+    "recover": {
+      "d": "re|cover"
+    },
+    "recovery": {
+      "d": "re|cover-y"
+    },
+    "sunday": {
+      "d": "sunday"
+    },
+    "children": {
+      "d": "children"
+    },
+    "better": {
+      "d": "better"
+    },
+    "together": {
+      "d": "together"
+    },
+    "england": {
+      "d": "england"
+    },
+    "assessed": {
+      "d": "assess-ed"
+    },
+    "unlimited": {
+      "d": "un|limit-ed"
+    },
+    "dining": {
+      "d": "dine-ing"
+    },
+    "airplane": {
+      "d": "air+plane"
+    },
+    "hometown": {
+      "d": "home+town"
+    },
+    "earphone": {
+      "d": "ear+phone"
+    },
+    "catapult": {
+      "d": "cata|pult"
+    },
+    "defendant": {
+      "d": "de|fend-ant"
+    },
+    "indifferent": {
+      "d": "in|dif+fer-ent"
+    },
+    "exclusively": {
+      "d": "ex|clus-ive-ly"
+    },
+    "actress": {
+      "d": "act-ress"
+    },
+    "arbitrator": {
+      "d": "arbitr-ator"
+    },
+    "diurnal": {
+      "d": "diurn-al"
+    },
+    "screed": {
+      "d": "screed"
+    },
+    "wheel": {
+      "d": "wheel"
+    },
+    "skirt": {
+      "d": "skirt"
+    },
+    "guest": {
+      "d": "guest"
+    },
+    "exam": {
+      "d": "exam"
     }
   },
   "partial词": {
@@ -2271,9 +2394,6 @@
     "losses": {
       "d": null
     },
-    "services": {
-      "d": null
-    },
     "fetter": {
       "d": null
     },
@@ -2290,7 +2410,7 @@
       "d": null
     },
     "zoomed": {
-      "d": null
+      "d": "zoom-ed"
     },
     "zoonose": {
       "d": null
@@ -2411,6 +2531,9 @@
     },
     "lumbar": {
       "d": null
+    },
+    "dolphin": {
+      "d": null
     }
   },
   "基本词整词": {
@@ -2458,6 +2581,135 @@
     },
     "barrow": {
       "d": "barrow"
+    }
+  },
+  "误拆黑名单": {
+    "toy": {
+      "d": null
+    },
+    "toast": {
+      "d": null
+    },
+    "goal": {
+      "d": null
+    },
+    "monkey": {
+      "d": null
+    },
+    "donkey": {
+      "d": null
+    },
+    "winter": {
+      "d": null
+    },
+    "alcohol": {
+      "d": null
+    },
+    "malice": {
+      "d": null
+    },
+    "abdomen": {
+      "d": "abdomen"
+    },
+    "abdomens": {
+      "d": "abdomen-s"
+    },
+    "altos": {
+      "d": null
+    },
+    "argos": {
+      "d": null
+    },
+    "faithful": {
+      "d": "faith-ful"
+    },
+    "earnest": {
+      "d": "earnest"
+    },
+    "until": {
+      "d": "until"
+    },
+    "against": {
+      "d": "against"
+    },
+    "tower": {
+      "d": "tower"
+    },
+    "master": {
+      "d": "master"
+    },
+    "beer": {
+      "d": "beer"
+    },
+    "peer": {
+      "d": "peer"
+    },
+    "feed": {
+      "d": "feed"
+    },
+    "shower": {
+      "d": "shower"
+    },
+    "pith": {
+      "d": "pith"
+    },
+    "surgeon": {
+      "d": "surgeon"
+    },
+    "render": {
+      "d": "render"
+    },
+    "tier": {
+      "d": "tier"
+    },
+    "ordeal": {
+      "d": "ordeal"
+    },
+    "polish": {
+      "d": "pol-ish"
+    },
+    "sewer": {
+      "d": "sew-er"
+    },
+    "rampant": {
+      "d": "rampant"
+    },
+    "bastard": {
+      "d": "bastard"
+    },
+    "former": {
+      "d": "former"
+    },
+    "aping": {
+      "d": "ape-ing"
+    },
+    "zooms": {
+      "d": "zoom-s"
+    },
+    "alto": {
+      "d": null
+    },
+    "lactogen": {
+      "d": null
+    },
+    "dermatogen": {
+      "d": null
+    },
+    "mango": {
+      "d": null,
+      "p": null
+    },
+    "flute": {
+      "d": null,
+      "p": null
+    },
+    "cacti": {
+      "d": null,
+      "p": null
+    },
+    "suede": {
+      "d": null,
+      "p": null
     }
   }
 }
