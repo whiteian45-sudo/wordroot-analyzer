@@ -1867,6 +1867,8 @@ html[data-lang="en"] .ex-zh, html[data-lang="en"] .trans-btn { display: none; }
 .rev-date { margin-top: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--sub); }
 .rev-date .rev-leech { color: var(--gold); font-weight: 600; }
 .rev-sum { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line-2); font-size: calc(15px * var(--fs-scale)); color: var(--text); line-height: 1.75; }
+.review .meaning { text-align: left; }
+.rev-etym-note { margin-top: 10px; font-size: 13.5px; line-height: 1.75; color: var(--sub); }
 .rev-hint { margin-top: 18px; font-size: 13px; color: var(--sub); }
 .rev-ex { font-family: var(--font-serif); font-size: calc(18px * var(--fs-scale)); line-height: 1.9; color: var(--text); text-align: left; }
 .cloze { display: inline-block; min-width: 64px; height: 1em; vertical-align: -2px; border-bottom: 2px solid var(--accent); margin: 0 5px; }

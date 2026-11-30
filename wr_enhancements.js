@@ -262,8 +262,9 @@
   }
 
   /* ---------- 6. Review Mode Spoiler-Free Morpheme Hint ---------- */
-  function buildMorphemeHint(bd, prefFn, glFn) {
+  function buildMorphemeHint(bd, prefFn, glFn, enMode) {
     if (!bd) return [];
+    const en = !!enMode;
     const gl = typeof glFn === 'function' ? glFn : function (_, z) { return z || ''; };
     const chips = [];
     if (bd.prefix) {
@@ -273,21 +274,21 @@
       chips.push({
         m: String(bd.prefix.m || '').replace(/-$/, '') + '-',
         cls: 'pf',
-        meaning: cleanGloss(gl(bd.prefix.m, rawP), false) || rawP
+        meaning: cleanGloss(gl(bd.prefix.m, rawP), en) || rawP
       });
     }
     (bd.roots || []).forEach(function (r) {
       chips.push({
         m: r.m,
         cls: 'rt',
-        meaning: cleanGloss(gl(r.m, r.meaning), false) || r.meaning || ''
+        meaning: cleanGloss(gl(r.m, r.meaning), en) || r.meaning || ''
       });
     });
     (bd.suffixes || []).forEach(function (s) {
       chips.push({
         m: '-' + String(s.m || '').replace(/^-/, ''),
         cls: 'sf',
-        meaning: cleanGloss(gl(s.m, s.meaning), false) || s.meaning || ''
+        meaning: cleanGloss(gl(s.m, s.meaning), en) || s.meaning || ''
       });
     });
     return chips;
