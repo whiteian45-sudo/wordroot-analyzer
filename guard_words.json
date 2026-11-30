@@ -2319,6 +2319,105 @@
     },
     "exam": {
       "d": "exam"
+    },
+    "architect": {
+      "d": "archi+tect"
+    },
+    "archipelago": {
+      "d": "archi+pelago"
+    },
+    "analyze": {
+      "d": "ana|lyze"
+    },
+    "paralyze": {
+      "d": "para|lyze"
+    },
+    "catalyst": {
+      "d": "cata+lyst"
+    },
+    "effeminate": {
+      "d": "ef|femin-ate"
+    },
+    "estimable": {
+      "d": "estim-able"
+    },
+    "flagellate": {
+      "d": "flagell-ate"
+    },
+    "flatulence": {
+      "d": "flatul-ence"
+    },
+    "auxiliary": {
+      "d": "auxil-i-ary"
+    },
+    "catharsis": {
+      "d": "cathar-sis"
+    },
+    "clemency": {
+      "d": "clemen-cy"
+    },
+    "cylinder": {
+      "d": "cylind-er"
+    },
+    "ellipsis": {
+      "d": "ellip-sis"
+    },
+    "parochial": {
+      "d": "paroch-i-al"
+    },
+    "peculiar": {
+      "d": "pecul-i-ar"
+    },
+    "plagiarism": {
+      "d": "plagi-ar-ism"
+    },
+    "taciturn": {
+      "d": "tacit-urn"
+    },
+    "tyranny": {
+      "d": "tyrann-y"
+    },
+    "acquittal": {
+      "d": "ac|quit-al"
+    },
+    "foppish": {
+      "d": "fop-ish"
+    },
+    "nominee": {
+      "d": "nomin-ee"
+    },
+    "northern": {
+      "d": "north-ern"
+    },
+    "scrutiny": {
+      "d": "scrut-iny"
+    },
+    "reconcile": {
+      "d": "re|concil-e"
+    },
+    "imprecation": {
+      "d": "im|prec-ation"
+    },
+    "traduce": {
+      "d": "tra|duce"
+    },
+    "traverse": {
+      "d": "tra|verse"
+    },
+    "eclipse": {
+      "d": "ec|lipse"
+    },
+    "ignoble": {
+      "d": "ig|noble"
+    },
+    "biscuit": {
+      "d": "bis|cuit"
+    },
+    "breadth": {
+      "d": "broad-th"
+    },
+    "twelfth": {
+      "d": "twelve-th"
     }
   },
   "partial词": {
@@ -2326,8 +2425,7 @@
       "d": "bin-ary"
     },
     "architecture": {
-      "d": "architect-ure",
-      "p": "arch|??itecture"
+      "d": "archi+tect-ure"
     },
     "protocol": {
       "d": null,
