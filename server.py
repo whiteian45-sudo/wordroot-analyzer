@@ -200,7 +200,7 @@ def _read_study():
     return _norm_study(data)
 
 
-def _merge_items(path, new_items, cleared_at=0):
+def _merge_items(path, new_items, cleared_at=0, reset_cleared=False):
     """写回前端整份 POST 来的列表：history 走「合并 + 水位」，favs 走「原样覆盖」。
 
     合并为什么必要（history）：每个标签页手里攥的都是「打开时的快照 + 自己的改动」，
@@ -229,8 +229,8 @@ def _merge_items(path, new_items, cleared_at=0):
 
     old = _read_doc(path)
     old_items = old['items']
-    # 水位取「文件里已有的」和「本次请求带的」的较大值：清空只可能越来越新，不会被旧快照推回去
-    c_at = max(old['clearedAt'], _as_ms(cleared_at))
+    # 水位取「文件里已有的」和「本次请求带的」的较大值；显式导入备份时允许清零旧水位以免早前记录被丢掉
+    c_at = _as_ms(cleared_at) if reset_cleared else max(old['clearedAt'], _as_ms(cleared_at))
 
     best = {}
     nokey = []
@@ -789,12 +789,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if isinstance(body, dict):
                 items = body.get('items', body)
                 cleared_at = _as_ms(body.get('clearedAt'))   # 前端「清空」时带上，作为跨标签页的水位
+                reset_cleared = bool(body.get('resetCleared'))
             else:
                 items = body          # 老前端直接发裸数组，兼容
                 cleared_at = 0
+                reset_cleared = False
             if isinstance(items, list):
                 try:
-                    merged = _merge_items(HISTORY_FILE if path == '/history' else FAVS_FILE, items, cleared_at)
+                    merged = _merge_items(HISTORY_FILE if path == '/history' else FAVS_FILE, items, cleared_at, reset_cleared)
                     # 把合并结果回给前端，方便它把本地快照对齐成合并后的状态
                     self._send_json({'ok': True, 'items': merged})
                 except Exception as e:

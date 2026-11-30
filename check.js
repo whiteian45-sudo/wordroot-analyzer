@@ -25,7 +25,7 @@ const hOK = h.ok && /体检通过/.test(h.out) && !/✗/.test(h.out);
 (h.out.match(/✓[^\n]*/g) || []).slice(0, 8).forEach(l => console.log('  ' + l.trim()));
 /* 英文释义缺漏计数：从体检输出里解析 missingEn 行（格式：「英文释义缺漏：词根 N / 前缀 N / 后缀 N」） */
 let missingEnTotal = null;
-const meMatch = h.out.match(/英文释义缺漏.*?词根\s+(\d+).*?前缀\s+(\d+).*?后缀\s+(\d+)/);
+const meMatch = h.out.match(/(?:英文释义缺漏|英文模式词素名缺失).*?(?:词根|ROOTS)\s+(\d+).*?前缀\s+(\d+).*?后缀\s+(\d+)/);
 if (meMatch) missingEnTotal = +meMatch[1] + +meMatch[2] + +meMatch[3];
 console.log(hOK ? '  ✓ 体检通过' : '  ✗ 体检未通过');
 
