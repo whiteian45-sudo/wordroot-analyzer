@@ -2418,6 +2418,150 @@
     },
     "twelfth": {
       "d": "twelve-th"
+    },
+    "parterre": {
+      "d": "par|terre"
+    },
+    "parterres": {
+      "d": "par|terre-s"
+    },
+    "parvenu": {
+      "d": "par|ven-u"
+    },
+    "parvenus": {
+      "d": "par|ven-u-s"
+    },
+    "parboil": {
+      "d": "par|boil"
+    },
+    "parboiled": {
+      "d": "par|boil-ed"
+    },
+    "terreplein": {
+      "d": "terre+plein"
+    },
+    "terraced": {
+      "d": "terr-ace-ed"
+    },
+    "terrains": {
+      "d": "terr-ain-s"
+    },
+    "interment": {
+      "d": "in|terr-ment"
+    },
+    "disinter": {
+      "d": "dis-in|terr"
+    },
+    "disinterment": {
+      "d": "dis-in|terr-ment"
+    },
+    "interrenal": {
+      "d": "inter|ren-al"
+    },
+    "interresist": {
+      "d": "inter-re|sist"
+    },
+    "interresistance": {
+      "d": "inter-re|sist-ance"
+    },
+    "seaside": {
+      "d": "sea+side"
+    },
+    "downside": {
+      "d": "down+side"
+    },
+    "riverside": {
+      "d": "river+side"
+    },
+    "bedsit": {
+      "d": "bed+sit"
+    },
+    "absentee": {
+      "d": "ab|sent-ee"
+    },
+    "interrogee": {
+      "d": "inter+rog-ee"
+    },
+    "mortgagee": {
+      "d": "mortgage-ee"
+    },
+    "comedian": {
+      "d": "comed-ian"
+    },
+    "comedy": {
+      "d": "com+edy"
+    },
+    "comedic": {
+      "d": "comed-ic"
+    },
+    "craftsmanship": {
+      "d": "craft-s-manship"
+    },
+    "courtesy": {
+      "d": "court-esy"
+    },
+    "heresy": {
+      "d": "her-esy"
+    },
+    "folksy": {
+      "d": "folk-sy"
+    },
+    "whimsy": {
+      "d": "whim-sy"
+    },
+    "pigsty": {
+      "d": "pig+sty"
+    },
+    "forensic": {
+      "d": "forens-ic"
+    },
+    "analgesic": {
+      "d": "an|alges-ic"
+    },
+    "analgesia": {
+      "d": "an|alges+ia"
+    },
+    "decibel": {
+      "d": "deci|bel"
+    },
+    "corpuscle": {
+      "d": "corpus-cle"
+    },
+    "external": {
+      "d": "exter-n-al"
+    },
+    "gigantic": {
+      "d": "gigant-ic"
+    },
+    "jovial": {
+      "d": "jov-ial"
+    },
+    "anxiety": {
+      "d": "anx-iety"
+    },
+    "disdain": {
+      "d": "dis|dain"
+    },
+    "dearth": {
+      "d": "dear-th"
+    },
+    "esoteric": {
+      "d": "eso|teric"
+    },
+    "bucolic": {
+      "d": "buc+olic"
+    },
+    "acquisitive": {
+      "d": "ac|quis-itive"
+    },
+    "conversant": {
+      "d": "con|vers-ant"
+    },
+    "diversity": {
+      "d": "di|vers-ity"
+    },
+    "intensify": {
+      "d": "in|tens-ify"
     }
   },
   "partial词": {
@@ -2808,6 +2952,261 @@
     "suede": {
       "d": null,
       "p": null
+    },
+    "solecism": {
+      "d": "solec-ism"
+    },
+    "solecisms": {
+      "d": "solec-ism-s"
+    },
+    "solecist": {
+      "d": "solec-ist"
+    },
+    "solecistic": {
+      "d": "solec-istic"
+    },
+    "solecize": {
+      "d": "solec-ize"
+    },
+    "adhesion": {
+      "d": "ad|hes-ion"
+    },
+    "deprecation": {
+      "d": "de|prec-ation"
+    },
+    "archaism": {
+      "d": "archai-ism"
+    },
+    "parodist": {
+      "d": "parod-ist"
+    },
+    "solipsism": {
+      "d": "sol+ips-ism"
+    },
+    "sceptic": {
+      "d": "scept-ic"
+    },
+    "scepticism": {
+      "d": "scept-ic-ism"
+    },
+    "strategic": {
+      "d": "strateg-ic"
+    },
+    "orchestral": {
+      "d": "orchestr-al"
+    },
+    "treasury": {
+      "d": "treasur-y"
+    },
+    "nauseous": {
+      "d": "nause-ous"
+    },
+    "litigate": {
+      "d": "litig-ate"
+    },
+    "copulate": {
+      "d": "copul-ate"
+    },
+    "extirpate": {
+      "d": "extirp-ate"
+    },
+    "defecate": {
+      "d": "defec-ate"
+    },
+    "bituminous": {
+      "d": "bitumin-ous"
+    },
+    "alluvium": {
+      "d": "al|luv-ium"
+    },
+    "exegesis": {
+      "d": "exeg-esis"
+    },
+    "etiology": {
+      "d": "etiolog-y"
+    },
+    "stagnate": {
+      "d": "stagn-ate"
+    },
+    "stagnation": {
+      "d": "stagn-ation"
+    },
+    "castrate": {
+      "d": "castr-ate"
+    },
+    "deictic": {
+      "d": "deict-ic"
+    },
+    "archangel": {
+      "d": "arch+angel"
+    },
+    "exploratory": {
+      "d": "explor-atory"
+    },
+    "defamatory": {
+      "d": "de|fam-atory"
+    },
+    "botulism": {
+      "d": "botul-ism"
+    },
+    "catechism": {
+      "d": "catech-ism"
+    },
+    "pacifism": {
+      "d": "pacif-ism"
+    },
+    "longitudinal": {
+      "d": "longitudin-al"
+    },
+    "altitudinous": {
+      "d": "altitudin-ous"
+    },
+    "systematize": {
+      "d": "systemat-ize"
+    },
+    "paginate": {
+      "d": "pagin-ate"
+    },
+    "palpate": {
+      "d": "palp-ate"
+    },
+    "ululate": {
+      "d": "ulul-ate"
+    },
+    "ungulate": {
+      "d": "ungul-ate"
+    },
+    "lugubrious": {
+      "d": "lugubr-ious"
+    },
+    "vertiginous": {
+      "d": "vertigin-ous"
+    },
+    "neurasthenia": {
+      "d": "neur+asthen-ia"
+    },
+    "nirvanic": {
+      "d": "nirvan-ic"
+    },
+    "constituency": {
+      "d": "con|stitu-ency"
+    },
+    "incumbency": {
+      "d": "in|cumb-ency"
+    },
+    "omission": {
+      "d": "omiss-ion"
+    },
+    "chaotic": {
+      "d": "chao-tic"
+    },
+    "proprietorship": {
+      "d": "propriet-or-ship"
+    },
+    "custodianship": {
+      "d": "custod-ian-ship"
+    },
+    "fiduciary": {
+      "d": "fiduci-ary"
+    },
+    "blaspheme": {
+      "d": "blasphem-e"
+    },
+    "assonance": {
+      "d": "asson-ance"
+    },
+    "turbulence": {
+      "d": "turb-ulence"
+    },
+    "seasonal": {
+      "d": "season-al"
+    },
+    "merriment": {
+      "d": "merry-ment"
+    },
+    "penniless": {
+      "d": "penny-less"
+    },
+    "conservatism": {
+      "d": "con|serv-atism"
+    },
+    "originators": {
+      "d": "ori+gin-ator-s"
+    },
+    "glorification": {
+      "d": "glor-ification"
+    },
+    "methodological": {
+      "d": "method-o-logical"
+    },
+    "ancestral": {
+      "d": "ancestr-al"
+    },
+    "larval": {
+      "d": "larv-al"
+    },
+    "constipate": {
+      "d": "con|stip-ate"
+    },
+    "sycophancy": {
+      "d": "syco+phant-cy"
+    },
+    "tragicomic": {
+      "d": "trag+com-ic"
+    },
+    "tragicomedy": {
+      "d": "trag+com-edy"
+    },
+    "onomatopoeic": {
+      "d": "onomat+poe-ic"
+    },
+    "chloroplast": {
+      "d": "chloro|plast"
+    },
+    "beautify": {
+      "d": "beaut-ify"
+    },
+    "airlift": {
+      "d": "air+lift"
+    },
+    "betoken": {
+      "d": "be|token"
+    },
+    "stadia": {
+      "d": "stad-ia"
+    },
+    "millennia": {
+      "d": "mill+enn-ia"
+    },
+    "chivalric": {
+      "d": "chivalr-ic"
+    },
+    "impetuosity": {
+      "d": "im|pet-uosity"
+    },
+    "intransigence": {
+      "d": "in-trans|ig-ence"
+    },
+    "prurience": {
+      "d": "pruri-ence"
+    },
+    "constants": {
+      "d": "con|st-ant-s"
+    },
+    "peripherals": {
+      "d": "peri|pher-al-s"
+    },
+    "collectivists": {
+      "d": "col|lect-ive-ist-s"
+    },
+    "glorifies": {
+      "d": "glor-ify-es"
+    },
+    "practicalities": {
+      "d": "practic-al-ity-es"
+    },
+    "daylights": {
+      "d": "day+light-s"
     }
   }
 }

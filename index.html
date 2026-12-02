@@ -1059,7 +1059,7 @@ const SUFFIXES = {
   "chaete": "刚毛",
   "chroic": "具有某类颜色",
   "chrome": "颜色",
-  "chronic": "Time.",
+  "chronic": "时间、长期的",
   "cide": "杀…者；杀害行为",
   "clase": "具特征性解理的矿物",
   "clinic": "倾斜、斜倚",
@@ -1187,7 +1187,7 @@ const SUFFIXES = {
   "ock": "构成名词",
   "ode": "电极、电导体",
   "odontics": "牙科专业",
-  "odynia": "Pain.",
+  "odynia": "疼痛（尤指某部位）",
   "oic": "羧基或其衍生物",
   "oid": "类似…的",
   "ola": "指小；商标名；诙谐或轻蔑的构造",
@@ -1213,7 +1213,7 @@ const SUFFIXES = {
   "pathy": "疾病；疾病治疗",
   "pedia": "知识汇编",
   "penia": "血液某成分缺乏",
-  "person": "Gender-neutral alternative to ‘man’ in compounds.",
+  "person": "表人（复合词中替代 -man 的中性词尾）",
   "petal": "趋向、向…移动",
   "pexy": "固定器官的外科手术",
   "phagy": "以某食物为食",
@@ -1222,7 +1222,7 @@ const SUFFIXES = {
   "phobia": "极度或非理性的恐惧/厌恶",
   "phore": "某物的载体、产生者",
   "phrenia": "精神障碍",
-  "phyceae": "Alga.",
+  "phyceae": "藻类（植物分类学）",
   "phyre": "斑状岩",
   "phyte": "植物或类植物体",
   "pithecus": "化石猿的属",
@@ -1249,7 +1249,7 @@ const SUFFIXES = {
   "soever": "任何种类的；任何程度的",
   "something": "处于某年龄段的人",
   "sophy": "思想体系",
-  "sperm": "Seed.",
+  "sperm": "种子；精子",
   "spore": "孢子",
   "stasis": "停滞；停止",
   "sterol": "甾醇",
@@ -1293,6 +1293,7 @@ const SUFFIXES = {
   "ancy": "名词后缀，表性质",
   "ency": "名词后缀，表性质",
   "er": "名词后缀，表人/物;比较级",
+  "ee": "名词后缀，表动作的承受者或受事者（如 employee 受雇者）",
   "or": "名词后缀，表人/物",
   "ar": "名词后缀，表人/物",
   "ist": "名词后缀，表人(…者)",
@@ -1305,6 +1306,7 @@ const SUFFIXES = {
   "ula": "构成指小名词",
   "ule": "构成名词",
   "ulent": "富于…的、充满…的",
+  "ulence": "名词后缀，表充满…的状态（-ulent 对应的名词）",
   "uncle": "构成名词，多为指小",
   "ure": "名词后缀，表行为、结果",
   "ery": "名词后缀，表地点、集合",
@@ -3443,7 +3445,7 @@ const ROOTS = {
   "cardi": ["心脏",["cardiologist","cardioid"],{"lang":"希腊语","word":"kardia"}],
   "cardio": ["心(card的变体)", ["cardiology", "cardiovascular"], {"lang": "希腊语", "word": "kardia"}],
   "carn": ["肉、肉体", ["carnivore", "carnal", "carnival"], {"lang": "拉丁语", "word": "caro"}],
-  "cat": ["向下；相反、错",["cataclinal"],{"lang":"古英语","word":"catt"}],
+  "cat": ["向下；相反、错",["cataclinal"],{"lang":"希腊语","word":"kata"}],
   "cata": ["向下、相反、彻底", ["cataclysm", "catalogue", "catalyst", "catapult"], {"lang": "希腊语", "word": "kata-"}],
   "cathedra": ["主教座、大教堂", ["cathedral"], {"lang": "希腊语", "word": "kathedra"}],
   "caus": ["原因", ["cause", "accuse", "causal"], {"lang": "拉丁语", "word": "causa"}],
@@ -3586,7 +3588,7 @@ const ROOTS = {
   "dich": ["二分、成对", ["dichotomy"], {"lang": "希腊语", "word": "dicha"}],
   "dictyo": ["网", ["dictyogen","dictyosome"], {"lang": "希腊语", "word": "diktyon"}],
   "difficult": ["困难", ["difficulty", "difficult"], {"lang": "拉丁语", "word": "difficilis"}],
-  "digit": ["指、趾；指状",["digitate","digitatio"],{"lang":"拉丁语","word":"digitus"}],
+  "digit": ["指、趾；指状",["digitate","digitation"],{"lang":"拉丁语","word":"digitus"}],
   "dino": ["可怕；恐龙",["dinosaur","dinosauric"],{"lang":"希腊语","word":"deinos"}],
   "diplo": ["双、二倍",["diploid","diploidy"],{"lang":"希腊语","word":"diploos"}],
   "diplomat": ["外交、文书", ["diplomacy", "diplomatic", "diplomat"], {"lang": "希腊语", "word": "diploma"}],
@@ -3625,7 +3627,7 @@ const ROOTS = {
   "enn": ["年(ann的变体)",["centennial"],{"lang":"拉丁语","word":"annus"}],
   "anthrop": ["人、人类", ["anthropology", "misanthropy"], {"lang": "希腊语", "word": "anthropos"}],
   "aqua": ["水", ["aquarium", "aquatic"], {"lang": "拉丁语", "word": "aqua"}],
-  "arch": ["统治者、首要",["monarch","anarchy","architecture"],{"lang":"拉丁语","word":"arcus"}],
+  "arch": ["统治者、首要",["monarch","anarchy","architecture"],{"lang":"希腊语","word":"arkhos"}],
   "astro": ["星",["astronomy","astronaut"],{"lang":"希腊语","word":"astron"}],
   "aster": ["星",["asteroid"],{"lang":"希腊语","word":"astron"}],
   "aud": ["听",["audience","audio","audit"],{"lang":"拉丁语","word":"audax"}],
@@ -3635,7 +3637,7 @@ const ROOTS = {
   "blank": ["白、空白", ["blank", "blanket", "blankly"], {"lang": "古法语", "word": "blanc", "note": "白色"}],
   "brev": ["短", ["abbreviate", "brevity"], {"lang": "拉丁语", "word": "brevis"}],
   "burgl": ["入室盗窃、破门行窃（中世纪拉丁语 burglaria，与拉丁语 burgus 城寨同源）", ["burglary", "burglar", "burgle", "burglarize"], {"lang": "中世纪拉丁语", "word": "burglaria", "note": "入室行窃"}],
-  "cap": ["头、首",["capital","captain","cap"],{"lang":"拉丁语","word":"capere"}],
+  "cap": ["头、首",["capital","captain","cap"],{"lang":"拉丁语","word":"caput"}],
   "capt": ["拿、抓",["capture","captive"],{"lang":"拉丁语","word":"capere"}],
   "cept": ["拿、抓(capt的变体)",["accept","receive","concept"],{"lang":"拉丁语","word":"capere"}],
   "ceiv": ["拿、抓(cept的变体)", ["receive", "conceive", "deceive"], {"lang": "拉丁语", "word": "capere"}],
@@ -4009,7 +4011,7 @@ const ROOTS = {
   "mero": ["部分", ["meroblast","meromelia"], {"lang": "希腊语", "word": "meros"}],
   "mesio": ["中线",["mesiobuccal","mesiodistal","mesioclusion"],{"lang":"希腊语","word":"mesos"}],
   "meso": ["中、中间", ["mesomorph","mesoid"], {"lang": "希腊语", "word": "mesos"}],
-  "met": ["变化；在后/超越；次级的；化学取代",["metaculture"],{"lang":"希腊语","word":"metallon"}],
+  "met": ["变化；在后/超越；次级的；化学取代",["metaculture"],{"lang":"希腊语","word":"meta"}],
   "metall": ["金属", ["metallic","metalloid"], {"lang": "希腊语", "word": "metallon"}],
   "meteor": ["气象、流星", ["meteorology", "meteor", "meteorite"], {"lang": "希腊语", "word": "meteoros"}],
   "meth": ["甲基(—CH₃)",["methene","methide"],{"lang":"法语","word":"méthyle"}],
@@ -4153,7 +4155,7 @@ const ROOTS = {
   "pedi": ["儿童(ped的变体)", ["pediatrics", "pediatrician", "pedagogue"], {"lang": "希腊语", "word": "pais"}],
   "pedo": ["土壤", ["pedology","pedologic"], {"lang": "希腊语", "word": "pedon"}],
   "pelvi": ["骨盆", ["pelvitomy","pelvigraph"], {"lang": "拉丁语", "word": "pelvis"}],
-  "pen": ["几乎、将近",["peninsula","penumbra","penultimate"],{"lang":"拉丁语","word":"poena"}],
+  "pen": ["几乎、将近",["peninsula","penumbra","penultimate"],{"lang":"拉丁语","word":"paene"}],
   "pent": ["五",["pentagon","pentagram"],{"lang":"拉丁语","word":"paenitere"}],
   "percuss": ["敲打、撞击", ["percussive", "percussion"], {"lang": "拉丁语", "word": "percutere"}],
   "pero": ["畸形",["peromelia","perodactylia"],{"lang":"希腊语","word":"peros"}],
@@ -4253,7 +4255,7 @@ const ROOTS = {
   "pubert": ["青春期", ["puberty", "pubescent"], {"lang": "拉丁语", "word": "pubertas"}],
   "pulmon": ["肺", ["pulmonary", "pulmonologist"], {"lang": "拉丁语", "word": "pulmo"}],
   "pulv": ["粉末、灰尘",["pulverize"],{"lang":"拉丁语","word":"pulvis"}],
-  "pur": ["向前、出、离",["purlieu","pursue","purchase"],{"lang":"拉丁语","word":"purus"}],
+  "pur": ["向前、出、离",["purlieu","pursue","purchase"],{"lang":"拉丁语","word":"pro","note":"经古法语 pur-"}],
   "purpur": ["紫色", ["purple", "purpurin"], {"lang": "拉丁语", "word": "purpura"}],
   "pycn": ["紧密、致密", ["pycnosis","pycnotic"], {"lang": "希腊语", "word": "pyknos"}],
   "pyel": ["肾盂", ["pyelitic","pyelitis"], {"lang": "希腊语", "word": "pyelos"}],
@@ -4343,7 +4345,7 @@ const ROOTS = {
   "silvicultur": ["林业", ["silviculture", "silvicultural"], {"lang": "拉丁语", "word": "silva"}],
   "simia": ["猴子", ["simian", "simian"], {"lang": "拉丁语", "word": "simia"}],
   "simul": ["同时、相似", ["simultaneous", "simulate", "simulation"], {"lang": "拉丁语", "word": "simul"}],
-  "sin": ["窦",["sinal"],{"lang":"拉丁语","word":"resina"}],
+  "sin": ["窦",["sinal"],{"lang":"拉丁语","word":"sinus"}],
   "sine": ["无、没有", ["sinecure", "sine die"], {"lang": "拉丁语", "word": "sine"}],
   "sinistr": ["左、左侧", ["sinistral","sinistrality"], {"lang": "拉丁语", "word": "sinister"}],
   "sino": ["中国", ["sinochem","sinophil"], {"lang": "拉丁语", "word": "Sina"}],
@@ -4540,7 +4542,7 @@ const ROOTS = {
   "ord": ["顺序、命令",["order","ordinal","ordinary"],{"lang":"拉丁语","word":"ordo"}],
   "ori": ["升起、起源",["origin","orient","original"],{"lang":"拉丁语","word":"oriri"}],
   "orn": ["装饰",["ornament","adorn"],{"lang":"拉丁语","word":"ornare"}],
-  "pan": ["全部、泛",["pandemic","panorama"],{"lang":"拉丁语","word":"panis"}],
+  "pan": ["全部、泛",["pandemic","panorama"],{"lang":"希腊语","word":"pan"}],
   "par": ["相等、产生、准备",["compare","parity","prepare"],{"lang":"拉丁语","word":"par"}],
   "pars": ["部分(part的变体)", ["parse", "parsimony"], {"lang": "拉丁语", "word": "pars"}],
   "part": ["部分、分开",["part","partition","particular","apartment"],{"lang":"拉丁语","word":"pars"}],
@@ -4702,7 +4704,7 @@ const ROOTS = {
   "force": ["力量、武力",["force","workforce","enforce"],{"lang":"拉丁语","word":"fortis"}],
   "rupt": ["破裂",["erupt","interrupt","corrupt","disrupt"],{"lang":"拉丁语","word":"rumpere"}],
   "sacr": ["神圣",["sacred","sacrifice"],{"lang":"拉丁语","word":"sacer"}],
-  "sal": ["跳",["assault","salient"],{"lang":"拉丁语","word":"sal"}],
+  "sal": ["跳",["assault","salient"],{"lang":"拉丁语","word":"salire"}],
   "salu": ["健康、平安", ["salute", "salutary"], {"lang": "拉丁语", "word": "salus"}],
   "san": ["健康",["sanity","insane","sanitary"],{"lang":"拉丁语","word":"sanus"}],
   "sculpt": ["雕刻", ["sculpt", "sculptor", "sculpture"], {"lang": "拉丁语", "word": "sculpere"}],
@@ -4729,7 +4731,7 @@ const ROOTS = {
   "sign": ["标记、签署",["sign","signal","signature","design"],{"lang":"拉丁语","word":"signum"}],
   "sist": ["站立、坚持",["assist","consist","persist","resist"],{"lang":"拉丁语","word":"sistere"}],
   "soci": ["社会、同伴",["society","social","associate"],{"lang":"拉丁语","word":"socius"}],
-  "sol": ["单独;太阳;安慰",["solo","solar","console","solitary"],{"lang":"拉丁语","word":"solutio"}],
+  "sol": ["单独;太阳;安慰",["solo","solar","console","solitary"],{"lang":"拉丁语","word":"solus"}],
   "solv": ["解开、溶解",["solve","resolve","dissolve"],{"lang":"拉丁语","word":"solvere"}],
   "solut": ["解开(solv的变体)",["solution","absolute","resolution"],{"lang":"拉丁语","word":"solvere"}],
   "somn": ["睡眠", ["insomnia", "somnambulist"], {"lang": "拉丁语", "word": "somnus"}],
@@ -4767,7 +4769,7 @@ const ROOTS = {
   "tenu": ["薄、弱",["tenuous","extenuate"],{"lang":"拉丁语","word":"tenuis"}],
   "temper": ["调和、节制、适中",["temperance","temperature","temper"],{"lang":"拉丁语","word":"temperare"}],
   "term": ["界限、末端、名称",["terminal","terminate","term"],{"lang":"拉丁语","word":"termen"}],
-  "terr": ["土地;恐惧",["territory","terrain","terrible","terror"],{"lang":"拉丁语","word":"terrere"}],
+  "terr": ["土地;恐惧",["territory","terrain","terrible","terror"],{"lang":"拉丁语","word":"terra"}],
   "test": ["证明、见证",["protest","test","testify","contest"],{"lang":"拉丁语","word":"testari"}],
   "text": ["编织",["textile","texture","text"],{"lang":"拉丁语","word":"texere"}],
   "the": ["神",["theology","atheist"],{"lang":"希腊语","word":"tithenai"}],
@@ -4991,7 +4993,55 @@ const ROOTS = {
   "nomin": ["名字、命名",["nominee","nominate","nominal"],{"lang":"拉丁语","word":"nomen","note":"名字"}],
   "scrut": ["细查、审视",["scrutiny","scrutinize","inscrutable"],{"lang":"拉丁语","word":"scrutari","note":"仔细搜查"}],
   "concil": ["召集、调解",["reconcile","conciliate","conciliation"],{"lang":"拉丁语","word":"conciliare","note":"联合、调解"}],
-  "lachrym": ["眼泪",["lachrymose","lachrymal"],{"lang":"拉丁语","word":"lacrima","note":"眼泪"}]
+  "lachrym": ["眼泪",["lachrymose","lachrymal"],{"lang":"拉丁语","word":"lacrima","note":"眼泪"}],
+  "solec": ["语病、不合语法（源于古希腊 Soloi 城邦方言）",["solecism","solecist","solecistic","solecize"],{"lang":"希腊语","word":"soloikos","note":"像 Soloi 人那样说话；Soloi 为奇里乞亚城邦，雅典人视其方言粗俗不合语法"}],
+  "scept": ["审视、怀疑（skept 的英式拼法）",["sceptic","sceptical","scepticism"],{"lang":"希腊语","word":"skeptesthai","note":"观察、探究"}],
+  "strateg": ["统帅、战略",["strategic","strategical","strategist","strategy"],{"lang":"希腊语","word":"strategos","note":"将军、统帅"}],
+  "orchestr": ["管弦乐、剧场乐池",["orchestral","orchestrate","orchestration"],{"lang":"希腊语","word":"orkhestra","note":"剧场乐池"}],
+  "treasur": ["财宝、珍藏",["treasury","treasurer","treasure"],{"lang":"希腊语","word":"thesauros","note":"经古法语 tresor 借入"}],
+  "nause": ["晕船、恶心",["nauseous","nauseate","nausea"],{"lang":"希腊语","word":"nausia","note":"晕船（源于 naus 船）"}],
+  "litig": ["诉讼、争讼",["litigate","litigation","litigious","litigant"],{"lang":"拉丁语","word":"litigare","note":"打官司（源于 lis 诉讼）"}],
+  "copul": ["连接、结合",["copulate","copulation","copulative","copula"],{"lang":"拉丁语","word":"copulare","note":"连接、联合"}],
+  "extirp": ["连根拔除、根除",["extirpate","extirpation"],{"lang":"拉丁语","word":"exstirpare","note":"ex- 出 + stirps 根干"}],
+  "defec": ["排泄、去渣",["defecate","defecation"],{"lang":"拉丁语","word":"defaecare","note":"去除渣滓（de- + faex 渣滓）"}],
+  "bitumin": ["沥青",["bituminous","bitumen"],{"lang":"拉丁语","word":"bitumen","note":"沥青"}],
+  "luv": ["冲刷、冲积",["alluvium","alluvial","diluvial"],{"lang":"拉丁语","word":"luere","note":"冲洗、洗涤"}],
+  "exeg": ["解释、阐释",["exegesis","exegetical","exegete"],{"lang":"希腊语","word":"exegeisthai","note":"ex- 出 + hegeisthai 引导"}],
+  "aeti": ["原因、病因（eti 变体）",["aetiology","aetiological"],{"lang":"希腊语","word":"aitia","note":"原因"}],
+  "etiolog": ["病因学、因果研究",["etiology","etiological"],{"lang":"希腊语","word":"aitiologia","note":"aitia 原因 + -logia 研究"}],
+  "stagn": ["停滞、积水",["stagnate","stagnation","stagnant"],{"lang":"拉丁语","word":"stagnare","note":"积水停滞（源于 stagnum 池塘）"}],
+  "castr": ["阉割、削弱",["castrate","castration"],{"lang":"拉丁语","word":"castrare","note":"阉割"}],
+  "deict": ["指示、显示",["deictic","deixis"],{"lang":"希腊语","word":"deiktikos","note":"能指示的（源于 deiknynai 显示）"}],
+  "angel": ["使者、天使",["archangel","angelic","evangelist","evangelical"],{"lang":"希腊语","word":"angelos","note":"使者、信使"}],
+  "explor": ["探索、勘察",["exploratory","exploration","explore"],{"lang":"拉丁语","word":"explorare","note":"侦察、探查"}],
+  "botul": ["香肠、肉毒",["botulism","botulinum"],{"lang":"拉丁语","word":"botulus","note":"香肠"}],
+  "catech": ["口授、问答教义",["catechism","catechist","catechize"],{"lang":"希腊语","word":"katekhein","note":"kata- + ekhein 响亮地教导"}],
+  "pacif": ["和平、平息",["pacifism","pacifist","pacify"],{"lang":"拉丁语","word":"pacificus","note":"pax 和平 + facere 做"}],
+  "longitudin": ["长度、经度",["longitudinal","longitudinally"],{"lang":"拉丁语","word":"longitudo","note":"longus 长 + -tudo"}],
+  "altitudin": ["高度、海拔",["altitudinal","altitudinous"],{"lang":"拉丁语","word":"altitudo","note":"altus 高 + -tudo"}],
+  "systemat": ["系统、体系",["systematize","systematic","systematical"],{"lang":"希腊语","word":"systema","note":"systema 的词干 systemat-"}],
+  "pagin": ["页、页码",["paginate","pagination"],{"lang":"拉丁语","word":"pagina","note":"书页"}],
+  "palp": ["触摸、轻拍",["palpate","palpable","palpitation"],{"lang":"拉丁语","word":"palpare","note":"轻触、抚摸"}],
+  "ulul": ["嚎叫、哀鸣",["ululate","ululation"],{"lang":"拉丁语","word":"ululare","note":"嚎叫"}],
+  "ungul": ["蹄、爪",["ungulate","ungulates"],{"lang":"拉丁语","word":"ungula","note":"蹄、爪"}],
+  "lugubr": ["悲哀的、阴郁的",["lugubrious","lugubriosity"],{"lang":"拉丁语","word":"lugubris","note":"悲伤的（源于 lugere 哀悼）"}],
+  "vertigin": ["眩晕",["vertiginous","vertiginousness"],{"lang":"拉丁语","word":"vertigo","note":"vertigo 的词干 vertigin-"}],
+  "asthen": ["无力、虚弱",["neurasthenia","myasthenia","asthenic"],{"lang":"希腊语","word":"asthenia","note":"a- 无 + sthenos 力量"}],
+  "nirvan": ["涅槃、解脱",["nirvanic","nirvana"],{"lang":"梵语","word":"nirvana","note":"熄灭烦恼、解脱"}],
+  "stitu": ["建立、站立（stat 的复合弱化形）",["constituency","constitute","destitute","restitution"],{"lang":"拉丁语","word":"statuere","note":"立起、设立"}],
+  "cumb": ["躺卧、伏",["incumbency","incumbent","recumbent","succumb"],{"lang":"拉丁语","word":"cumbere","note":"躺下、依靠"}],
+  "omiss": ["遗漏、省略",["omission","omissions","omissible"],{"lang":"拉丁语","word":"omittere","note":"ob- 去除 + mittere 放"}],
+  "chao": ["混沌、混乱",["chaotic","chaotically","chaos"],{"lang":"希腊语","word":"khaos","note":"虚空、混沌"}],
+  "propriet": ["所有权、专属",["proprietor","proprietorship","proprietary"],{"lang":"拉丁语","word":"proprietas","note":"专属特性（源于 proprius 自己的）"}],
+  "custod": ["看管、监护",["custodian","custodianship","custody"],{"lang":"拉丁语","word":"custodia","note":"看守（源于 custos 守卫）"}],
+  "fiduci": ["信任、信托",["fiduciary","fiduciaries"],{"lang":"拉丁语","word":"fiducia","note":"信任（源于 fidere 信任）"}],
+  "blasphem": ["亵渎",["blaspheme","blasphemy","blasphemous"],{"lang":"希腊语","word":"blasphemein","note":"说亵渎的话"}],
+  "asson": ["谐音、相应",["assonance","assonant"],{"lang":"拉丁语","word":"assonare","note":"ad- 向 + sonare 发声"}],
+  "method": ["方法、条理（meta- 随同 + hodos 路）",["method","methodology","methodological"],{"lang":"希腊语","word":"methodos","note":"meta- 追随 + hodos 道路"}],
+  "plast": ["塑造、质体",["plastic","chloroplast","protoplast"],{"lang":"希腊语","word":"plassein","note":"塑形、捏造"}],
+  "larv": ["面具、幼虫",["larva","larvae","larval"],{"lang":"拉丁语","word":"larva","note":"面具、幽灵、幼虫"}],
+  "pruri": ["发痒、渴望",["prurient","prurience"],{"lang":"拉丁语","word":"prurire","note":"发痒、渴望"}],
+  "stip": ["塞紧、压紧",["constipate","constipation"],{"lang":"拉丁语","word":"stipare","note":"塞满、挤紧"}]
 };
 
 /* 增强词表：word -> 该词的现成分解（由导入脚本注入，未注入时为 { }） */
@@ -5154,6 +5204,9 @@ const PREFIX_SRC = {
   tele: ['tēle', '希腊语'], trans: ['trans', '拉丁语'], tri: ['tres', '拉丁语'], ultra: ['ultra', '拉丁语'],
   un: ['un-', '古英语'], under: ['under', '古英语'], uni: ['unus', '拉丁语'], up: ['upp', '古英语'],
   with: ['wiþ', '古英语'], coun: ['com-', '拉丁语'],
+  par: ['per', '拉丁语'], all: ['allos', '希腊语'], tra: ['trans', '拉丁语'],
+  ig: ['in-', '拉丁语'], i: ['in-', '拉丁语'], bis: ['bi-', '拉丁语'],
+  cont: ['contra', '拉丁语'], by: ['bi', '古英语'],
   // 补充前缀与构词成分词源
   abdomin: ["abdomen", "拉丁语"],
   acanth: ["akantha", "希腊语"],
@@ -5241,7 +5294,7 @@ const PREFIX_SRC = {
   carboxy: ["carbo", "拉丁语"],
   carcino: ["karkinos", "希腊语"],
   cardi: ["kardia", "希腊语"],
-  cat: ["catt", "古英语"],
+  cat: ["kata", "希腊语"],
   cata: ["kata-", "希腊语"],
   centi: ["centum", "拉丁语"],
   cerebr: ["cerebrum", "拉丁语"],
@@ -5479,7 +5532,7 @@ const PREFIX_SRC = {
   mero: ["meros", "希腊语"],
   mesio: ["mesos", "希腊语"],
   meso: ["mesos", "希腊语"],
-  met: ["metallon", "希腊语"],
+  met: ["meta", "希腊语"],
   meta: ["meta", "希腊语"],
   metall: ["metallon", "希腊语"],
   meth: ["méthyle", "法语"],
@@ -5560,7 +5613,7 @@ const PREFIX_SRC = {
   partheno: ["parthenos", "希腊语"],
   pedo: ["pedon", "希腊语"],
   pelvi: ["pelvis", "拉丁语"],
-  pen: ["poena", "拉丁语"],
+  pen: ["paene", "拉丁语"],
   pent: ["paenitere", "拉丁语"],
   penta: ["pente", "希腊语"],
   pero: ["peros", "希腊语"],
@@ -5618,7 +5671,7 @@ const PREFIX_SRC = {
   ptero: ["pteron", "希腊语"],
   pteryg: ["pteryx", "希腊语"],
   ptyalo: ["ptyalon", "希腊语"],
-  pur: ["purus", "拉丁语"],
+  pur: ["pro", "拉丁语"],
   pycn: ["pyknos", "希腊语"],
   pyel: ["pyelos", "希腊语"],
   pyg: ["pyge", "希腊语"],
@@ -5666,7 +5719,7 @@ const PREFIX_SRC = {
   sial: ["sialon", "希腊语"],
   silic: ["silex", "拉丁语"],
   silico: ["silex", "拉丁语"],
-  sin: ["resina", "拉丁语"],
+  sin: ["sinus", "拉丁语"],
   sinistr: ["sinister", "拉丁语"],
   sino: ["Sina", "拉丁语"],
   siphon: ["siphon", "希腊语"],
@@ -6084,6 +6137,7 @@ const SUFFIX_SRC = {
   ula: ["feminine ending", "拉丁语"],
   ule: ["endings  -ulus", "拉丁语"],
   ulent: ["-ulentus", "拉丁语"],
+  ulence: ["-ulentia", "拉丁语"],
   uncle: ["-oncle", "拉丁语"],
   ology: ["-logia", "希腊语"],
   graphy: ["graphein", "希腊语"],
@@ -6133,6 +6187,7 @@ const SUFFIX_SRC = {
   no: null, ny: null, on: null, op: null, ora: null, ot: null, ough: null,
   re: null, se: null, sm: ['-ismos', '希腊语'], ter: null, try: ['-erie', '古法语'],
   tus: null, use: null,
+  ee: ['-atus', '拉丁语'], sis: ['-sis', '希腊语'], cy: ['-tia', '拉丁语'], urn: ['-urnus', '拉丁语'],
 };
 
 /* ============================================================
@@ -6183,6 +6238,27 @@ const SRC_BY_WORD = {
   /* savant（2026-11-16）：sav 是法语 savoir（知道）的词干，不是 sapor（味道）。
      钉在这里，合并表的「词源」列和同源词归族都会用它，而不是全局 MORPH_SRC。 */
   savant: { sav: ['savoir', '法语'] },
+  parterre: { par: ['per'], terre: ['terra'] }, parterres: { par: ['per'], terre: ['terra'] },
+  parvenu: { par: ['per'], ven: ['venire'] }, parvenus: { par: ['per'], ven: ['venire'] },
+  parboil: { par: ['per'] }, parboiled: { par: ['per'] }, parboiling: { par: ['per'] }, parboils: { par: ['per'] },
+  terreplein: { terre: ['terra'], plein: ['plenus'] },
+  terrace: { terr: ['terra'] }, terraced: { terr: ['terra'] }, terrain: { terr: ['terra'] }, terrains: { terr: ['terra'] },
+  interment: { terr: ['terra'] }, disinterment: { terr: ['terra'] },
+  allergic: { all: ['allos', '希腊语'] }, traduce: { tra: ['trans'] }, traverse: { tra: ['trans'] },
+  ignoble: { ig: ['in-'] }, ignore: { i: ['in-'] }, biscuit: { bis: ['bi-'] },
+  control: { cont: ['contra'] }, byproduct: { by: ['bi', '古英语'] },
+  comedian: { comed: ['komoidia', '希腊语'] }, comedians: { comed: ['komoidia', '希腊语'] },
+  comedy: { comed: ['komoidia', '希腊语'] }, comedies: { comed: ['komoidia', '希腊语'] }, comedic: { comed: ['komoidia', '希腊语'] },
+  courtesy: { court: ['cohors'] }, courtesies: { court: ['cohors'] },
+  heresy: { her: ['hairein', '希腊语'] }, heresies: { her: ['hairein', '希腊语'] },
+  forensic: { forens: ['forum'] }, forensics: { forens: ['forum'] },
+  analgesic: { an: ['an-', '希腊语'], alges: ['algein', '希腊语'] }, analgesia: { an: ['an-', '希腊语'], alges: ['algein', '希腊语'] },
+  corpuscle: { corpus: ['corpus'] }, corpuscles: { corpus: ['corpus'] },
+  external: { exter: ['exter'] }, externally: { exter: ['exter'] },
+  gigantic: { gigant: ['gigas', '希腊语'] }, jovial: { jov: ['Jovis'] }, jovially: { jov: ['Jovis'] }, joviality: { jov: ['Jovis'] },
+  anxiety: { anx: ['angere'] }, anxieties: { anx: ['angere'] },
+  disdain: { dain: ['dignus'] }, disdains: { dain: ['dignus'] }, disdained: { dain: ['dignus'] }, disdaining: { dain: ['dignus'] }, disdainful: { dain: ['dignus'] },
+  esoteric: { eso: ['eso', '希腊语'] }, bucolic: { buc: ['bous', '希腊语'] },
   // —— man：兜底是 manus（手），可这词素还背着 man（人）/ manere（停留）/ manare（流）/ mania（狂）
   chairman: { man: ['man', '古英语'] }, congressman: { man: ['man', '古英语'] },
   draughtsman: { man: ['man', '古英语'] }, fisherman: { man: ['man', '古英语'] },
@@ -6427,12 +6503,21 @@ function rootRel(m) {
 }
 function morphSource(m, w, kind, mean) {
   const ww = String(w || '');
+  if (ww) {
+    const ov = srcOverride(ww, m);
+    if (ov === false) return null;
+    if (ov) return ov;
+  }
   if (kind === 'pre') {
     if (m === 'an' && /(无|否|缺|不)/.test(mean || '')) return { lang: '希腊语', word: 'an-' };
-    if (m === 'in' && ww && /^(in|inside|indoors|inland|infight|inner|inn)/.test(ww) && /内/.test(mean || '')) {
+    if (m === 'in' && ww && /^(?:in$|inside|indoors|inland|infight|inner|inn)/.test(ww) && /内/.test(mean || '')) {
       return { lang: '古英语', word: 'in' };
     }
     if (own(PREFIX_SRC, m)) { const v = PREFIX_SRC[m]; return { lang: v[1], word: v[0] }; }
+    if (m && m.indexOf('-') >= 0) {
+      const p0 = m.split('-').find(p => own(PREFIX_SRC, p));
+      if (p0) { const v = PREFIX_SRC[p0]; return { lang: v[1], word: v[0] }; }
+    }
   }
   if (kind === 'suf') {
     if (own(SUFFIX_SRC, m)) { const v = SUFFIX_SRC[m]; return v ? { lang: v[1], word: v[0] } : null; }
@@ -6442,6 +6527,7 @@ function morphSource(m, w, kind, mean) {
     if (PEN_POENA.test(ww)) return { lang: '拉丁语', word: 'poena', note: '惩罚；与 paene（几乎）同形异源' };
     if (PEN_PENIS.test(ww)) return { lang: '拉丁语', word: 'penis', note: '尾巴；与 paene（几乎）、poena（惩罚）同形异源' };
     if (PEN_PENNA.test(ww)) return { lang: '拉丁语', word: 'penna', note: '羽毛→笔；与上面几支同形异源' };
+    return { lang: '拉丁语', word: 'paene' };
   }
   if (m === 'pedo') {
     if (PEDO_CHILD.test(ww)) return { lang: '希腊语', word: 'pais', note: '儿童的构词形式，与表土壤的 pedon 同形异源' };
@@ -6453,6 +6539,111 @@ function morphSource(m, w, kind, mean) {
   }
   if (m === 'bar' && BAR_PRESS.test(ww)) {
     return { lang: '希腊语', word: 'baros', note: '与表「条、杆」的 barre 同形异源' };
+  }
+  const ms = String(mean || '') || (ww && own(HOMOGRAPH_SENSES, m) ? (() => {
+    const g = wordChineseGloss(ww);
+    const hit = g && HOMOGRAPH_SENSES[m].find(([re]) => re.test(g));
+    return hit ? hit[1] : '';
+  })() : '');
+  if (m === 'terr') {
+    if (/恐|吓|威慑|惊/.test(ms) || /^(?:terror|terribl|terrify|terrific|deter|undeter)/.test(ww)) {
+      return { lang: '拉丁语', word: 'terrere' };
+    }
+    return { lang: '拉丁语', word: 'terra' };
+  }
+  if (m === 'arch') {
+    if (/弓|拱|弧/.test(ms)) return { lang: '拉丁语', word: 'arcus' };
+    if (/古|原始|旧/.test(ms) || /^archai/.test(ww)) return { lang: '希腊语', word: 'arkhaios' };
+    return { lang: '希腊语', word: 'arkhos' };
+  }
+  if (m === 'cap') {
+    if (/头|首|帽/.test(ms) || /^(?:cap$|cap[ae]|capit|capt|decap|recap|bicep|tricep)/.test(ww) && !/captur|captiv|capab|capac/.test(ww)) {
+      return { lang: '拉丁语', word: 'caput' };
+    }
+    if (/抓|捕|容|占|俘|能力|概念|接受/.test(ms)) return { lang: '拉丁语', word: 'capere' };
+  }
+  if (m === 'sol') {
+    if (/太阳|日/.test(ms) || /^sol(?:ar|stice|i[ft])/.test(ww)) return { lang: '拉丁语', word: 'sol' };
+    if (/安慰|慰/.test(ms) || /^(?:consol|solac|inconsol)/.test(ww)) return { lang: '拉丁语', word: 'solari' };
+    if (/松|解|溶/.test(ms) || /^(?:solv|solut|solub|absol|dissol|resol)/.test(ww)) return { lang: '拉丁语', word: 'solvere' };
+    return { lang: '拉丁语', word: 'solus' };
+  }
+  if (m === 'vol') {
+    if (/卷|转|滚/.test(ms) || /(?:volv|volut|volub|volume)/.test(ww)) return { lang: '拉丁语', word: 'volvere' };
+    if (/愿|意|志/.test(ms) || /^vol(?:unt|it|ent)/.test(ww)) return { lang: '拉丁语', word: 'velle' };
+  }
+  if (m === 'van') {
+    if (/空|消|虚/.test(ms) || /^(?:vanish|vanit|evanesc|vain)/.test(ww)) return { lang: '拉丁语', word: 'vanus' };
+    if (/前/.test(ms) || /^(?:advanc|vant|avant)/.test(ww)) return { lang: '法语', word: 'avant' };
+  }
+  if (m === 'tent') {
+    if (/伸|展|注|意|图|张|帐/.test(ms) || /^(?:atten|inten|exten|preten|disten|ostent|portent|tent$|tentat)/.test(ww)) {
+      return { lang: '拉丁语', word: 'tendere' };
+    }
+    if (/持|握|保|拘|扣|留/.test(ms) || /^(?:conten|deten|reten|absten|susten)/.test(ww)) {
+      return { lang: '拉丁语', word: 'tenere' };
+    }
+  }
+  if (m === 'hum') {
+    if (/人|人类/.test(ms) || /^(?:human|inhuman|superhuman|subhuman)/.test(ww)) return { lang: '拉丁语', word: 'homo' };
+    if (/土|地|湿|卑|谦|埋/.test(ms) || /^(?:humus|humid|humbl|humil|exhum|inhum)/.test(ww)) return { lang: '拉丁语', word: 'humus' };
+  }
+  if (m === 'opt') {
+    if (/视|光|眼/.test(ms) || /^opt(?:ic|o|al|halm)/.test(ww)) return { lang: '希腊语', word: 'optos' };
+    if (/选|择|望/.test(ms)) return { lang: '拉丁语', word: 'optare' };
+  }
+  if (m === 'pass') {
+    if (/感|痛|忍|情|激|悲|被动/.test(ms) || /^(?:passion|compassion|impassion|passive|impassiv|passibl)/.test(ww)) {
+      return { lang: '拉丁语', word: 'pati' };
+    }
+    if (/通|过|步|通行/.test(ms)) return { lang: '拉丁语', word: 'passus' };
+  }
+  if (m === 'man') {
+    if (/留|居|保持|延续/.test(ms) || /^(?:remain|perman|imman)/.test(ww)) return { lang: '拉丁语', word: 'manere' };
+    if (/手/.test(ms)) return { lang: '拉丁语', word: 'manus' };
+  }
+  if (m === 'ver') {
+    if (/转|翻|倒|变|反向|宇宙|诗/.test(ms)) return { lang: '拉丁语', word: 'vertere' };
+    if (/真|实|核实|证实/.test(ms)) return { lang: '拉丁语', word: 'verus' };
+  }
+  if (m === 'port') {
+    if (/港|口岸|门|入口/.test(ms) || /^port(?:al|ico|land|side|$)|^(?:air|sea|pass|im|ex|im)port/.test(ww) && /港|口岸|门/.test(ms)) {
+      return { lang: '拉丁语', word: 'porta' };
+    }
+    if (/搬|运|带|携/.test(ms)) return { lang: '拉丁语', word: 'portare' };
+  }
+  if (m === 'cur') {
+    if (/跑|流|发生|奔/.test(ms) || /^(?:occur|recur|incur|concur|excur|discur|precur|curren|curs)/.test(ww)) {
+      return { lang: '拉丁语', word: 'currere' };
+    }
+  }
+  if (m === 'val') {
+    if (/告|辞/.test(ms) || /^valedict/.test(ww)) return { lang: '拉丁语', word: 'vale' };
+  }
+  if (m === 'fin') {
+    if (/鳍/.test(ms)) return { lang: '古英语', word: 'finn' };
+  }
+  if (m === 'pel') {
+    if (/皮|毛|膜/.test(ms)) return { lang: '拉丁语', word: 'pellis' };
+  }
+  if (m === 'pat') {
+    if (/父|祖/.test(ms)) return { lang: '拉丁语', word: 'pater' };
+    if (/忍|感|痛|病/.test(ms)) return { lang: '拉丁语', word: 'pati' };
+  }
+  if (m === 'mon') {
+    if (/单|独|一/.test(ms) || /^(?:mono|monarch|monast|monog|monol|monop|monot)/.test(ww)) {
+      return { lang: '希腊语', word: 'monos' };
+    }
+    if (/警|提|记|劝/.test(ms)) return { lang: '拉丁语', word: 'monere' };
+  }
+  if (m === 'ton') {
+    if (/音|调|弦|张力/.test(ms)) return { lang: '希腊语', word: 'tonos' };
+  }
+  if (m === 'leg') {
+    if (/法|律|立/.test(ms) || /^leg(?:al|isl|itim)/.test(ww)) return { lang: '拉丁语', word: 'lex' };
+  }
+  if (m === 'ren') {
+    if (/肾/.test(ms) || /^(?:ren(?:al|in)|adren|interren)/.test(ww)) return { lang: '拉丁语', word: 'ren' };
   }
   return src || (own(ROOTS, m) && ROOTS[m][2]);
 }
@@ -7285,7 +7476,9 @@ function findCognates(word) {
       const seenSrc = new Set();
       // 只查词根的同源（allRoots 里还混着前缀/后缀，它们的来源条目太泛，列出来是噪音）
       for (const rm of (bd.roots || []).map(x => x.m)) {
-        const src = morphSource(rm, word);
+        const ov = srcOverride(word, rm);
+        if (ov === false) continue;
+        const src = ov || morphSource(rm, word, 'root');
         if (!src || !src.lang || !src.word) continue;
         const key = src.lang + '\u0001' + src.word;
         if (seenSrc.has(key)) continue;
@@ -7343,6 +7536,7 @@ const BASEWORDS = {
      → 迭代剔除肇事候选（8 条）→ 最终 892 条。
      测量：扫 8296 词 → 由无到有 4792、丢失 0、改写 301。 */
   "moment": "n. 片刻, 瞬间, 重要, 阶段, 力矩\\n[医] 片刻, 瞬间, 时机, 因素, 矩",
+  "season": "n. 季节, 时期\\nvt. 给...调味, 使适应",
   "still": "n. 蒸馏室, 寂静, 剧照\\nv. 蒸馏, (使)平静, (使)静止\\na. 静止的, 不动的, 静寂的, 不起泡的, 静物摄影的\\nadv. 仍然, 更, 静止地\\nconj. 然而, 但是",
   "usual": "a. 平常的, 通常的",
   "wheel": "n. 轮子, 车轮, 轮, 方向盘, 旋转, 机构, 重要人物\\nvt. 使旋转, 转动, 使转向\\nvi. 旋转, 转弯, 盘旋",
@@ -11062,6 +11256,101 @@ const WORD_SPLIT = {
   "croissant": {"prefix":null,"roots":[["croissant","新月形；羊角面包（法语借词，本义「生长」）"]],"suffixes":[]},
   "savant": {"prefix":null,"roots":[["sav","知道（法语 savoir ← 拉丁 sapere 有智慧）"]],"suffixes":[["ant","法语现在分词/名词后缀，…的人"]]},
   "sunlit": {"prefix":null,"roots":[["sun","太阳"],["lit","照亮的（light 的过去分词）"]],"suffixes":[]},
+  /* 古典希腊/拉丁派生补全（2026-12-01）：避免短词根全局撞车，按词锁定准确分解 */
+  "adhesion": {"prefix":"ad","roots":[["hes","黏附 拉丁语 haerere（粘着、附着）"]],"suffixes":[["ion","名词后缀"]]},
+  "adhesions": {"prefix":"ad","roots":[["hes","黏附 拉丁语 haerere（粘着、附着）"]],"suffixes":[["ion","名词后缀"],["s","复数后缀"]]},
+  "adhesive": {"prefix":"ad","roots":[["hes","黏附 拉丁语 haerere（粘着、附着）"]],"suffixes":[["ive","形容词/名词后缀"]]},
+  "adhesives": {"prefix":"ad","roots":[["hes","黏附 拉丁语 haerere（粘着、附着）"]],"suffixes":[["ive","形容词/名词后缀"],["s","复数后缀"]]},
+  "adhesiveness": {"prefix":"ad","roots":[["hes","黏附 拉丁语 haerere（粘着、附着）"]],"suffixes":[["ive","形容词后缀"],["ness","名词后缀"]]},
+  "deprecation": {"prefix":"de","roots":[["prec","祈祷、请求 拉丁语 precari"]],"suffixes":[["ation","名词后缀"]]},
+  "deprecations": {"prefix":"de","roots":[["prec","祈祷、请求 拉丁语 precari"]],"suffixes":[["ation","名词后缀"],["s","复数后缀"]]},
+  "deprecatory": {"prefix":"de","roots":[["prec","祈祷、请求 拉丁语 precari"]],"suffixes":[["atory","形容词后缀"]]},
+  "imprecation": {"prefix":"im","roots":[["prec","祈祷、请求 拉丁语 precari"]],"suffixes":[["ation","名词后缀"]]},
+  "imprecations": {"prefix":"im","roots":[["prec","祈祷、请求 拉丁语 precari"]],"suffixes":[["ation","名词后缀"],["s","复数后缀"]]},
+  "imprecatory": {"prefix":"im","roots":[["prec","祈祷、请求 拉丁语 precari"]],"suffixes":[["atory","形容词后缀"]]},
+  "archaism": {"prefix":null,"roots":[["archai","古老的 希腊语 arkhaios"]],"suffixes":[["ism","名词后缀，表主义、风格"]]},
+  "archaisms": {"prefix":null,"roots":[["archai","古老的 希腊语 arkhaios"]],"suffixes":[["ism","名词后缀，表主义、风格"],["s","复数后缀"]]},
+  "archaist": {"prefix":null,"roots":[["archai","古老的 希腊语 arkhaios"]],"suffixes":[["ist","名词后缀，表人(…者)"]]},
+  "parodist": {"prefix":null,"roots":[["parod","仿作、戏谑诗 希腊语 paroidia"]],"suffixes":[["ist","名词后缀，表人(…者)"]]},
+  "parodists": {"prefix":null,"roots":[["parod","仿作、戏谑诗 希腊语 paroidia"]],"suffixes":[["ist","名词后缀，表人(…者)"],["s","复数后缀"]]},
+  "parodic": {"prefix":null,"roots":[["parod","仿作、戏谑诗 希腊语 paroidia"]],"suffixes":[["ic","形容词后缀，…的"]]},
+  "parodistic": {"prefix":null,"roots":[["parod","仿作、戏谑诗 希腊语 paroidia"]],"suffixes":[["istic","形容词后缀"]]},
+  "solipsism": {"prefix":null,"roots":[["sol","单独 拉丁语 solus"],["ips","自己 拉丁语 ipse"]],"suffixes":[["ism","名词后缀，表主义、学说"]]},
+  "solipsistic": {"prefix":null,"roots":[["sol","单独 拉丁语 solus"],["ips","自己 拉丁语 ipse"]],"suffixes":[["istic","形容词后缀"]]},
+  "defamatory": {"prefix":"de","roots":[["fam","名声、传言 拉丁语 fama"]],"suffixes":[["atory","形容词后缀"]]},
+  "nondefamatory": {"prefix":"non-de","roots":[["fam","名声、传言 拉丁语 fama"]],"suffixes":[["atory","形容词后缀"]]},
+  "conservatism": {"prefix":"con","roots":[["serv","保存、保持 拉丁语 servare"]],"suffixes":[["atism","名词后缀，表主义、倾向（源自 -ative + -ism）"]]},
+  "alluvium": {"prefix":"al","roots":[["luv","冲刷、冲积 拉丁语 luere"]],"suffixes":[["ium","名词后缀，构成名词"]]},
+  "alluvial": {"prefix":"al","roots":[["luv","冲刷、冲积 拉丁语 luere"]],"suffixes":[["ial","形容词后缀，…的"]]},
+  "alluvia": {"prefix":"al","roots":[["luv","冲刷、冲积 拉丁语 luere"]],"suffixes":[["ia","拉丁语复数后缀（-ium 的复数）"]]},
+  /* 柯林斯/BNC高频与增强空拆补全（2026-12-01） */
+  "glorification": {"prefix":null,"roots":[["glor","荣耀 拉丁语 gloria"]],"suffixes":[["ification","名词后缀，使…化的过程"]]},
+  "ancestral": {"prefix":null,"roots":[["ancestr","祖先（ancestor 词干） 拉丁语 antecessor"]],"suffixes":[["al","形容词后缀，…的"]]},
+  "chivalric": {"prefix":null,"roots":[["chivalr","骑士精神 古法语 chevalerie"]],"suffixes":[["ic","形容词后缀，…的"]]},
+  "impetuosity": {"prefix":"im","roots":[["pet","追求、冲向 拉丁语 petere"]],"suffixes":[["uosity","名词后缀，充满…的性质"]]},
+  "intransigence": {"prefix":"in-trans","preMeaning":"不、无；横穿、跨越","roots":[["ig","驱动、行动 拉丁语 agere"]],"suffixes":[["ence","名词后缀，状态、性质"]]},
+  "onomatopoeic": {"prefix":null,"roots":[["onomat","名称 希腊语 onoma"],["poe","创造、制作 希腊语 poiein"]],"suffixes":[["ic","形容词后缀，…的"]]},
+  "sycophancy": {"prefix":null,"roots":[["syco","无花果 希腊语 sykon"],["phant","显示、揭发 希腊语 phainein"]],"suffixes":[["cy","名词后缀，行为、状态"]]},
+  "tragicomic": {"prefix":null,"roots":[["trag","悲剧 希腊语 tragoidia"],["com","喜剧 希腊语 komoidia"]],"suffixes":[["ic","形容词后缀，…的"]]},
+  "tragicomedy": {"prefix":null,"roots":[["trag","悲剧 希腊语 tragoidia"],["com","喜剧 希腊语 komoidia"]],"suffixes":[["edy","名词后缀（源自 -oidia）"]]},
+  "stadia": {"prefix":null,"roots":[["stad","赛场、测量站 希腊语 stadion"]],"suffixes":[["ia","拉丁语复数后缀（-ium 的复数）"]]},
+  "millennia": {"prefix":null,"roots":[["mill","千 拉丁语 mille"],["enn","年 拉丁语 annus"]],"suffixes":[["ia","拉丁语复数后缀（-ium 的复数）"]]},
+  "beautify": {"prefix":null,"roots":[["beaut","美丽 古法语 beaute"]],"suffixes":[["ify","动词后缀，使…化"]]},
+  "airlift": {"prefix":null,"roots":[["air","空气、空中"],["lift","举起、运送"]],"suffixes":[]},
+  "betoken": {"prefix":"be","roots":[["token","象征、标志 古英语 tacn"]],"suffixes":[]},
+  /* parterre / par- / terr(e) 与未拆高频词补全（2026-12-02） */
+  "parterre": {"prefix":"par","roots":[["terre","土地、地面（法语 terre ← 拉丁语 terra）"]],"suffixes":[]},
+  "parterres": {"prefix":"par","roots":[["terre","土地、地面（法语 terre ← 拉丁语 terra）"]],"suffixes":[["s","复数后缀"]]},
+  "parvenu": {"prefix":"par","roots":[["ven","来、到达（拉丁语 venire / 法语 venir）"]],"suffixes":[["u","法语过去分词词尾"]]},
+  "parvenus": {"prefix":"par","roots":[["ven","来、到达（拉丁语 venire / 法语 venir）"]],"suffixes":[["u","法语过去分词词尾"],["s","复数后缀"]]},
+  "parboil": {"prefix":"par","roots":[["boil","煮沸（古法语 parboillir，原义彻底煮，后受 part 影响指半煮）"]],"suffixes":[]},
+  "parboiled": {"prefix":"par","roots":[["boil","煮沸"]],"suffixes":[["ed","过去式/过去分词后缀"]]},
+  "parboiling": {"prefix":"par","roots":[["boil","煮沸"]],"suffixes":[["ing","现在分词/动名词后缀"]]},
+  "parboils": {"prefix":"par","roots":[["boil","煮沸"]],"suffixes":[["s","复数/第三人称单数后缀"]]},
+  "terreplein": {"prefix":null,"roots":[["terre","土地、土方（法语 terre ← 拉丁语 terra）"],["plein","满、平（法语 plein ← 拉丁语 plenus）"]],"suffixes":[]},
+  "terraced": {"prefix":null,"roots":[["terr","土地（拉丁语 terra）"]],"suffixes":[["ace","名词/平台后缀"],["ed","过去式/过去分词或形容词后缀"]]},
+  "terrains": {"prefix":null,"roots":[["terr","土地（拉丁语 terra）"]],"suffixes":[["ain","名词后缀"],["s","复数后缀"]]},
+  "interment": {"prefix":"in","roots":[["terr","土地、埋入土中（拉丁语 terra）"]],"suffixes":[["ment","名词后缀，表行为、结果"]]},
+  "disinter": {"prefix":"dis-in","roots":[["terr","土地、埋入土中（拉丁语 terra）"]],"suffixes":[]},
+  "disinterment": {"prefix":"dis-in","roots":[["terr","土地、埋入土中（拉丁语 terra）"]],"suffixes":[["ment","名词后缀，表行为、结果"]]},
+  "comedian": {"prefix":null,"roots":[["comed","喜剧（希腊语 komoidia：komos 狂欢 + aoide 歌）"]],"suffixes":[["ian","名词后缀，…的人"]]},
+  "comedians": {"prefix":null,"roots":[["comed","喜剧（希腊语 komoidia）"]],"suffixes":[["ian","名词后缀，…的人"],["s","复数后缀"]]},
+  "comedy": {"prefix":null,"roots":[["comed","喜剧（希腊语 komoidia：komos 狂欢 + aoide 歌）"]],"suffixes":[["y","名词后缀"]]},
+  "comedies": {"prefix":null,"roots":[["comed","喜剧（希腊语 komoidia）"]],"suffixes":[["y","名词后缀"],["es","复数后缀"]]},
+  "comedic": {"prefix":null,"roots":[["comed","喜剧（希腊语 komoidia）"]],"suffixes":[["ic","形容词后缀，…的"]]},
+  "craftsmanship": {"prefix":null,"roots":[["craft","手艺、技艺"]],"suffixes":[["s","连接字母"],["manship","名词后缀，技艺、资格"]]},
+  "courtesy": {"prefix":null,"roots":[["court","宫廷、礼貌（古法语 cort ← 拉丁语 cohors）"]],"suffixes":[["esy","名词后缀，表性质、举止（古法语 -eisie）"]]},
+  "courtesies": {"prefix":null,"roots":[["court","宫廷、礼貌"]],"suffixes":[["esy","名词后缀"],["es","复数后缀"]]},
+  "heresy": {"prefix":null,"roots":[["her","选择、取（希腊语 hairein 取/选）"]],"suffixes":[["esy","名词后缀，表主张、学派（希腊语 -sis）"]]},
+  "heresies": {"prefix":null,"roots":[["her","选择、取（希腊语 hairein）"]],"suffixes":[["esy","名词后缀"],["es","复数后缀"]]},
+  "folksy": {"prefix":null,"roots":[["folk","民间、民众（古英语 folc）"]],"suffixes":[["sy","形容词后缀，有…风味的"]]},
+  "whimsy": {"prefix":null,"roots":[["whim","奇想、怪念"]],"suffixes":[["sy","名词后缀"]]},
+  "pigsty": {"prefix":null,"roots":[["pig","猪"],["sty","猪圈（古英语 stig）"]],"suffixes":[]},
+  "forensic": {"prefix":null,"roots":[["forens","公共广场、法庭（拉丁语 forensis ← forum）"]],"suffixes":[["ic","形容词后缀，…的"]]},
+  "forensics": {"prefix":null,"roots":[["forens","公共广场、法庭（拉丁语 forensis）"]],"suffixes":[["ic","形容词/名词后缀"],["s","复数后缀"]]},
+  "analgesic": {"prefix":"an","preMeaning":"无、不（希腊语 an-）","roots":[["alges","疼痛（希腊语 algein/algesis）"]],"suffixes":[["ic","形容词/名词后缀"]]},
+  "analgesia": {"prefix":"an","preMeaning":"无、不（希腊语 an-）","roots":[["alges","疼痛（希腊语 algein/algesis）"]],"suffixes":[["ia","名词后缀，表病症/状态"]]},
+  "decibel": {"prefix":"deci","roots":[["bel","贝尔（声音强度单位，纪念 Alexander Graham Bell）"]],"suffixes":[]},
+  "decibels": {"prefix":"deci","roots":[["bel","贝尔（声音强度单位）"]],"suffixes":[["s","复数后缀"]]},
+  "corpuscle": {"prefix":null,"roots":[["corpus","身体、微粒（拉丁语 corpus）"]],"suffixes":[["cle","小后缀：小的…（像中文的儿字）（拉丁语 -culum）"]]},
+  "corpuscles": {"prefix":null,"roots":[["corpus","身体、微粒（拉丁语 corpus）"]],"suffixes":[["cle","小后缀：小的…（像中文的儿字）"],["s","复数后缀"]]},
+  "external": {"prefix":null,"roots":[["exter","外部、外侧（拉丁语 exter/externus）"]],"suffixes":[["n","词干扩展"],["al","形容词后缀，…的"]]},
+  "externally": {"prefix":null,"roots":[["exter","外部、外侧（拉丁语 exter/externus）"]],"suffixes":[["n","词干扩展"],["al","形容词后缀"],["ly","副词后缀"]]},
+  "gigantic": {"prefix":null,"roots":[["gigant","巨人（希腊语 gigas/gigantos）"]],"suffixes":[["ic","形容词后缀，…的"]]},
+  "jovial": {"prefix":null,"roots":[["jov","木星、朱庇特（拉丁语 Jovis，占星称生于木星下性格快活）"]],"suffixes":[["ial","形容词后缀，…的"]]},
+  "jovially": {"prefix":null,"roots":[["jov","木星、朱庇特（拉丁语 Jovis）"]],"suffixes":[["ial","形容词后缀"],["ly","副词后缀"]]},
+  "joviality": {"prefix":null,"roots":[["jov","木星、朱庇特（拉丁语 Jovis）"]],"suffixes":[["ial","形容词后缀"],["ity","名词后缀"]]},
+  "anxiety": {"prefix":null,"roots":[["anx","焦虑、勒紧（拉丁语 anxius ← angere）"]],"suffixes":[["iety","名词后缀，表状态、性质（-ity 变体）"]]},
+  "anxieties": {"prefix":null,"roots":[["anx","焦虑、勒紧（拉丁语 anxius）"]],"suffixes":[["iety","名词后缀"],["es","复数后缀"]]},
+  "disdain": {"prefix":"dis","roots":[["dain","认为值得（古法语 deignier ← 拉丁语 dignus）"]],"suffixes":[]},
+  "disdains": {"prefix":"dis","roots":[["dain","认为值得"]],"suffixes":[["s","复数/第三人称单数后缀"]]},
+  "disdained": {"prefix":"dis","roots":[["dain","认为值得"]],"suffixes":[["ed","过去式/过去分词后缀"]]},
+  "disdaining": {"prefix":"dis","roots":[["dain","认为值得"]],"suffixes":[["ing","现在分词/动名词后缀"]]},
+  "disdainful": {"prefix":"dis","roots":[["dain","认为值得"]],"suffixes":[["ful","形容词后缀，充满…的"]]},
+  "dearth": {"prefix":null,"roots":[["dear","昂贵、稀缺（古英语 deore）"]],"suffixes":[["th","抽象名词后缀"]]},
+  "esoteric": {"prefix":"eso","roots":[["teric","比较级形容词构词成分（希腊语 -terikos：更向内的）"]],"suffixes":[]},
+  "bucolic": {"prefix":null,"roots":[["buc","牛（希腊语 bous）"],["olic","放牧/田园（希腊语 boukolos 牧牛人）"]],"suffixes":[]},
+  "mortgagee": {"prefix":null,"roots":[["mortgage","抵押（法语 mort 死 + gage 质押）"]],"suffixes":[["ee","名词后缀，动作承受者（受押人）"]]},
   /* -lit 复合词（2026-11-01）：candlelit 原来落到 partial → cand|??lelit。
      lit 是 light 的不规则过去分词；ROOTS 里的 lit 是"字母"（拉丁 littera，liter/literal 用），
      全局加"照亮"基本词会把 obliterate 一族带偏，所以按单词逐条切，只在这些词内生效。 */
@@ -11273,7 +11562,7 @@ const WORD_SPLIT = {
   "allocation": {"prefix":"al","roots":[["loc","位置"]],"suffixes":[["ation","名词后缀"]]},
   "allot": {"prefix":null,"roots":[["al","向"],["lot","份额"]],"suffixes":[]},
   "allow": {"prefix":null,"roots":[["al","向 拉丁语 ad-（朝向）"],["low","赞扬 拉丁语 laudare（赞扬）"]],"suffixes":[]},
-  "alloy": {"prefix":null,"roots":[["al","to"],["loy","bind"]],"suffixes":[]},
+  "alloy": {"prefix":"al","roots":[["loy","结合、融合（古法语 aloyer ← 拉丁语 alligare）"]],"suffixes":[]},
   "allude": {"prefix":null,"roots":[["ad","向"],["lude","玩耍"]],"suffixes":[]},
   "allure": {"prefix":null,"roots":[["al","向"],["lure","引诱"]],"suffixes":[]},
   "alluring": {"prefix":"al","roots":[["lure","引诱 古法语 loirre（“诱饵”）"]],"suffixes":[["ing","形容词后缀"]]},
@@ -11690,7 +11979,7 @@ const WORD_SPLIT = {
   "blanket": {"prefix":null,"roots":[["blanc","白色 古法语 blanc（白色）"]],"suffixes":[["et","小后缀"]]},
   "blasphemy": {"prefix":null,"roots":[["blas","伤害"],["phem","言语"]],"suffixes":[["y","名词后缀"]]},
   "blast": {"prefix":null,"roots":[["bl","气流/爆炸 古英语 blǣst（气流、吹动）"]],"suffixes":[["ast","名词后缀"]]},
-  "blatant": {"prefix":null,"roots":[["blat","拟声：刺耳声音"]],"suffixes":[["ant","形容词后缀 拉丁语 -antem）"]]},
+  "blatant": {"prefix":null,"roots":[["blat","拟声：刺耳声音"]],"suffixes":[["ant","形容词后缀（拉丁语 -antem）"]]},
   "bleachers": {"prefix":null,"roots":[["bleach","漂白"],["ers","名词后缀，表场所"]],"suffixes":[]},
   "bleary": {"prefix":null,"roots":[["blear","模糊的"]],"suffixes":[["y","形容词后缀"]]},
   "blemish": {"prefix":null,"roots":[["blem","污损 中古英语 blesmissen（污损）"]],"suffixes":[["ish","动词/名词后缀"]]},
@@ -11783,7 +12072,7 @@ const WORD_SPLIT = {
   "cafe": {"prefix":null,"roots":[["caf","咖啡 法语 café（咖啡）"]],"suffixes":[["e","名词后缀"]]},
   "cage": {"prefix":null,"roots":[["cag","捕捉/围栏 拉丁语 cavea（意为“围栏、洞穴”）"]],"suffixes":[["e","无实义后缀"]]},
   "cajole": {"prefix":null,"roots":[["caj","欺骗 法语方言 cajoler（哄骗）"],["ole","反复动作"]],"suffixes":[]},
-  "calamity": {"prefix":null,"roots":[["calam","灾难 拉丁语 calamitas"]],"suffixes":[["ity","名词后缀 拉丁语 -itas）"]]},
+  "calamity": {"prefix":null,"roots":[["calam","灾难 拉丁语 calamitas"]],"suffixes":[["ity","名词后缀（拉丁语 -itas）"]]},
   "calculate": {"prefix":null,"roots":[["calcul","小石子"]],"suffixes":[["ate","动词后缀"]]},
   "calculated": {"prefix":null,"roots":[["calcul","计算"]],"suffixes":[["ate","动词后缀"],["ed","形容词后缀"]]},
   "calculating": {"prefix":null,"roots":[["calculat","计算"]],"suffixes":[["ing","形容词后缀"]]},
@@ -11811,7 +12100,7 @@ const WORD_SPLIT = {
   "canorous": {"prefix":null,"roots":[["canor","歌声 拉丁语 canor（歌声、旋律）"]],"suffixes":[["ous","形容词后缀 拉丁语 -osus"]]},
   "capability": {"prefix":null,"roots":[["cap","抓住/掌握"],["abil","能力"]],"suffixes":[["ity","名词后缀"]]},
   "capacious": {"prefix":null,"roots":[["capac","容纳"]],"suffixes":[["ious","形容词后缀"]]},
-  "capital": {"prefix":null,"roots":[["cap","头 拉丁语 caput（头）"]],"suffixes":[["it","连接字母"],["al","形容词后缀 拉丁语 -alis）"]]},
+  "capital": {"prefix":null,"roots":[["cap","头 拉丁语 caput（头）"]],"suffixes":[["it","连接字母"],["al","形容词后缀（拉丁语 -alis）"]]},
   "capitalize": {"prefix":null,"roots":[["capital","资本；首要的 拉丁语 capitalis（“与头有关的”）"]],"suffixes":[["ize","动词后缀"]]},
   "capitulate": {"prefix":null,"roots":[["capit","头 拉丁语 caput（头）"],["ul","小后缀"]],"suffixes":[["ate","动词后缀"]]},
   "capricious": {"prefix":null,"roots":[["capr","山羊 拉丁语 caper（山羊）"],["icious","形容词后缀 拉丁语 -icius"]],"suffixes":[]},
@@ -11866,7 +12155,7 @@ const WORD_SPLIT = {
   "ceiling": {"prefix":null,"roots":[["ceil","覆盖"]],"suffixes":[["ing","名词后缀"]]},
   "celebrated": {"prefix":null,"roots":[["celebrat","庆祝/赞美"]],"suffixes":[["ed","形容词后缀"]]},
   "celebrity": {"prefix":null,"roots":[["celebr","庆祝/著名"]],"suffixes":[["ity","名词后缀"]]},
-  "celestial": {"prefix":null,"roots":[["cele","天空 拉丁语 caelum（天空）"],["st","拉丁名词后缀"],["ial","形容词后缀 拉丁语 -ialis）"]],"suffixes":[]},
+  "celestial": {"prefix":null,"roots":[["cele","天空 拉丁语 caelum（天空）"],["st","拉丁名词后缀"],["ial","形容词后缀（拉丁语 -ialis）"]],"suffixes":[]},
   "celibate": {"prefix":null,"roots":[["celib","独身 拉丁语 caelebs（未婚的、独身的）"]],"suffixes":[["ate","形容词后缀"]]},
   "cello": {"prefix":null,"roots":[["cell","小"]],"suffixes":[["o","组合形式的连接元音；意/西/葡语名词词尾"]]},
   "cemetery": {"prefix":null,"roots":[["cemet","睡眠 希腊语 koimētērion（“睡眠场所”）"]],"suffixes":[["ery","场所"]]},
@@ -12282,7 +12571,7 @@ const WORD_SPLIT = {
   "criticism": {"prefix":null,"roots":[["critic","评判者 希腊语 kritikos（“能判断的”）"]],"suffixes":[["ism","行为或理论 希腊语 -ismos"]]},
   "criticize": {"prefix":null,"roots":[["critic","批评者 希腊语 kritikos（“能判断的”）"]],"suffixes":[["ize","动词后缀 希腊语 -izein"]]},
   "critique": {"prefix":null,"roots":[["crit","判断 希腊语 kritikos（“判断的”）"],["ique","名词后缀"]],"suffixes":[]},
-  "crochet": {"prefix":null,"roots":[["croc","hook"]],"suffixes":[["et","small"]]},
+  "crochet": {"prefix":null,"roots":[["croc","钩（古法语 croc）"]],"suffixes":[["et","小后缀：小的…（像中文的儿字）"]]},
   "crockery": {"prefix":null,"roots":[["crock","罐"]],"suffixes":[["ery","集合名词后缀"]]},
   "crotchety": {"prefix":null,"roots":[["crotchet","奇想"]],"suffixes":[["y","形容词后缀"]]},
   "crucify": {"prefix":null,"roots":[["cruc","十字架 拉丁语 crux（十字架）"]],"suffixes":[["ify","使…化"]]},
@@ -12345,7 +12634,7 @@ const WORD_SPLIT = {
   "debate": {"prefix":null,"roots":[["de","完全"],["bate","击打 拉丁语 battuere（击打）"]],"suffixes":[]},
   "debilitate": {"prefix":"de","roots":[["bilit","力量"]],"suffixes":[["ate","使成为"]]},
   "debility": {"prefix":null,"roots":[["debil","使虚弱"]],"suffixes":[["ity","名词后缀"]]},
-  "debonair": {"prefix":"de","roots":[["bon","good"],["air","manner, appearance"]],"suffixes":[]},
+  "debonair": {"prefix":"de","roots":[["bon","好、善（古法语 bon ← 拉丁语 bonus）"],["air","风度、气质（法语 air）"]],"suffixes":[]},
   "debouch": {"prefix":null,"roots":[["de","离开"],["bouche","口"]],"suffixes":[]},
   "debris": {"prefix":null,"roots":[["de","脱离 拉丁语前缀 de-"],["bris","破碎 古法语 brisier（破碎）"]],"suffixes":[]},
   "decant": {"prefix":null,"roots":[["de","离开，移除"],["cant","边，侧面"]],"suffixes":[]},
@@ -12449,7 +12738,7 @@ const WORD_SPLIT = {
   "deregulate": {"prefix":null,"roots":[["de","去除"],["regulate","管制 拉丁语 regula（规则）"]],"suffixes":[]},
   "derelict": {"prefix":null,"roots":[["de","完全"],["relict","遗留 拉丁语 relictus（relinquere 的过去分词）"]],"suffixes":[]},
   "dereliction": {"prefix":"de","roots":[["relict","遗弃"]],"suffixes":[["ion","名词后缀"]]},
-  "derision": {"prefix":null,"roots":[["deride","嘲笑 拉丁语 deridere"]],"suffixes":[["sion","名词后缀 拉丁语 -tio）"]]},
+  "derision": {"prefix":null,"roots":[["deride","嘲笑 拉丁语 deridere"]],"suffixes":[["sion","名词后缀（拉丁语 -tio）"]]},
   "derivation": {"prefix":"de","roots":[["riv","河流"]],"suffixes":[["ation","名词后缀"]]},
   "derivative": {"prefix":null,"roots":[["derive","源自"]],"suffixes":[["ative","形容词后缀"]]},
   "derive": {"prefix":null,"roots":[["de","向下/分离"],["rive","河流 拉丁语 rivus（河流）"]],"suffixes":[]},
@@ -13491,7 +13780,7 @@ const WORD_SPLIT = {
   "hatchet": {"prefix":null,"roots":[["hatch","砍伐"]],"suffixes":[["et","指小后缀"]]},
   "haughty": {"prefix":null,"roots":[["haught","高 中古英语 haute（高的）"]],"suffixes":[["y","形容词后缀"]]},
   "haven": {"prefix":null,"roots":[["hav","抓住 古英语 'hæfen'"]],"suffixes":[["en","名词后缀"]]},
-  "haversack": {"prefix":null,"roots":[["haver","sack"],["sack","bag"]],"suffixes":[]},
+  "haversack": {"prefix":null,"roots":[["haver","燕麦（中古低地德语 haver，原指装燕麦干粮的袋）"],["sack","袋子"]],"suffixes":[]},
   "hazard": {"prefix":null,"roots":[["haz","机会 阿拉伯语 al-zahr（الزهر）"]],"suffixes":[["ard","名词后缀"]]},
   "hazy": {"prefix":null,"roots":[["haz","薄雾 中古英语 hase（薄雾）"]],"suffixes":[["y","形容词后缀"]]},
   "headhunter": {"prefix":null,"roots":[["head","头"],["hunt","狩猎"]],"suffixes":[["er","者"]]},
@@ -13675,14 +13964,14 @@ const WORD_SPLIT = {
   "imperturbable": {"prefix":"im","roots":[["perturb","扰乱"]],"suffixes":[["able","能够…的"]]},
   "impervious": {"prefix":"im","roots":[["per","穿过"],["vious","形容词后缀"]],"suffixes":[]},
   "impinge": {"prefix":"im","roots":[["ping","击打 pingere（原义为“刺、戳”）"]],"suffixes":[["e","无实义"]]},
-  "implement": {"prefix":"im","roots":[["ple","填满"]],"suffixes":[["ment","名词后缀 拉丁语 -mentum）"]]},
+  "implement": {"prefix":"im","roots":[["ple","填满"]],"suffixes":[["ment","名词后缀（拉丁语 -mentum）"]]},
   "implode": {"prefix":null,"roots":[["im","向内"],["plode","爆炸"]],"suffixes":[]},
   "implore": {"prefix":null,"roots":[["im","加强"],["plore","哭泣"]],"suffixes":[]},
   "imply": {"prefix":null,"roots":[["im","向内"],["ply","折叠"]],"suffixes":[]},
   "impolitic": {"prefix":null,"roots":[["im","不，非"],["politic","精明的，明智的"]],"suffixes":[]},
   "importune": {"prefix":null,"roots":[["im","不，无"],["portune","合适的，有利的"]],"suffixes":[]},
-  "impose": {"prefix":null,"roots":[["im","upon"],["pose","put"]],"suffixes":[]},
-  "impossible": {"prefix":"im","roots":[["poss","能够 拉丁语 posse"]],"suffixes":[["ible","形容词后缀 拉丁语 -ibilis）"]]},
+  "impose": {"prefix":"im","roots":[["pose","放置（拉丁语 ponere / 法语 poser）"]],"suffixes":[]},
+  "impossible": {"prefix":"im","roots":[["poss","能够 拉丁语 posse"]],"suffixes":[["ible","形容词后缀（拉丁语 -ibilis）"]]},
   "impotent": {"prefix":"im","roots":[["pot","力量 拉丁语 'potis'（有力量的）"]],"suffixes":[["ent","形容词后缀"]]},
   "impudent": {"prefix":"im","roots":[["pud","羞耻"]],"suffixes":[["ent","形容词后缀"]]},
   "impugn": {"prefix":null,"roots":[["im","向內；反对"],["pugn","击打"]],"suffixes":[]},
@@ -15000,7 +15289,7 @@ const WORD_SPLIT = {
   "polio": {"prefix":null,"roots":[["poli","灰色 希腊语 polios（πολιός）"]],"suffixes":[["o","名词后缀"]]},
   "polish": {"prefix":null,"roots":[["pol","光滑 拉丁语 polire（磨光、使光滑）"]],"suffixes":[["ish","动词后缀"]]},
   "polite": {"prefix":null,"roots":[["pol","打磨 拉丁语 polire（打磨、抛光）"]],"suffixes":[["ite","形容词后缀"]]},
-  "political": {"prefix":null,"roots":[["polit","城邦/政治 希腊语 polis（城邦）"]],"suffixes":[["ic","形容词后缀 拉丁语 -icus）"],["al","形容词后缀 拉丁语 -alis）"]]},
+  "political": {"prefix":null,"roots":[["polit","城邦/政治 希腊语 polis（城邦）"]],"suffixes":[["ic","形容词后缀（拉丁语 -icus）"],["al","形容词后缀（拉丁语 -alis）"]]},
   "politics": {"prefix":null,"roots":[["polit","城邦/公民 希腊语 polis（城邦）"]],"suffixes":[["ics","学科/实践 希腊语后缀 -ikos"]]},
   "pollinate": {"prefix":null,"roots":[["pollen","花粉 拉丁语 pollen（细粉末/花粉）"]],"suffixes":[["ate","动词后缀"]]},
   "pollutant": {"prefix":null,"roots":[["pollut","污染"]],"suffixes":[["ant","名词后缀，表示施动者或事物"]]},
@@ -15095,7 +15384,7 @@ const WORD_SPLIT = {
   "preposterous": {"prefix":"pre","roots":[["poster","后 拉丁语 posterus（后）"]],"suffixes":[["ous","形容词后缀"]]},
   "prerequisite": {"prefix":null,"roots":[["pre","之前"],["requisite","要求"]],"suffixes":[]},
   "presenter": {"prefix":null,"roots":[["present","呈现 拉丁语 praesentare（展示、呈现）"]],"suffixes":[["er","人"]]},
-  "presentiment": {"prefix":"pre","roots":[["sent","feel"],["iment","noun suffix"]],"suffixes":[]},
+  "presentiment": {"prefix":"pre","roots":[["sent","感觉（拉丁语 sentire）"]],"suffixes":[["iment","名词后缀（-ment 变体）"]]},
   "presently": {"prefix":null,"roots":[["present","现在 拉丁语 praesens（在场、当前的）"]],"suffixes":[["ly","副词后缀"]]},
   "preside": {"prefix":"pre","roots":[["sid","坐 拉丁语 sedere（坐）"]],"suffixes":[["e","无实义"]]},
   "presidency": {"prefix":null,"roots":[["presid","主持 拉丁语 praesidere"]],"suffixes":[["ency","名词后缀"]]},
@@ -15555,7 +15844,7 @@ const WORD_SPLIT = {
   "revulsion": {"prefix":"re","roots":[["vuls","拉扯 拉丁语 vellere（拉扯、撕裂）"]],"suffixes":[["ion","名词后缀"]]},
   "reward": {"prefix":null,"roots":[["re","回"]],"suffixes":[["ward","关注 古英语 weard（守护、关注）"]]},
   "rhinestone": {"prefix":null,"roots":[["rhine","莱茵河"],["stone","石头"]],"suffixes":[]},
-  "rhinoceros": {"prefix":null,"roots":[["rhino","nose"],["ceros","horn"]],"suffixes":[]},
+  "rhinoceros": {"prefix":null,"roots":[["rhino","鼻（希腊语 rhis/rhinos）"],["ceros","角（希腊语 keras）"]],"suffixes":[]},
   "rickety": {"prefix":null,"roots":[["ricket","佝偻病 17世纪英语方言词“ricket”（佝偻病）"]],"suffixes":[["y","形容词后缀"]]},
   "riddle": {"prefix":null,"roots":[["rid","解释"],["dle","名词后缀"]],"suffixes":[]},
   "ridge": {"prefix":null,"roots":[["rid","背部/隆起 古英语 hrycg"],["ge","名词后缀"]],"suffixes":[]},
@@ -16394,8 +16683,8 @@ const WORD_SPLIT = {
   "unduly": {"prefix":"un","roots":[["due","适当的 拉丁语 debitus（欠的、应得的）"]],"suffixes":[["ly","副词后缀"]]},
   "uneasy": {"prefix":null,"roots":[["un","否定"],["easy","轻松的 中古英语 esy（舒适的）"]],"suffixes":[]},
   "uneconomic": {"prefix":null,"roots":[["un","不，非"],["economic","经济的"]],"suffixes":[]},
-  "unenlightened": {"prefix":"un","roots":[["enlighten","启蒙 拉丁语 'in-'）"]],"suffixes":[["ed","形容词后缀"]]},
-  "unequivocal": {"prefix":"un","roots":[["equivoc","模棱两可 拉丁语 aequivocus"],["voc","“声音”）"]],"suffixes":[["al","形容词后缀"]]},
+  "unenlightened": {"prefix":"un","roots":[["enlighten","启蒙（en- 使 + lighten 照亮）"]],"suffixes":[["ed","形容词后缀"]]},
+  "unequivocal": {"prefix":"un","roots":[["equivoc","模棱两可 拉丁语 aequivocus"],["voc","声音（拉丁语 vox）"]],"suffixes":[["al","形容词后缀"]]},
   "uneven": {"prefix":null,"roots":[["un","否定"],["even","平坦的 原始日耳曼语 ebnaz"]],"suffixes":[]},
   "unexceptionable": {"prefix":"un","roots":[["except","除外 拉丁语 excipere"]],"suffixes":[["ion","名词后缀"],["able","形容词后缀"]]},
   "unexceptional": {"prefix":"un","roots":[["except","除外"]],"suffixes":[["ion","名词后缀"],["al","形容词后缀"]]},
@@ -19255,7 +19544,16 @@ const ROOT_BLOCK = {
   'rogue': ['rog'], 'ruble': ['rub'], 'gamma': ['gam'], 'caddy': ['cad'], 'heron': ['her'],
   'lochs': ['loc'], 'hertz': ['her'], 'purrs': ['pur'], 'cacti': ['cac'], 'suede': ['sue'],
   'terns': ['ter'], 'nooks': ['noo'], 'outta': ['out'], 'monde': ['mon'], 'finny': ['fin'],
-  'europe': ['eur'], 'london': ['lond', 'on'], 'sweden': ['swed', 'en'], 'britain': ['brit']
+  'europe': ['eur'], 'london': ['lond', 'on'], 'sweden': ['swed', 'en'], 'britain': ['brit'],
+  'dissolecule': ['solec'],   // dissolecule 为化学/医学词，非 solec（语病）
+  /* 2026-12-01 新增词根的精确防撞拦截 */
+  'discept': ['scept'], 'disceptation': ['scept'],
+  'scepter': ['scept'], 'scepters': ['scept'], 'sceptered': ['scept'], 'sceptering': ['scept'], 'scepterless': ['scept'],
+  'sceptre': ['scept'], 'sceptres': ['scept'], 'sceptred': ['scept'], 'sceptring': ['scept'],
+  'defection': ['defec'], 'defections': ['defec'],
+  'pacification': ['pace'], 'tomasson': ['asson'], 'penniless': ['nil'],
+  'interrenal': ['terr'], 'interrenals': ['terr'], 'interrenalism': ['terr'],
+  'interrenalopathy': ['terr'], 'interrenalotropic': ['terr']
 };
 
 /* in-/im- 前缀含义消歧：词根含"向内/进入"语义 → 向内；否则 → 不、无 */
@@ -19456,10 +19754,23 @@ const HOMOGRAPH_SENSES = {
   port: [[/港|口岸|门|入口/, '港口、门'], [/搬|运|带|报|支|携|出口|进口|运输/, '搬运、携带']],
   val: [[/强|勇|健|效|值|价|评估|有效/, '强壮、价值'], [/告别|辞别/, '告别']],
   ver: [[/真|实|核实|证实|裁决/, '真实'], [/转|翻|倒|变|反向|宇宙|诗|多才/, '转、改变']],
-  bar: [[/气压|压力|重|钡|等压/, '重、压力'], [/条|杆|栅|栏|吧|阻|禁|律/, '条、杆、栅栏']]
+  bar: [[/气压|压力|重|钡|等压/, '重、压力'], [/条|杆|栅|栏|吧|阻|禁|律/, '条、杆、栅栏']],
+  terr: [[/恐|吓|威慑|惊|可怕|恐怖/, '恐惧、惊吓'], [/土|地|陆|领|疆|地势|地形|掩埋/, '土地、陆地']],
+  sol: [[/太阳|日|夏至|冬至/, '太阳'], [/安慰|慰藉|抚慰/, '安慰'], [/溶|解|解决|松/, '松开、溶解'], [/独|单|孤/, '单独、孤立']],
+  vol: [[/卷|转|旋|绕|演进|进化/, '卷、转'], [/愿|意|志|自愿|乐意/, '意愿、意志']],
+  van: [[/前|先锋|领先|推进/, '前、先'], [/空|消|虚|徒然|虚荣/, '空、消失']],
+  tent: [[/伸|展|注|意|图|企|装模|张力|帐/, '伸展、倾向'], [/持|握|保|拘|扣|留|容/, '持有、容纳']],
+  hum: [[/人|人类|人道|仁/, '人、人类'], [/土|地|湿|卑|谦|腐殖|掘/, '土、地、低']],
+  opt: [[/视|光|眼|光学/, '视力、光'], [/选|择|望|任选/, '选择']],
+  pass: [[/感|痛|忍|情|激|悲|被动|冷漠/, '感受、忍受'], [/通|过|步|行|旅|经过/, '通过、步']],
+  cur: [[/跑|流|发生|奔|游|同时|电流|货币/, '跑、流'], [/关|照|治|小心|谨慎|好奇|安全/, '关心、照料']],
+  leg: [[/法|律|立|合法/, '法律'], [/读|讲|演|选|聚集/, '读、选']],
+  ton: [[/音|调|声|弦|张力/, '声音、调'], [/雷|震|惊/, '雷鸣']],
+  mon: [[/单|独|一|君主|垄断|修道|一神/, '单一、独'], [/警|提|记|劝|纪念/, '警告、提醒']]
 };
 function wordChineseGloss(w) {
   if (typeof ENHANCED !== 'undefined' && own(ENHANCED, w) && ENHANCED[w] && ENHANCED[w].meaning) return String(ENHANCED[w].meaning);
+  if (typeof OXFORD !== 'undefined' && own(OXFORD, w) && OXFORD[w] && OXFORD[w].def_zh) return String(OXFORD[w].def_zh);
   if (typeof ECDICT !== 'undefined' && own(ECDICT, w) && ECDICT[w] && ECDICT[w].t) return String(ECDICT[w].t);
   return '';
 }
@@ -19505,6 +19816,45 @@ function dedupTopK(candidates, k) {
   return k > 0 && arr.length > k ? arr.slice(0, k) : arr;
 }
 
+const WORD_SPLIT_PRE = {
+  par: '沿着、在…上、彻底（法语 par ← 拉丁语 per）',
+  all: '异、不同（希腊语 allos）',
+  tra: '横过、穿过（trans- 变体）',
+  ec: '向外、出（希腊语 ek-）',
+  ig: '不、无（in- 在 gn 前同化）',
+  i: '不、无（in- 在 gn 前同化）',
+  bis: '二、双、两次（拉丁语 bis）',
+  cont: '相对、控制（contra- 变体）',
+  coun: '共同、商议（com- 变体）',
+  by: '在旁、次要（古英语 bi）',
+  eso: '向内、内部（希腊语 eso）',
+  deci: '十分之一（拉丁语 decimus）'
+};
+function wordSplitPreMeaning(pre) {
+  if (!pre) return '';
+  if (own(WORD_SPLIT_PRE, pre)) return WORD_SPLIT_PRE[pre];
+  if (own(PREFIXES, pre)) return PREFIXES[pre];
+  if (pre.indexOf('-') >= 0) {
+    const parts = pre.split('-').filter(Boolean).map(p =>
+      own(WORD_SPLIT_PRE, p) ? WORD_SPLIT_PRE[p] : (own(PREFIXES, p) ? PREFIXES[p] : morphPreMeaning(p))
+    ).filter(Boolean);
+    if (parts.length) return parts.join('；');
+  }
+  return morphPreMeaning(pre);
+}
+function wordSplitToBd(w) {
+  if (!own(WORD_SPLIT, w)) return null;
+  const sp = WORD_SPLIT[w];
+  return {
+    prefix: sp.prefix ? { m: sp.prefix, meaning: sp.preMeaning || wordSplitPreMeaning(sp.prefix), cognates: [] } : null,
+    roots: (sp.roots || []).map(x => ({ m: x[0], meaning: x[1], cognates: [], isBase: false })),
+    suffixes: (sp.suffixes || []).map(x => ({ m: x[0], meaning: x[1] })),
+    score: 100
+  };
+}
+function exactDecomposeFallback(w) {
+  return wordSplitToBd(w) || (!own(ROOT_BLOCK, w) && morphDataToBd(w)) || layeredParse(w, 0, false);
+}
 function decomposeMemo(w, depth, sufCtx, memo, wantTopK) {
   /* 深度上限 4→6（2026-11-02 结构升级）：counterrevolutionaries = counter + revolution + ary + es、
      misinterpretation = mis + interpret + ation 这类长嵌套要 5~6 层才走得通。 */
@@ -19532,14 +19882,9 @@ function decomposeMemo(w, depth, sufCtx, memo, wantTopK) {
   }
   /* 逐词切分覆盖（2026-10-15）：只在该词本身命中 WORD_SPLIT 时生效（depth 0），
      不改变任何其他词的切分 —— 这是"全局词根"做不到的（全局词根会切坏同形词）。 */
-  if (!depth && own(WORD_SPLIT, w)) {
-    const sp = WORD_SPLIT[w];
-    return wrap({
-      prefix: sp.prefix ? { m: sp.prefix, meaning: own(PREFIXES, sp.prefix) ? PREFIXES[sp.prefix] : '前缀', cognates: [] } : null,
-      roots: (sp.roots || []).map(function (x) { return { m: x[0], meaning: x[1], cognates: [], isBase: false }; }),
-      suffixes: (sp.suffixes || []).map(function (x) { return { m: x[0], meaning: x[1] }; }),
-      score: 100
-    }, true);
+  if (!depth) {
+    const ws = wordSplitToBd(w);
+    if (ws) return wrap(ws, true);
   }
   // 0. 整段本身是词根/基本词
   const whole = rootOf(w, depth, sufCtx, !depth || !!INFLECT_SUF[sufCtx]);
@@ -19611,10 +19956,13 @@ function decomposeMemo(w, depth, sufCtx, memo, wantTopK) {
     if (!w.endsWith(suf) || w.length - suf.length < 2) continue;
     if (suf === 'o') continue;
     const rest = w.slice(0, w.length - suf.length);
-    /* y->i 还原（2026-10-12） */
-    if (rest.length >= 3 && /i$/.test(rest) && (suf === 'ed' || suf === 'es' || suf === 'er' || suf === 'est' || suf === 'ous' || suf === 'ious')) {
-      const subY = decomposeMemo(rest.slice(0, -1) + 'y', depth + 1, sufCtx, memo, false);
-      if (subY && subY.roots.length && !subY.roots.some(r => r.flex)) {
+    /* y->i 还原（2026-10-12，扩展至 -ment/-less/-ful/-ness/-ly） */
+    if (rest.length >= 3 && /i$/.test(rest) && /^(ed|es|er|est|ous|ious|ment|less|ful|ness|ly)$/.test(suf)) {
+      const yWord = rest.slice(0, -1) + 'y';
+      let subY = decomposeMemo(yWord, depth + 1, sufCtx, memo, false);
+      if (!subY && !depth && suf === 'es') subY = exactDecomposeFallback(yWord);
+      if (subY && subY.roots.length && !subY.roots.some(r => r.flex)
+          && !(suf === 'es' && (subY.suffixes || []).some(x => /^(s|es|e)$/.test(x.m)))) {
         const rootLenY = subY.roots.reduce((n, r) => n + (r.isBase ? 0 : r.m.length), 0);
         candidates.push({
           prefix: subY.prefix,
@@ -19637,12 +19985,22 @@ function decomposeMemo(w, depth, sufCtx, memo, wantTopK) {
       const rr = rootOf(rest, depth, nextCtx);
       if (!rr || rr.isBase) continue;
     }
+    if (suf === 'ee' && /(?:degree|committee|agree|bee|see|knee|tree|free)$/.test(w)) continue;
     let sub = undefined;
     if ((suf === 's' || suf === 'es') && !rootOf(rest, depth, nextCtx)) {
+      if (suf === 's' && rest.endsWith('s')) continue;
       if (suf === 'es' && !/[szx]$/.test(rest) && !/(ch|sh|o)$/.test(rest)) continue;
       // 复用 sr，不再对同一 rest 重复递归第二次
       sub = decomposeMemo(rest, depth + 1, nextCtx, memo, false);
-      if (!sub || sub.roots.some(r => r.flex) || (sub.roots.some(r => r.isBase) && !(sub.roots.length === 1 && sub.suffixes && sub.suffixes.length > 0) && !(sub.roots.length >= 2 && sub.roots.every(r => r.m.length >= 4))) || sub.roots.reduce((n, r) => n + r.m.length, 0) < 3 || sub.suffixes.some(x => x.m === 'e' || x.m === 's' || x.m === 'es')) continue;
+      let fromExactFallback = false;
+      if (!sub && !depth) {
+        sub = exactDecomposeFallback(rest);
+        if (sub) fromExactFallback = true;
+      }
+      if (!sub || (sub.roots.some(r => r.flex) && !(sub.suffixes && sub.suffixes.length > 0))
+          || (sub.roots.some(r => r.isBase) && !(sub.suffixes && sub.suffixes.length > 0) && !(sub.roots.length >= 2 && sub.roots.every(r => r.m.length >= 3) && sub.roots.some(r => r.m.length >= 4)))
+          || (!fromExactFallback && sub.roots.reduce((n, r) => n + r.m.length, 0) < 3)
+          || sub.suffixes.some(x => x.m === 'e' || x.m === 's' || x.m === 'es')) continue;
     }
     if (sub === undefined) sub = decomposeMemo(rest, depth + 1, nextCtx, memo, false);
     /* 补 e 还原（2026-11-02，多嵌套） */
@@ -19654,7 +20012,7 @@ function decomposeMemo(w, depth, sufCtx, memo, wantTopK) {
       const subEAdj = subE && subESufs.length === 1
         && /^(able|ible|ous|ious|ive|ative|itive|ful|less)$/.test(subESufs[0].m)
         && subE.roots.length === 1
-        && /^(y|ly|ity|ness)$/.test(suf);
+        && /^(y|ly|ity|ness|ism|ist)$/.test(suf);
       if (subEClean || subEAdj) {
         const rlE = subE.roots.reduce((n, r) => n + (r.isBase ? 0 : r.m.length), 0);
         candidates.push({
@@ -19667,6 +20025,8 @@ function decomposeMemo(w, depth, sufCtx, memo, wantTopK) {
     if (!sub) continue;
     if (sub.roots.length === 1 && sub.roots[0].isBase && sub.roots[0].m.length <= 2 && (!( /^(s|es|ed|ing|er|able|ward|wards|en)$/.test(suf) ) || (depth > 0 && /^(s|es)$/.test(suf)))) continue;
     if (suf !== 's' && suf !== 'es' && suf !== 'e' && (sub.suffixes || []).some(x => x.m === 'on')) continue;
+    if ((sub.suffixes || []).some(x => x.m === 's' || x.m === 'es')) continue;
+    if (!/^(ly|ness|s|es)$/.test(suf) && (sub.suffixes || []).some(x => x.m === 'ed' || x.m === 'ing')) continue;
     const rootLen = sub.roots.reduce((n, r) => n + (r.isBase ? 0 : r.m.length), 0);
     candidates.push({
       prefix: sub.prefix,
@@ -19880,7 +20240,8 @@ function partialDecompose(w) {
   if (!r || !blk) return r;
   const ms = (r.prefix ? [r.prefix.m] : [])
     .concat((r.roots || []).map(x => x.m), (r.suffixes || []).map(x => x.m));
-  return ms.some(m => blk.indexOf(m) >= 0) ? null : r;
+  if (ms.some(m => blk.indexOf(m) >= 0)) return null;
+  return (r.roots && r.roots.length) ? { ...r, roots: disambiguateRoots(w, r.roots) } : r;
 }
 
 /* 数据优先：morph.json 里已经用开放词源/词法数据验证过的拆解，直接转成引擎的 bd 形态。
@@ -21015,17 +21376,60 @@ function etymHeadOrigin(w) {
   return { lang: ETYM_LANG_MAP[m[1]], word: srcWord };
 }
 function etymOriginChainHTML(w) {
+  return singleLoanChainHTML(w, '');
+}
+const ETYM_ZH_LANGS = Array.from(new Set(Object.values(ETYM_LANG_MAP))).sort((a, b) => b.length - a.length)
+  .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+const ETYM_ZH_PAT = new RegExp('^(' + ETYM_ZH_LANGS + ')\\s+([A-Za-z\\u00C0-\\u024Fþðæœ*][A-Za-z\\u00C0-\\u024Fþðæœ\\-*]{1,28})');
+function cleanSingleLoanMean(rawMean) {
+  if (!rawMean) return '';
+  let s = String(rawMean).trim();
+  if (/^(?:不可拆分|无独立含义)/.test(s)) return '';
+  s = s.replace(/^[A-Za-z\u00C0-\u024F\s]+\s*←\s*/, '');
+  const m = ETYM_ZH_PAT.exec(s);
+  if (m) {
+    const paren = s.slice(m[0].length).match(/^[（(]([^）)]+)[）)]/);
+    if (paren) s = paren[1];
+    else s = '';
+  }
+  s = s.replace(/[，,]?\s*(?:不可拆分结构|不可拆分|无独立含义)[）)]?$/g, '').trim();
+  return s;
+}
+function singleLoanOrigin(w, rawMean) {
   const o = etymHeadOrigin(w);
+  if (o && o.lang && o.word) return o;
+  if (rawMean) {
+    const m = ETYM_ZH_PAT.exec(String(rawMean).trim());
+    if (m) return { lang: m[1], word: m[2] };
+  }
+  return null;
+}
+function singleLoanChainHTML(w, rawMean, extraNoteHTML) {
+  const o = singleLoanOrigin(w, rawMean);
   if (!o) return '';
   const hasFamily = SRC_INDEX.has(o.lang + '\u0001' + o.word);
   const _sk = hasFamily
     ? ` src-click" data-src-lang="${_attrEsc(o.lang)}" data-src-word="${_attrEsc(o.word)}" data-morph-key="${_attrEsc(w)}" role="button" tabindex="0"`
     : '"';
+  const _dp = typeof dp === 'function' ? dp : (s => s || '');
+  const cleaned = cleanSingleLoanMean(rawMean);
+  const mean = EN_MODE() ? (own(MORPH_EN, w) ? _dp(gl(w, cleaned)) : '') : _dp(gl(w, cleaned));
   return `<div class="meaning"><div class="label">词源演变链</div><div class="chain">` +
     `<div class="chain-item" style="--i:0"><span class="chain-morph">${_attrEsc(w)}</span>` +
     `<span class="chain-arrow">←</span>` +
     `<span class="chain-src${_sk}><span class="lang">${langEn(o.lang)}</span><span class="w">${_attrEsc(o.word)}</span></span>` +
-    `</div></div></div>`;
+    (mean ? `<span class="chain-meaning">（${_attrEsc(mean)}）</span>` : '') +
+    `</div></div>${extraNoteHTML || ''}</div>`;
+}
+function singleEnhancedChainOrSkip(w, c0, extraNoteHTML) {
+  const msrc = morphSource(c0.m, w, 'root');
+  if (msrc && msrc.lang) {
+    return enhancedChainHTML([Object.assign({}, c0, { source: msrc })], extraNoteHTML);
+  }
+  const sh = singleLoanChainHTML(w, c0.meaning, extraNoteHTML);
+  if (sh) return sh;
+  if (/不可拆分|无独立含义/.test(c0.meaning || '')) return '';
+  return null;
 }
 function enhancedChainHTML(chain, extraNoteHTML) {
   const _dp = typeof dp === 'function' ? dp : (s => s || '');
@@ -21063,6 +21467,10 @@ function reviewMorphHTML(r) {
     const ch = r.enhanced.chain;
     const hasSrc = ch.some(m => { const s = chainSourceOf(m); return s && s.lang; });
     if (ch.length === 1 && hasSrc) return enhancedChainHTML(ch, _briefEtymNote(r.enhanced));
+    if (ch.length === 1) {
+      const fb = singleEnhancedChainOrSkip(r.headword || r.word, ch[0], _briefEtymNote(r.enhanced));
+      if (fb !== null) return fb;
+    }
     return enhancedMorphBlock(ch);
   }
   const head = r.headword || r.word;
@@ -21133,7 +21541,7 @@ const EXTRA_SUF_POS = {
   tron: ['n', 'n'], trophic: ['n', 'a'], tropic: ['n', 'a'], tropism: ['n', 'n'],
   tropy: ['n', 'n'], tude: ['a/n', 'n'], ancy: ['v/a', 'n'], ency: ['v/a', 'n'],
   ar: ['v/n', 'n/a'], hood: ['n', 'n'], ship: ['n', 'n'], dom: ['n/a', 'n'],
-  ula: ['n', 'n'], ule: ['n', 'n'], ulent: ['n/a', 'a'], uncle: ['n', 'n'],
+  ula: ['n', 'n'], ule: ['n', 'n'], ulent: ['n/a', 'a'], ulence: ['n/v', 'n'], uncle: ['n', 'n'],
   ery: ['n/v', 'n'], ry: ['n/v', 'n'], ess: ['n', 'n'], ology: ['n', 'n'],
   graphy: ['n', 'n'], scope: ['n', 'n'], ate: ['n/a', 'v/a/n'], fy: ['n/a', 'v'],
   ized: ['n/a', 'v/a'], ised: ['n/a', 'v/a'], izer: ['n/a', 'n'], iser: ['n/a', 'n'],
@@ -21319,7 +21727,7 @@ function morphBlockHTML(w, bd) {
     /* 基本词语素不借"同名那个词根"的词源（2026-10-11）：cup（杯子）与 cup 词根（抓、拿 ← capere）
        撞名，man（人）/man 词根（手）、path（小路）/path 词根（感受）同理。判别看语素**自身**的 isBase——
        occupy 里的 cup 是真词根（要 capere），而 cup / cupped 里的是基本词（不要）。 */
-    let src = mp.isBase ? null : morphSource(mp.m, w);   // 词根表显式来源（blank→古法语 blanc）；eur 按位置分流，见 morphSource
+    let src = mp.isBase ? null : morphSource(mp.m, w, mp.isPre ? 'pre' : mp.isSuf ? 'suf' : 'root', mp.meaning);   // 词根表显式来源（blank→古法语 blanc）；同形异源按词形/释义分流
     if (!mp.isBase && !src && mp.m.length >= 3) {
       // 变体映射：aut→auto, motor→motor, net→net（基本词同样跳过，防 story 切成 stor 撞上 staurare）
       for (const cand of [mp.m + 'o', mp.m + 'e', mp.m.slice(0, -1), mp.m.slice(0, -1) + 'o']) {
@@ -21358,6 +21766,11 @@ function morphBlockHTML(w, bd) {
      只有词根/前缀本身有真实词源（如 ported ← portare）或存在派生构词时才展示。 */
   const hasChainSrc = chainParts.some(cp => cp.src) && !(isInflectOnly && !hasNonSufSrc);
   const skipSingleSrcMorph = chunks.length === 1 && hasChainSrc;
+  if (chunks.length === 1 && !hasChainSrc && !mergedLayer) {
+    const sh = singleLoanChainHTML(w, chunks[0].mtext);
+    if (sh) return sh;
+    if (!bd.prefix && !(bd.suffixes || []).length && bd.roots.length === 1 && (bd.roots[0].isBase || bd.roots[0].m === ww)) return '';
+  }
   if (!skipSingleSrcMorph) h += chunksH;
   h += tailH;
   if (!mergedLayer && hasChainSrc) {
@@ -22362,6 +22775,106 @@ const MORPH_EN_EXTRA = {
   "scrut": "search carefully, examine (Latin scrutari)",
   "concil": "bring together, reconcile (Latin conciliare)",
   "lachrym": "tear (Latin lacrima)",
+  "solec": "solecism, ungrammatical speech (Greek soloikos, of Soloi)",
+  "scept": "examine, doubt (Greek skeptesthai)",
+  "strateg": "generalship, strategy (Greek strategos)",
+  "orchestr": "orchestra (Greek orkhestra)",
+  "treasur": "treasure (Greek thesauros via Old French tresor)",
+  "nause": "seasickness, nausea (Greek nausia)",
+  "litig": "dispute at law, sue (Latin litigare)",
+  "copul": "join, couple (Latin copulare)",
+  "extirp": "root out, eradicate (Latin exstirpare)",
+  "defec": "cleanse from dregs, defecate (Latin defaecare)",
+  "bitumin": "bitumen, pitch (Latin bitumen)",
+  "luv": "wash, overflow (Latin luere)",
+  "exeg": "interpret, explain (Greek exegeisthai)",
+  "aeti": "cause, origin (Greek aitia)",
+  "etiolog": "study of causes (Greek aitiologia)",
+  "stagn": "stagnate, standing water (Latin stagnare)",
+  "castr": "castrate, prune (Latin castrare)",
+  "deict": "pointing out, demonstrative (Greek deiktikos)",
+  "angel": "messenger, angel (Greek angelos)",
+  "explor": "search out, explore (Latin explorare)",
+  "botul": "sausage, botulism (Latin botulus)",
+  "catech": "instruct orally, catechize (Greek katekhein)",
+  "pacif": "peace-making, peaceful (Latin pacificus)",
+  "longitudin": "length, longitude (Latin longitudo)",
+  "altitudin": "height, altitude (Latin altitudo)",
+  "systemat": "system, organized whole (Greek systema)",
+  "pagin": "page (Latin pagina)",
+  "palp": "touch gently, feel (Latin palpare)",
+  "ulul": "howl, wail (Latin ululare)",
+  "ungul": "hoof, claw (Latin ungula)",
+  "lugubr": "mournful, dismal (Latin lugubris)",
+  "vertigin": "dizziness, vertigo (Latin vertigo)",
+  "asthen": "weakness, debility (Greek asthenia)",
+  "nirvan": "nirvana, extinction of desire (Sanskrit nirvana)",
+  "stitu": "set up, stand (Latin statuere)",
+  "cumb": "lie down, recline (Latin cumbere)",
+  "omiss": "leave out, omit (Latin omittere)",
+  "chao": "chaos, formless void (Greek khaos)",
+  "propriet": "ownership, property (Latin proprietas)",
+  "custod": "guard, custody (Latin custodia)",
+  "fiduci": "trust, confidence (Latin fiducia)",
+  "blasphem": "speak evil of, blaspheme (Greek blasphemein)",
+  "asson": "sound in response, assonance (Latin assonare)",
+  "hes": "stick, cling (Latin haerere)",
+  "prec": "pray, entreat (Latin precari)",
+  "archai": "ancient, old (Greek arkhaios)",
+  "parod": "burlesque imitation, parody (Greek paroidia)",
+  "ips": "self, same (Latin ipse)",
+  "fam": "fame, report (Latin fama)",
+  "atism": "noun suffix, doctrine or tendency (-ative + -ism)",
+  "ulence": "noun suffix, state of being full of (-ulent)",
+  "method": "way, method (Greek methodos: meta- + hodos)",
+  "plast": "mold, form, plastid (Greek plassein)",
+  "larv": "mask, larva (Latin larva)",
+  "pruri": "itch, long for (Latin prurire)",
+  "stip": "pack tightly, crowd (Latin stipare)",
+  "glor": "glory (Latin gloria)",
+  "ancestr": "ancestor (Latin antecessor)",
+  "chivalr": "chivalry (Old French chevalerie)",
+  "onomat": "name (Greek onoma)",
+  "poe": "make, create (Greek poiein)",
+  "syco": "fig (Greek sykon)",
+  "trag": "tragedy (Greek tragoidia)",
+  "stad": "stadium, stage (Greek stadion)",
+  "beaut": "beauty (Old French beaute)",
+  "token": "sign, token (Old English tacn)",
+  "par": "on, along, thoroughly (French par < Latin per)",
+  "terre": "earth, ground (French terre < Latin terra)",
+  "plein": "full, level (French plein < Latin plenus)",
+  "all": "other, different (Greek allos)",
+  "tra": "across, through (variant of trans-)",
+  "ig": "not (assimilated form of in- before gn-)",
+  "i": "not (assimilated form of in- before gn-)",
+  "cont": "against (variant of contra-)",
+  "by": "beside, secondary (Old English bi)",
+  "eso": "within, inner (Greek eso)",
+  "deci": "one-tenth (Latin decimus)",
+  "u": "French past participle ending (-u)",
+  "comed": "comedy (Greek komoidia)",
+  "esy": "noun suffix, quality or doctrine",
+  "sy": "adjective or noun suffix",
+  "forens": "public forum, court (Latin forensis)",
+  "alges": "pain (Greek algein/algesis)",
+  "bel": "bel, unit of sound intensity",
+  "corpus": "body, small particle (Latin corpus)",
+  "cle": "diminutive noun suffix (Latin -culum)",
+  "exter": "outer, outside (Latin exter)",
+  "gigant": "giant (Greek gigas/gigantos)",
+  "jov": "Jupiter, cheerful (Latin Jovis)",
+  "anx": "anxious, choke (Latin anxius < angere)",
+  "iety": "noun suffix, state or quality (-ity variant)",
+  "dain": "deem worthy (Old French deignier < Latin dignus)",
+  "teric": "comparative adjective element (Greek -terikos)",
+  "buc": "ox, cow (Greek bous)",
+  "olic": "herding, pastoral (Greek boukolos)",
+  "loy": "bind, alloy (Old French aloyer < Latin alligare)",
+  "croc": "hook (Old French croc)",
+  "iment": "noun suffix (-ment variant)",
+  "haver": "oats (Middle Low German haver)",
+  "sty": "pen, sty (Old English stig)",
   // 2026-11-30 补全 MORPH_SUF_MEAN 缺失的 132 个英文后缀释义
   "ally": "adverb suffix, in a manner",
   "ee": "noun suffix, recipient of action (e.g. employee)",
@@ -22829,6 +23342,10 @@ function gl(m, zh) {
   if (!EN_MODE()) return zh || '';
   const e = MORPH_EN[m];
   if (e !== undefined) return e;
+  if (m && m.indexOf('-') >= 0) {
+    const parts = m.split('-').map(p => MORPH_EN[p] || (BASEWORDS[p] ? p : '')).filter(Boolean);
+    if (parts.length) return parts.join('; ');
+  }
   // 基本词的英文就是词本身
   if (BASEWORDS[m]) return m;
   return '';
@@ -24231,7 +24748,15 @@ function cardHTMLRaw(r) {
       /* 单词素且带词源来源（如 trek ← 荷兰语 trek）时，三色块只孤零零画整词自己，
          既算不上"分解"，又与下面「词源演变链」重复，故跳过分解块只保留演变链。 */
       const skipSingleSrcMorph = e.chain.length === 1 && chainHasSrc;
-      if (!mh && !skipSingleSrcMorph) {
+      let handledSingleFallback = false;
+      if (!mh && !skipSingleSrcMorph && e.chain.length === 1) {
+        const fb = singleEnhancedChainOrSkip(r.word, e.chain[0]);
+        if (fb !== null) {
+          html += fb;
+          handledSingleFallback = true;
+        }
+      }
+      if (!mh && !skipSingleSrcMorph && !handledSingleFallback) {
         const blk = enhancedMorphBlock(e.chain);
         html += blk || (e.breakdown ? `<div class="meaning"><div class="label">词根词缀分解</div>${dp(e.breakdown)}</div>` : '');
       }
@@ -24273,11 +24798,12 @@ function cardHTMLRaw(r) {
     if (o.bre) prons.push(`BrE /${fixIpaSeg(o.bre)}/`);
     if (o.name) prons.push(`NAmE /${fixIpaSeg(o.name)}/`);
     html += pronBlockHTML(prons.length ? prons.join(' · ') : '', hw);
-    let defZh = oxDefZh(o, r.word);
+    let defZh = oxDefZh(o, own(ECDICT, r.word) ? r.word : hw);
     html += defGroupHTML({ pos: o.pos || '', zh: defZh, senses: o.senses, xr: o.xr, enDef: o.def_en });
     html += wordTipsHTML(hw, (ENHANCED[hw] || {}).chain);
     html += morphBlockHTML(hw, decompose(hw, 0) || partialDecompose(hw));
-    if (ETYM[r.word]) html += `<div class="meaning"><div class="label" title="${ATTEST_TITLE}">词源(Etymonline)${attestLabel(r.word)}</div><div class="etym">${foldableHTML(etymTextHTML(ETYM[r.word]), String(ETYM[r.word]).length)}</div></div>`;
+    const etyKey = ETYM[hw] ? hw : (ETYM[r.word] ? r.word : '');
+    if (etyKey) html += `<div class="meaning"><div class="label" title="${ATTEST_TITLE}">词源(Etymonline)${attestLabel(etyKey)}</div><div class="etym">${foldableHTML(etymTextHTML(ETYM[etyKey]), String(ETYM[etyKey]).length)}</div></div>`;
     html += examplesBlock(hw, o.examples);
     html += (lastRel = relBlock(hw, findCognates(hw)));
     html += `</div>`;
@@ -24378,10 +24904,11 @@ function cardHTMLRaw(r) {
   }
 
   /* 派生词族与 AI 助记插入到 .card 闭合标签内部，保证整张词卡结构统一 */
+  const famWord = r.headword || r.word;
   const famData = (r.breakdown && r.breakdown.family) ||
-    (MORPH.words && MORPH.words[r.word] && MORPH.words[r.word][4]) || null;
+    (MORPH.words && ((MORPH.words[famWord] && MORPH.words[famWord][4]) || (MORPH.words[r.word] && MORPH.words[r.word][4]))) || null;
   let extraInner = '';
-  if (Array.isArray(famData) && famData.length) extraInner += familyBlockHTML(famData, r.word);
+  if (Array.isArray(famData) && famData.length) extraInner += familyBlockHTML(famData, famWord);
   extraInner += memoBlockHTML(r);
   if (extraInner && html.endsWith('</div>')) {
     html = html.slice(0, -6) + extraInner + '</div>';
