@@ -603,6 +603,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 'morph': _has('morph.json'),
                 'bnc': _has('bnc.json'),
                 'stress': _has('stress.json'),
+                'us_ipa': _has('us_ipa.json'),
                 'forms': _has('forms.json'),
                 'collins': _has('collins.json'),
                 'coca': _has('coca.json'),

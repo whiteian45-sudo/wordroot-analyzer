@@ -5055,6 +5055,7 @@ const ETYM = {};            // Etymonline 英文词源，运行时从 etym.json 
 const BNC_LEVEL = new Map();  // BNC-COCA 词频级别（词形 → "1".."9"），运行时从 bnc.json 加载
 let BNC_FAMILIES = null;      // {级别: {词族首词: [变形...]}}，"词频"目录用
 const STRESS = {};            // 主重音在「倒数第几音节」，运行时从 stress.json 加载（CMU 发音词典派生）
+const US_IPA = Object.create(null); // 美音音标库（us_ipa.json，本地公开数据派生；缺失时美音从 enhanced 自带/省略）
 const THES = {};            // 近义词/反义词，运行时从 thes.json 加载
 const EX = {};              // 补充例句(朗文英英/柯林斯中英)，运行时从 ex.json 加载
 const FORMS = { words: Object.create(null), rev: Object.create(null) }; // 本地词形变化表（forms.json，缺失时回落 BNC/规则）
@@ -5069,7 +5070,7 @@ const BNC_HEAD = new Map(); // 词形 → [lv, headword]，用于 O(1) 反查词
    其余几十处裸查表仍然会把函数当数据（查 constructor 卡片会渲染成「function Object() {…}」）。
    与其在几十处逐个 own()，不如在这里一次性断掉原型链：TBL['constructor'] 从此是 undefined。
    注意 HARSH_TABLES 只放「键可能来自用户输入/词素名」的表，配置类小对象（SCORE/INFLECT_SUF…）也一并断，无副作用。 */
-const DATA_TABLES = [ENHANCED, ECDICT, OXFORD, ETYM, STRESS, THES, EX];
+const DATA_TABLES = [ENHANCED, ECDICT, OXFORD, ETYM, STRESS, US_IPA, THES, EX];
 for (const t of DATA_TABLES) Object.setPrototypeOf(t, null);
 let DATA_READY = false;     // 数据是否加载完成;
 let ATLAS = null;           // 词光词库（atlas.json，后台装载）
@@ -7341,11 +7342,21 @@ function stressLine(w) {
 }
 /* 音标块（三个卡片分支共用）：pronInner 是音标那行的 HTML（可空）。
    只有重音、没有音标的词（字典缺音标）才单独起一个「重音」块。 */
-function pronBlockHTML(pronInner, w) {
+function pronBlockHTML(pron, w) {
   const st = stressLine(w);
-  if (!pronInner && !st) return '';
-  if (!pronInner) return `<div class="meaning"><div class="label">重音</div>${st}</div>`;
-  return `<div class="meaning"><div class="label">音标</div><div class="pron-row"><span class="pron-ipa">${pronInner}</span>${st}</div></div>`;
+  let parts = [];
+  if (Array.isArray(pron)) parts = pron.filter(x => x && x.ipa);
+  else if (typeof pron === 'string' && pron) parts = [{ tag: '', ipa: pron }];
+  if (!parts.length && !st) return '';
+  if (!parts.length) return `<div class="meaning"><div class="label">${EN_MODE() ? 'Stress' : '重音'}</div>${st}</div>`;
+  const en = EN_MODE();
+  const ipaHTML = parts.map(p => {
+    const tag = p.tag === 'uk' ? (en ? 'UK' : '英音') : (p.tag === 'us' ? (en ? 'US' : '美音') : '');
+    const cls = tag ? 'pos-pill pron-pill' + (p.tag === 'uk' || p.tag === 'us' ? ' pron-' + p.tag : '') : '';
+    return '<span class="pron-item">' + (tag ? '<span class="' + cls + '">' + tag + '</span>' : '') +
+      '<span class="pron-ipa">' + _attrEsc(p.ipa) + '</span></span>';
+  }).join('');
+  return `<div class="meaning"><div class="label">${en ? 'Pronunciation' : '音标'}</div><div class="pron-row">${ipaHTML}${st}</div></div>`;
 }
 const SUFFIX_KEYS = new Set(Object.keys(SUFFIXES));
 function buildIndex() {
@@ -23918,6 +23929,9 @@ async function loadData() {
       loadJsonIf('mw', 'mw.json', mj => {
         if (mj) Object.assign(MW_DATA, mj);
       }),
+      loadJsonIf('us_ipa', 'us_ipa.json', uj => {
+        if (uj) Object.assign(US_IPA, uj);
+      }),
     ]);
     LOAD_STATE.done = 5;
     const idle = window.requestIdleCallback || (f => setTimeout(f, 0));
@@ -25060,6 +25074,14 @@ function utrwBlock(w) {
   return `<div class="cognates utrw-box"><div class="label">${en ? 'Synonym Nuances (Use the Right Word)' : '同义词辨析'}</div>` +
     groups.join('') + `</div>`;
 }
+/* 释义正文里的词性缩写（n. / vt. / adj. …）和顶部词性胶囊重复，逐段剥掉再展示 */
+function stripZhPosMarks(s) {
+  if (!s) return s;
+  return String(s)
+    .replace(/(^|[\n；;])\s*(?:n|vt|vi|v|a|adj|ad|adv|prep|conj|pron|num|int|interj|art|aux|det|abbr)\.\s*/gi, '$1')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
 function defGroupHTML({ pos, zh, senses, xr, enDef, enLines, foldEn }) {
   const enMode = EN_MODE();
   const hasZh = !!(zh && !(enMode && enDef));
@@ -25120,12 +25142,14 @@ function decorateCard(html, r) {
         if (ae.cefr) meta += '<span class="badge atlas-cefr lv-' + escapeHtml(ae.cefr) + '">' + escapeHtml(ae.cefr) + '</span>';
         if (ae.topic) meta += '<span class="badge atlas-topic">' + escapeHtml(atlasTopicLabel(ae.topic)) + '</span>';
       }
+      const tm = wl.match(/<button class="tts-btn[\s\S]*?<\/button>/);
       if (meta) {
-        if (wl.indexOf('<button class="tts-btn') >= 0) wl = wl.replace('<button class="tts-btn', meta + '<button class="tts-btn');
-        else wl += meta;
+        if (tm) wl = wl.replace(tm[0], '');
+        wl += meta;
       }
       const acts = [];
       if (r && !r.reason) { const eb = explainButtonHTML(r); if (eb) acts.push(eb); }
+      if (tm) acts.push(tm[0]);
       const fm = wl.match(/<button class="fav-btn[\s\S]*?<\/button>/);
       if (fm) { acts.push(fm[0]); wl = wl.replace(fm[0], ''); }
       wl += '</div>';
@@ -25413,7 +25437,7 @@ function cardHTMLRaw(r) {
         <button class="fav-btn${isFav(r.word) ? ' on' : ''}" data-fav="${r.word}">${isFav(r.word) ? uiIcon('starFill') + '已收藏' : uiIcon('star') + '收藏'}</button>
       </div>`;
     // 音标 + 重音合成一块（重音是读法的一部分，见 pronBlockHTML）
-    html += pronBlockHTML(e.pron ? ipaNorm(e.pron) : '', r.word);
+    html += pronBlockHTML(enhancedPronParts(r.word, e), r.word);
     // 释义：统一使用带完整词性胶囊（noun / adjective / verb）的 defGroupHTML
     const _oxE = oxfordLookup(r.word);
     const _enDefE = (_oxE && _oxE.o && _oxE.o.def_en) || (ECDICT[r.word] && nl(ECDICT[r.word].d)) || '';
@@ -25422,9 +25446,7 @@ function cardHTMLRaw(r) {
       html += defGroupHTML({ pos: _posE, zh: '', enDef: _enDefE, senses: _oxE && _oxE.o && _oxE.o.senses });
     } else if (e.meaning || _posE || _enDefE) {
       let zhMain = String(e.meaning || '');
-      if (_posE && !_posE.includes('·')) {
-        zhMain = zhMain.replace(/^(?:n|vt|vi|v|a|adj|ad|adv|prep|conj|pron|num|int|interj|art|aux)\.\s*/i, '');
-      }
+      if (_posE) zhMain = stripZhPosMarks(zhMain);
       html += defGroupHTML({ pos: _posE, zh: zhMain, enDef: _enDefE });
     }
     html += wordTipsHTML(r.word, e.chain);
@@ -25499,10 +25521,7 @@ function cardHTMLRaw(r) {
         <button class="tts-btn" data-w="${escapeHtml(hw)}" title="发音" aria-label="发音">${uiIcon('speaker')}</button>
         <button class="fav-btn${isFav(r.word) ? ' on' : ''}" data-fav="${r.word}">${isFav(r.word) ? uiIcon('starFill') + '已收藏' : uiIcon('star') + '收藏'}</button>
       </div>`;
-    const prons = [];
-    if (o.bre) prons.push(`BrE /${fixIpaSeg(o.bre)}/`);
-    if (o.name) prons.push(`NAmE /${fixIpaSeg(o.name)}/`);
-    html += pronBlockHTML(prons.length ? prons.join(' · ') : '', hw);
+    html += pronBlockHTML(oxfordPronParts(hw, o), hw);
     let defZh = oxDefZh(o, own(ECDICT, r.word) ? r.word : hw);
     html += defGroupHTML({ pos: fullPosLabel(hw, o.pos || '', defZh), zh: defZh, senses: o.senses, xr: o.xr, enDef: o.def_en });
     html += wordTipsHTML(hw, (ENHANCED[hw] || {}).chain);
@@ -25524,14 +25543,12 @@ function cardHTMLRaw(r) {
         <button class="tts-btn" data-w="${r.word}" title="发音" aria-label="发音">${uiIcon('speaker')}</button>
         <button class="fav-btn${isFav(r.word) ? ' on' : ''}" data-fav="${r.word}">${isFav(r.word) ? uiIcon('starFill') + '已收藏' : uiIcon('star') + '收藏'}</button>
       </div>`;
-    html += pronBlockHTML(d.p ? ipa(d.p) : '', r.word);
+    html += pronBlockHTML(parseEcdictPron(d.p, r.word), r.word);
     const _t = EN_MODE() ? (nl(d.d) || nl(d.t) || '') : nl(d.t);
     const dls = (d.d && !(EN_MODE() && nl(d.d) === _t)) ? nl(d.d).split('\n').map(s => s.trim()).filter(Boolean) : null;
     const _posD = fullPosLabel(r.word, d.g || '', _t);
     let _zhD = _t;
-    if (!EN_MODE() && _posD && !_posD.includes('·')) {
-      _zhD = _zhD.replace(/^(?:n|vt|vi|v|a|adj|ad|adv|prep|conj|pron|num|int|interj|art|aux)\.\s*/i, '');
-    }
+    if (!EN_MODE() && _posD) _zhD = stripZhPosMarks(_zhD);
     html += defGroupHTML({ pos: _posD, zh: _zhD, enLines: dls, foldEn: true });
     html += wordTipsHTML(r.word, (ENHANCED[r.word] || {}).chain);
     // 全量词：先拆解（完整优先，失败退回部分拆解，如 binary→bi-+??nary），
@@ -25557,7 +25574,7 @@ function cardHTMLRaw(r) {
         <button class="tts-btn" data-w="${r.word}" title="发音" aria-label="发音">${uiIcon('speaker')}</button>
         <button class="fav-btn${isFav(r.word) ? ' on' : ''}" data-fav="${r.word}">${isFav(r.word) ? uiIcon('starFill') + '已收藏' : uiIcon('star') + '收藏'}</button>
       </div>`;
-    html += pronBlockHTML(atlasIpa(_ae), r.word);
+    html += pronBlockHTML(atlasPronParts(_ae, r.word), r.word);
     if (r.suggestion && r.suggestion !== r.word) {
       html += `<div class="spell-suggest">疑似拼写错误？你想查的是 <span class="cog" data-w="${r.suggestion}">${r.suggestion}</span> 吗？（点击跳转）</div>`;
     }
@@ -25625,7 +25642,7 @@ function cardHTMLRaw(r) {
         <button class="tts-btn" data-w="${escapeHtml(r.word)}" title="发音" aria-label="发音">${uiIcon('speaker')}</button>
         <button class="fav-btn${isFav(r.word) ? ' on' : ''}" data-fav="${escapeHtml(r.word)}">${isFav(r.word) ? uiIcon('starFill') + '已收藏' : uiIcon('star') + '收藏'}</button>
       </div>`;
-    html += pronBlockHTML(atlasIpa(_ae), r.word);
+    html += pronBlockHTML(atlasPronParts(_ae, r.word), r.word);
     if (typeof WREnhance !== 'undefined' && WREnhance.normalizeAtlasDef) {
       const ad = WREnhance.normalizeAtlasDef(_ae, EN_MODE());
       if (ad) {
@@ -27497,6 +27514,95 @@ function fixIpaSeg(seg) {
 // 音标串里每个 /…/ 段各修一遍（"UK /krɪpt/ · US /krˈɪpt/" 两段都过）
 const ipaNorm = s => (s == null) ? s : String(s).replace(/\/([^/]+)\//g, (all, seg) => '/' + fixIpaSeg(seg) + '/');
 const ipa = s => (s == null) ? s : ipaNorm(String(s).split(IPA_BAD).join('ә'));
+
+/* ---------- 音标展示：英音 / 美音 分标签（复用释义的 pos-pill 风格） ---------- */
+function usIpaFor(w) {
+  const lw = String(w || '').trim().toLowerCase();
+  if (!lw) return '';
+  const cands = [lw];
+  if (lw.endsWith('isation')) cands.push(lw.slice(0, -7) + 'ization');
+  else if (lw.endsWith('ise')) cands.push(lw.slice(0, -3) + 'ize');
+  else if (lw.endsWith('yse')) cands.push(lw.slice(0, -3) + 'yze');
+  if (lw.endsWith('ourly')) cands.push(lw.slice(0, -5) + 'orly');
+  else if (lw.endsWith('our')) cands.push(lw.slice(0, -3) + 'or');
+  if (lw.endsWith('re') && lw.length > 4) cands.push(lw.slice(0, -2) + 'er');
+  if (lw.endsWith('ogue')) cands.push(lw.slice(0, -4) + 'og');
+  for (const c of cands) {
+    if (own(US_IPA, c)) {
+      const v = US_IPA[c];
+      const s = Array.isArray(v) ? v[0] : String(v || '');
+      if (s) return s;
+    }
+  }
+  return '';
+}
+function _pronWrap(v) {
+  let s = String(v || '').trim();
+  if (!s) return '';
+  if (!/^\/.*\/$/.test(s)) s = '/' + s.replace(/^\/+|\/+$/g, '') + '/';
+  return ipaNorm(s);
+}
+function _normEcdictIpa(raw) {
+  let s = String(raw || '').trim().replace(/^\/+|\/+$/g, '');
+  // ECDICT 老式记号：' 主重音，, 次重音，: 长音，ә → ə，开头的 . 当次重音
+  s = s.replace(/ә/g, 'ə').replace(/:/g, 'ː').replace(/'/g, 'ˈ').replace(/,/g, 'ˌ').replace(/^\./, 'ˌ');
+  return s;
+}
+function _atlasUsIpa(w) {
+  try {
+    const a = (typeof atlasFor === 'function') ? atlasFor(w) : null;
+    return a && a.us ? String(a.us) : '';
+  } catch (e) { return ''; }
+}
+function _pronUSFallback(w) {
+  const u = usIpaFor(w) || _atlasUsIpa(w);
+  return u ? [{ tag: 'us', ipa: _pronWrap(u) }] : [];
+}
+function parseEcdictPron(p, w) {
+  const s = String(p || '').trim();
+  if (!s) return _pronUSFallback(w);
+  let ukRaw = '', usRaw = '';
+  const m = /^(.*?)\s*·\s*US\s*(\/[^/]+\/)\s*$/i.exec(s);
+  if (m) { ukRaw = m[1].trim(); usRaw = m[2].trim(); }
+  else {
+    const su = /US\s*(\/[^/]+\/)/i.exec(s);
+    if (su) { usRaw = su[1]; ukRaw = s.slice(0, su.index).replace(/[·\s]+$/, '').trim(); }
+    else ukRaw = s;
+  }
+  const parts = [];
+  if (ukRaw) parts.push({ tag: 'uk', ipa: ipaNorm('/' + _normEcdictIpa(ukRaw) + '/') });
+  if (usRaw) parts.push({ tag: 'us', ipa: ipaNorm(usRaw) });
+  else { const u = usIpaFor(w) || _atlasUsIpa(w); if (u) parts.push({ tag: 'us', ipa: _pronWrap(u) }); }
+  return parts;
+}
+function enhancedPronParts(w, e) {
+  const raw = String((e && e.pron) || '').trim();
+  let uk = '', us = '';
+  const mu = /UK\s*(\/[^/]+\/)/i.exec(raw); if (mu) uk = mu[1];
+  const ms = /US\s*(\/[^/]+\/)/i.exec(raw); if (ms) us = ms[1];
+  if (!uk && !us && raw) { const one = /(\/[^/]+\/)/.exec(raw); if (one) uk = one[1]; }
+  if (!us) { const u = usIpaFor(w) || _atlasUsIpa(w); if (u) us = '/' + u + '/'; }
+  const parts = [];
+  if (uk) parts.push({ tag: 'uk', ipa: ipaNorm(uk) });
+  if (us) parts.push({ tag: 'us', ipa: ipaNorm(us) });
+  return parts;
+}
+function oxfordPronParts(w, o) {
+  const parts = [];
+  if (o && o.bre) parts.push({ tag: 'uk', ipa: ipaNorm('/' + fixIpaSeg(String(o.bre).replace(/^\/+|\/+$/g, '')) + '/') });
+  if (o && o.name) parts.push({ tag: 'us', ipa: ipaNorm('/' + fixIpaSeg(String(o.name).replace(/^\/+|\/+$/g, '')) + '/') });
+  if (parts.length === 1 && parts[0].tag === 'uk') { const u = usIpaFor(w) || _atlasUsIpa(w); if (u) parts.push({ tag: 'us', ipa: _pronWrap(u) }); }
+  return parts;
+}
+function atlasPronParts(a, w) {
+  if (!a) return [];
+  const parts = [];
+  if (a.ipa) parts.push({ tag: '', ipa: ipaNorm(String(a.ipa)) });
+  if (a.uk) parts.push({ tag: 'uk', ipa: ipaNorm(String(a.uk)) });
+  if (a.us) parts.push({ tag: 'us', ipa: ipaNorm(String(a.us)) });
+  if (!a.ipa && !a.us) { const u = usIpaFor(w); if (u) parts.push({ tag: 'us', ipa: _pronWrap(u) }); }
+  return parts;
+}
 
 // 当前模式下该拿哪个词当挖空 / 高亮的目标
 function exFocus(x) {

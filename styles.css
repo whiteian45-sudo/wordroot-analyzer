@@ -2281,8 +2281,39 @@ body.in-review .workspace-grid {
 .pron-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 14px;
+  align-items: center;
+  gap: 7px 18px;
+}
+.pron-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pron-pill {
+  font-size: 11px;
+  padding: 1px 6px;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+.pron-pill.pron-us {
+  color: #1D4E89;
+  background: rgba(29, 78, 137, 0.10);
+  border-color: rgba(29, 78, 137, 0.28);
+}
+.pron-pill.pron-uk {
+  color: #15684E;
+  background: rgba(21, 104, 78, 0.10);
+  border-color: rgba(21, 104, 78, 0.26);
+}
+:root[data-theme="dark"] .pron-pill.pron-us {
+  color: #79ADEB;
+  background: rgba(121, 173, 235, 0.14);
+  border-color: rgba(121, 173, 235, 0.32);
+}
+:root[data-theme="dark"] .pron-pill.pron-uk {
+  color: #70CCA8;
+  background: rgba(112, 204, 168, 0.13);
+  border-color: rgba(112, 204, 168, 0.30);
 }
 .pron-ipa {
   font-family: var(--font-mono);
