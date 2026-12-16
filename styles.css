@@ -93,12 +93,12 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --glass-bg: #121110;
-  --surface: #1A1816;
-  --surface-subtle: #22201D;
-  --surface-hover: #2A2723;
-  --glass-card: #1A1816;
-  --glass-card-strong: #211F1C;
-  --glass-border: rgba(243, 239, 232, 0.11);
+  --surface: #201D1A;
+  --surface-subtle: #282420;
+  --surface-hover: #302B26;
+  --glass-card: #201D1A;
+  --glass-card-strong: #27231F;
+  --glass-border: rgba(243, 239, 232, 0.09);
   --glass-border-hi: rgba(243, 239, 232, 0.24);
   --line-1: rgba(243, 239, 232, 0.06);
   --line-2: rgba(243, 239, 232, 0.11);
@@ -148,7 +148,7 @@
   --option-bg: #1E1C19;
   --scroll-thumb-c: rgba(243, 239, 232, 0.16);
   --scroll-thumb-hover-c: rgba(243, 239, 232, 0.30);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 10px 26px rgba(0, 0, 0, 0.22);
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -2353,6 +2353,15 @@ body.in-review #home-overview {
 }
 body.in-review .workspace {
   padding-top: 28px;
+}
+@media (min-width: 821px) {
+  body.in-review .workspace {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
 }
 body.in-review .workspace-grid,
 body.in-review .workspace-grid:has(#side-rel:not(:empty)) {
