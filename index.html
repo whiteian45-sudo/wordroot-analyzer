@@ -26699,6 +26699,7 @@ function switchTab(name) {
     // 同一串已经搜过就别重跑：searchExamples 会把来源筛选(exSrc)和"加载更多"的页数(exShown)
     // 一起复位，切出去再切回来，筛选和翻页就白做了。只有换词（或首次进入）才重搜。
     if (iv && !(exMode === 'search' && iv === exQuery)) searchExamples(iv);
+    else if (!iv && !document.getElementById('ex-list').innerHTML.trim()) renderExList();
   }
 }
 
@@ -27355,8 +27356,8 @@ function paintFreq() {
           '<option value="' + t + '"' + (t === fqTopic ? ' selected' : '') + '>' +
           (t ? atlasTopicLabel(t) : T('全部')) + '</option>').join('') +
       '</select>' +
-      '<span class="rd-n" style="margin-left:auto">共 ' + all.length + ' 个</span>' +
-      '<button class="h-btn" id="fq-test" style="margin-left:12px" title="从当前分级/话题里随机抽 20 个词自测">' + uiIcon('target') + '测这一级</button>';
+      '<span class="rd-tail"><span class="rd-n">共 ' + all.length + ' 个</span>' +
+      '<button class="h-btn" id="fq-test" title="从当前分级/话题里随机抽 20 个词自测">' + uiIcon('target') + '测这一级</button></span>';
     const shown = all.slice(0, fqLimit);
     let h = '';
     for (const a of shown) {
@@ -27383,9 +27384,9 @@ function paintFreq() {
   }
   chips.innerHTML = modeRow + Object.keys(BNC_FAMILIES).map(lv =>
     '<button class="rd-chip' + (fqLevel === lv ? ' on' : '') + '" data-fqlv="' + lv + '">' + lv + 'k</button>').join('') +
-    '<span class="rd-n" style="margin-left:auto">第 ' + fqLevel + ' 个千词族 · 共 ' +
+    '<span class="rd-tail"><span class="rd-n">第 ' + fqLevel + ' 个千词族 · 共 ' +
     Object.keys(BNC_FAMILIES[fqLevel]).length + ' 个</span>' +
-    '<button class="h-btn" id="fq-test" style="margin-left:12px" title="从这一级随机抽 20 个词族，按闪卡的方式自测（空格揭晓、1 忘了 / 2 记住了）">' + uiIcon('target') + '测这一级</button>';
+    '<button class="h-btn" id="fq-test" title="从这一级随机抽 20 个词族，按闪卡的方式自测（空格揭晓、1 忘了 / 2 记住了）">' + uiIcon('target') + '测这一级</button></span>';
   const fams = Object.keys(BNC_FAMILIES[fqLevel]).sort();
   const shown = fams.slice(0, fqLimit);
   let h = '';
@@ -27696,6 +27697,20 @@ function exChipHTML() {
     (k === 'all' ? '全部' : EX_SRC_LABEL[k]) + '</button>').join('');
 }
 
+function exEmptyStateHTML() {
+  const en = EN_MODE();
+  const samples = en
+    ? ['take the bus', 'give up', 'in terms of', 'pay attention to']
+    : ['take the bus', 'give up', 'in terms of', 'pay attention to'];
+  return '<div class="card ex-empty">' +
+    '<div class="ex-empty-title">' + (en ? 'Learn usage in context' : '在例句里学用法') + '</div>' +
+    '<div class="ex-empty-desc">' + (en
+      ? 'Search a collocation or phrase to see it used in exam, Oxford and Word Atlas example sentences. Try one below:'
+      : '输入一个搭配或短语，看看它在考纲、牛津、词光等例句里的真实语境。也可以试试下面的例子：') + '</div>' +
+    '<div class="ex-empty-samples">' + samples.map(q =>
+      '<button type="button" class="rd-chip" data-ex-sample="' + escapeHtml(q) + '">' + escapeHtml(q) + '</button>').join('') +
+    '</div></div>';
+}
 function renderExList() {
   const el = document.getElementById('ex-list');
   const chips = document.getElementById('ex-src');
@@ -27711,7 +27726,7 @@ function renderExList() {
   if (!exHits.length) {
     el.innerHTML = exMode === 'words'
       ? '<div class="card"><div class="miss">这些词在例句库里还没有例句。</div></div>'
-      : '<div class="card"><div class="miss">没有找到包含「' + escapeHtml(exQuery) + '」的例句</div></div>';
+      : (!exQuery ? exEmptyStateHTML() : '<div class="card"><div class="miss">没有找到包含「' + escapeHtml(exQuery) + '」的例句</div></div>');
     translateDOM(el);
     return;
   }
@@ -29941,6 +29956,14 @@ document.getElementById('ex-input').addEventListener('input', (e) => {
 });
 document.getElementById('ex-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') searchExamples(e.target.value.trim()); });
 document.getElementById('ex-btn').addEventListener('click', () => searchExamples(document.getElementById('ex-input').value.trim()));
+document.addEventListener('click', (e) => {
+  const s = e.target && e.target.closest ? e.target.closest('[data-ex-sample]') : null;
+  if (!s) return;
+  const q = s.getAttribute('data-ex-sample') || '';
+  const inp = document.getElementById('ex-input');
+  if (inp) inp.value = q;
+  searchExamples(q);
+});
 // 「看这个词根/这个词的例句」：词根目录、词卡、右侧面板都能触发
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-seewords]');
