@@ -25020,6 +25020,92 @@ function cocaBadgeHTML(w) {
   }
   return h;
 }
+/* 词头只保留「CEFR + 1 个词频徽章」；BNC / COCA / 柯林斯星级 / 语域详情收进点击浮层 */
+function freqInfoOf(w) {
+  const key = String(w || '').toLowerCase();
+  const lv = (typeof BNC_LEVEL !== 'undefined' && BNC_LEVEL && BNC_LEVEL.get(key)) || '';
+  const c = (typeof COCA !== 'undefined' && own(COCA, key)) ? COCA[key] : null;
+  const col = (typeof COLLINS !== 'undefined' && own(COLLINS, key)) ? COLLINS[key] : null;
+  const ae = (typeof atlasFor === 'function') ? atlasFor(key) : null;
+  return {
+    lv: lv,
+    rank: c ? (Number(c[0]) || 0) : 0,
+    reg: c ? String(c[1] || '') : '',
+    pct: c ? (Number(c[2]) || 0) : 0,
+    stars: col && col.f ? (Number(col.f) || 0) : 0,
+    cefr: ae && ae.cefr ? String(ae.cefr) : '',
+    topic: ae && ae.topic ? String(ae.topic) : ''
+  };
+}
+function _cocaRegName(reg, en) {
+  return (en
+    ? { a: 'Academic', s: 'Spoken', f: 'Fiction', n: 'News', m: 'Magazine', b: 'Balanced' }
+    : { a: '学术', s: '口语', f: '文学', n: '新闻', m: '期刊', b: '各语域均衡' })[reg] || '';
+}
+function freqChipHTML(w) {
+  const f = freqInfoOf(w);
+  const en = EN_MODE();
+  let label = '', cls = 'bnc';
+  if (f.lv) label = en ? ('Top ' + f.lv + 'k') : ('前 ' + f.lv + 'k 词');
+  else if (f.rank) { label = 'COCA #' + f.rank.toLocaleString('en-US'); cls = 'coca-rank'; }
+  else if (f.stars) { label = '★'.repeat(f.stars) + '☆'.repeat(5 - f.stars); cls = 'collins-star'; }
+  else return '';
+  return '<button type="button" class="badge freq-chip ' + cls + '" data-freq-pop="' + escapeHtml(w) +
+    '" aria-expanded="false" title="' + (en ? 'Click for full frequency details' : '点击查看完整词频信息') + '">' +
+    escapeHtml(label) + '<span class="freq-caret">▾</span></button>';
+}
+function freqPopHTML(w) {
+  const f = freqInfoOf(w);
+  const en = EN_MODE();
+  const rows = [];
+  rows.push([en ? 'BNC-COCA' : '词频分级', f.lv
+    ? (en ? 'Top ' + f.lv + 'k word family' : '前 ' + f.lv + 'k 词（第 ' + f.lv + ' 个千词族）')
+    : (en ? 'Outside the top 9,000 word families' : '不在最常用 9000 词族内')]);
+  if (f.rank) rows.push(['COCA', '#' + f.rank.toLocaleString('en-US')]);
+  if (f.rank && f.reg) {
+    const rn = _cocaRegName(f.reg, en);
+    if (rn) rows.push([en ? 'Register' : '主要语域', rn + (f.reg !== 'b' && f.pct ? ' ' + f.pct + '%' : '')]);
+  }
+  if (f.stars) rows.push([en ? 'Collins stars' : '柯林斯星级', '★'.repeat(f.stars) + '☆'.repeat(5 - f.stars) + ' (' + f.stars + '/5)']);
+  if (f.cefr) rows.push(['CEFR', f.cefr]);
+  if (f.topic) rows.push([en ? 'Topic' : '话题', atlasTopicLabel(f.topic)]);
+  return '<div class="freq-pop-title">' + (en ? 'Frequency details' : '词频信息') + ' · ' + escapeHtml(w) + '</div>' +
+    rows.map(r => '<div class="freq-pop-row"><span class="freq-pop-k">' + escapeHtml(r[0]) +
+      '</span><span class="freq-pop-v">' + escapeHtml(r[1]) + '</span></div>').join('');
+}
+let _freqPop = null;
+function closeFreqPop() {
+  if (_freqPop) { _freqPop.remove(); _freqPop = null; }
+  document.querySelectorAll('[data-freq-pop][aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+function toggleFreqPop(btn) {
+  const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+  closeFreqPop();
+  if (wasOpen) return;
+  const w = btn.getAttribute('data-freq-pop') || '';
+  const el = document.createElement('div');
+  el.className = 'freq-pop';
+  el.innerHTML = freqPopHTML(w);
+  el.setAttribute('role', 'dialog');
+  document.body.appendChild(el);
+  const r = btn.getBoundingClientRect(), pr = el.getBoundingClientRect();
+  let left = Math.min(r.left, window.innerWidth - pr.width - 8);
+  left = Math.max(8, left);
+  let top = r.bottom + 6;
+  if (top + pr.height > window.innerHeight - 8) top = Math.max(8, r.top - pr.height - 6);
+  el.style.left = left + 'px';
+  el.style.top = top + 'px';
+  btn.setAttribute('aria-expanded', 'true');
+  _freqPop = el;
+}
+document.addEventListener('click', (e) => {
+  const fb = e.target && e.target.closest ? e.target.closest('[data-freq-pop]') : null;
+  if (fb) { e.preventDefault(); toggleFreqPop(fb); return; }
+  if (!(e.target && e.target.closest && e.target.closest('.freq-pop'))) closeFreqPop();
+}, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && _freqPop) closeFreqPop(); });
+window.addEventListener('resize', closeFreqPop);
+window.addEventListener('scroll', closeFreqPop, true);
 function _utrwGroupHTML(hw, g, en) {
   if (!g || !Array.isArray(g.w) || g.w.length < 2) return '';
   const peers = g.w.map(pw => pw === hw
@@ -25129,19 +25215,12 @@ function decorateCard(html, r) {
     const wlClose = out.indexOf('</div>', wlStart);
     if (wlClose > wlStart) {
       let wl = out.slice(wlStart, wlClose);
-      // 词光 CEFR / 话题徽章 + 柯林斯星级徽章：插在发音按钮前，位置稳定
+      // 词头元信息收敛为：CEFR + 一个可点开的词频徽章（其他指标放浮层）
       const dispWord = r && (r.headword || r.word);
       const ae = atlasFor(dispWord);
-      const col = dispWord && own(COLLINS, dispWord) ? COLLINS[dispWord] : null;
       let meta = '';
-      if (col && col.f) {
-        meta += `<span class="badge collins-star" title="柯林斯星级词频（${col.f}/5）">${'★'.repeat(col.f)}${'☆'.repeat(5 - col.f)}</span>`;
-      }
-      meta += cocaBadgeHTML(dispWord);
-      if (ae) {
-        if (ae.cefr) meta += '<span class="badge atlas-cefr lv-' + escapeHtml(ae.cefr) + '">' + escapeHtml(ae.cefr) + '</span>';
-        if (ae.topic) meta += '<span class="badge atlas-topic">' + escapeHtml(atlasTopicLabel(ae.topic)) + '</span>';
-      }
+      if (ae && ae.cefr) meta += '<span class="badge atlas-cefr lv-' + escapeHtml(ae.cefr) + '">' + escapeHtml(ae.cefr) + '</span>';
+      meta += freqChipHTML(dispWord);
       const tm = wl.match(/<button class="tts-btn[\s\S]*?<\/button>/);
       if (meta) {
         if (tm) wl = wl.replace(tm[0], '');
@@ -25381,7 +25460,8 @@ function atlasBlockHTML(a, word, opts) {
     return '<div class="atlas-src atlas-src-inline">词光 · Word Atlas contributors · CC BY 4.0</div>';
   }
   let h = '<div class="meaning atlas-block">';
-  h += '<div class="label">词光 · 分级搭配</div>';
+  const atlasTopic = a.topic ? atlasTopicLabel(a.topic) : '';
+  h += '<div class="label">词光 · 分级搭配' + (atlasTopic ? '<span class="atlas-topic-tag">' + escapeHtml(atlasTopic) + '</span>' : '') + '</div>';
   if (pic || senses || audio) {
     h += '<div class="atlas-top">' + pic + '<div class="atlas-senses">' + senses +
       (audio ? '<div class="atlas-audio-row">' + audio + '</div>' : '') + '</div></div>';
@@ -25432,7 +25512,7 @@ function cardHTMLRaw(r) {
     const viaRedir = r.query && normKey(r.query) !== r.word;
     html += `<div class="card">
       <div class="word-line">
-        <span class="word">${r.word}</span>${viaRedir ? `<span class="badge redir">← ${escapeHtml(r.query)}</span>` : ''}<span class="badge enhanced">增强词表</span>
+        <span class="word">${r.word}</span>${viaRedir ? `<span class="badge redir">← ${escapeHtml(r.query)}</span>` : ''}
         <button class="tts-btn" data-w="${r.word}" title="发音" aria-label="发音">${uiIcon('speaker')}</button>
         <button class="fav-btn${isFav(r.word) ? ' on' : ''}" data-fav="${r.word}">${isFav(r.word) ? uiIcon('starFill') + '已收藏' : uiIcon('star') + '收藏'}</button>
       </div>`;
@@ -25681,25 +25761,6 @@ function cardHTMLRaw(r) {
   return html;
 }
 
-/* 词频徽章：BNC-COCA（Paul Nation 的词族词频表）按「千词族」分 1k–9k 级。
-   查到就把级别挂在标题旁——备考时"这个词值不值得先学"一眼有数。
-   数据是学术机构公开发布的，与牛津/Etymonline 那些不能公开分发的不同，可以随仓库走。 */
-function bncLevelOf(r) {
-  const w = String((r && (r.headword || r.word)) || '').toLowerCase();
-  return w ? (BNC_LEVEL.get(w) || '') : '';
-}
-function decorateBnc(scope, r) {
-  const lv = bncLevelOf(r);
-  if (!lv) return;
-  const wEl = scope.querySelector('.word-line .word');
-  if (!wEl) return;
-  wEl.insertAdjacentHTML('afterend',
-    '<span class="badge bnc" title="' + (EN_MODE()
-      ? 'Word frequency band ' + lv + 'k (BNC/COCA merged list by Paul Nation) — in the ' + lv + 'k most frequent word families'
-      : '词频等级 ' + lv + 'k：属于最常用的第 ' + lv + ' 个千词族。分级依据 BNC（英式）+ COCA（美式）两个语料库合并后的词族频次，Paul Nation 编制') +
-    '">' + (EN_MODE() ? 'Top ' + lv + 'k' : '前 ' + lv + 'k 词') + '</span>');
-}
-
 /* 短语卡/段落卡不走 cardHTML（lastRel 是 cardHTML 的副产物），得手动清左侧栏——
    否则查完 transport 再查短语或贴一段话，栏里还挂着 transport 的同根词，点进去还能跳走。 */
 function clearSideRel() {
@@ -25822,13 +25883,13 @@ function injectCardNav(scope) {
 }
 
 function render(r, bannerHTML) {
+  if (typeof closeFreqPop === 'function') closeFreqPop();
   if (reviewState && !reviewState.finished) {
     if (reviewState.daily) saveDailySession(reviewState);
     reviewState = null;
     document.body.classList.remove('in-review');
   }
   result.innerHTML = (bannerHTML || '') + cardHTML(r);
-  decorateBnc(result, r);
   result.classList.add('show');
   document.body.classList.add('has-result');
   if (worthRecording(r)) saveHistory(r);
@@ -26232,6 +26293,7 @@ function navForward() {
 /* 右侧滑出面板：段落深读用，复用 cardHTML 渲染完整卡片 */
 let lastPanelWord = '';   // 面板当前显示的词，装载完成后要拿它补查
 async function openPanel(word) {
+  if (typeof closeFreqPop === 'function') closeFreqPop();
   lastPanelWord = word;
   pushNav(word, 'panel');
   panelBack = null;            // 新的一屏词条详情：返回栈清空
@@ -26247,7 +26309,6 @@ async function openPanel(word) {
     body.innerHTML = '<div class="panel-actions"><button type="button" class="h-btn panel-main-btn" data-panel-main="' +
       escapeHtml(word) + '" title="切回查词主视图，打开这个词的完整卡片">' + uiIcon('book') + '在主视图中打开</button></div>' +
       cardHTML(r);
-    decorateBnc(body, r);
   }
   document.getElementById('panel-title').textContent = word + (EN_MODE() ? ' · details' : ' · 详细');
   translateDOM(body);   // 面板是独立渲染路径，不走 render()——英文模式得自己补翻译层
