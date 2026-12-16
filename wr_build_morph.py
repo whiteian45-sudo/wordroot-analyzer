@@ -27,7 +27,7 @@ Usage (run with -I):
 MorphoLex is optional (needs openpyxl) and is CC BY-NC-SA 4.0: it fills common
 derived words and is intended for local, non-commercial use only.
 """
-import argparse, csv, gzip, json, re, os
+import argparse, csv, gzip, json, re, os, time
 from collections import defaultdict
 
 AFFIX_MAX = 15
@@ -50,6 +50,61 @@ def strip_hyphens(s):
 
 def is_word(w):
     return bool(w) and bool(re.fullmatch(r'[a-z]+', w))
+
+
+PREFIX_ASSIM = {
+    'ad': (('ac', 'cq'), ('af', 'f'), ('ag', 'g'), ('al', 'l'), ('an', 'n'), ('ap', 'p'), ('ar', 'r'), ('as', 's'), ('at', 't')),
+    'con': (('com', 'bmp'), ('col', 'l'), ('cor', 'r'), ('co', 'aeiouhgn')),
+    'in': (('im', 'bmp'), ('il', 'l'), ('ir', 'r')),
+    'sub': (('suc', 'c'), ('suf', 'f'), ('sug', 'g'), ('sup', 'p'), ('sur', 'r'), ('sus', 'cpt')),
+    'ob': (('oc', 'c'), ('of', 'f'), ('op', 'p')),
+    'ex': (('ef', 'f'), ('e', 'bdglmnrvj')),
+    'dis': (('dif', 'f'), ('di', 'glmv')),
+    'syn': (('sym', 'bmp'), ('syl', 'l'), ('sys', 'st')),
+}
+
+LATIN_STEM_ALT = (
+    ('mit', 'miss'),
+    ('ceiv', 'cept'),
+    ('ceive', 'cept'),
+    ('duc', 'duct'),
+    ('duce', 'duct'),
+    ('scrib', 'script'),
+    ('scribe', 'script'),
+    ('ceed', 'cess'),
+    ('cede', 'cess'),
+    ('ced', 'cess'),
+    ('vert', 'vers'),
+    ('verse', 'vers'),
+    ('clud', 'clus'),
+    ('clude', 'clus'),
+    ('grad', 'gress'),
+    ('grade', 'gress'),
+    ('pel', 'puls'),
+    ('cur', 'curs'),
+)
+LATIN_ALT_SUF = ('ion', 'ive', 'ory', 'ible', 'or', 'er', 'al', 'ary', 'ure', 'ance', 'ant')
+
+
+def prefix_surface_candidates(pre):
+    out = [pre]
+    for alt, _ in PREFIX_ASSIM.get(pre, ()):
+        if alt not in out:
+            out.append(alt)
+    return out
+
+
+def prefix_forms(pre, stem):
+    if not pre:
+        return {stem}
+    out = {pre + stem}
+    if not stem:
+        return out
+    ch = stem[0]
+    for alt, triggers in PREFIX_ASSIM.get(pre, ()):
+        if ch in triggers:
+            out.add(alt + stem)
+    return out
 
 
 def suffix_forms(stem, suf):
@@ -78,6 +133,16 @@ def suffix_forms(stem, suf):
     # Reverse dedup when stem already carries doubled final consonant
     if len(stem) >= 3 and stem[-1] == stem[-2]:
         out.add(stem[:-1] + suf)
+    # Controlled Latin stem alternations before Latinate nominal/adjectival suffixes
+    if suf in LATIN_ALT_SUF:
+        for src, dst in LATIN_STEM_ALT:
+            if stem.endswith(src):
+                out.add(stem[:-len(src)] + dst + suf)
+        # V + de -> V + s + suf (decide+ion->decision, persuade+ive->persuasive, explode+ion->explosion)
+        if len(stem) >= 4 and stem.endswith('de') and stem[-3] in 'aeiou':
+            out.add(stem[:-2] + 's' + suf)
+        elif len(stem) >= 4 and stem.endswith('d') and stem[-2] in 'aeiou':
+            out.add(stem[:-1] + 's' + suf)
     return out
 
 
@@ -90,11 +155,13 @@ def ordered(vals):
 
 
 def try_derivation(word, prefixes, stems, suffixes):
-    pre = ''.join(prefixes)
     for stem in stems:
         if not is_word(stem):
             continue
-        forms = {pre + stem}
+        if len(prefixes) == 1:
+            forms = prefix_forms(prefixes[0], stem)
+        else:
+            forms = {''.join(prefixes) + stem}
         for suf in suffixes:
             nxt = set()
             for f in forms:
@@ -187,10 +254,63 @@ def load_unimorph(path):
                 res.setdefault(derived, [None, [lemma], [suf]])
         elif aff.endswith('-') and len(aff) > 1:
             pre = aff[:-1]
-            if 1 <= len(pre) <= AFFIX_MAX and derived == pre + lemma:
+            if 1 <= len(pre) <= AFFIX_MAX and derived in prefix_forms(pre, lemma):
                 res.setdefault(derived, [pre, [lemma], []])
     f.close()
     return res, fam
+
+
+def expand_with_tree(term, raw, stack=frozenset()):
+    """Recursively expand raw[term] into flat morpheme lists PLUS true attachment tree & ops order."""
+    if term in stack or term not in raw:
+        return None
+    d = raw[term]
+    stack = stack | {term}
+    roots, pres, sufs, ops = [], [], [], []
+    if d['kind'] == 'compound':
+        sub_trees = []
+        for c in d['roots']:
+            sub = expand_with_tree(c, raw, stack)
+            if sub:
+                roots += sub['roots']
+                sufs += sub['suffixes']
+                if sub['prefix']:
+                    pres.append(sub['prefix'])
+                ops += sub['ops']
+                sub_trees.append(sub['tree'])
+            else:
+                roots.append(c)
+                sub_trees.append(c)
+        tree = '(' + ' + '.join(sub_trees) + ')' if len(sub_trees) >= 2 else (sub_trees[0] if sub_trees else '')
+        prefix = '-'.join(reversed([m for k, m in ops if k == 'p'])) or None
+        return {'prefix': prefix, 'roots': roots, 'suffixes': sufs, 'ops': ops, 'tree': tree}
+
+    sub_trees = []
+    for r in d['roots']:
+        sub = expand_with_tree(r, raw, stack)
+        if sub:
+            roots += sub['roots']
+            sufs += sub['suffixes']
+            if sub['prefix']:
+                pres.append(sub['prefix'])
+            ops += sub['ops']
+            sub_trees.append(sub['tree'])
+        else:
+            roots.append(r)
+            sub_trees.append(r)
+    if not roots:
+        return None
+    tree = ' + '.join(sub_trees)
+    if d['prefix']:
+        pres.append(d['prefix'])
+        ops.append(('p', d['prefix']))
+        tree = f"[{d['prefix']}- + {tree}]"
+    for sf in d['suffixes']:
+        sufs.append(sf)
+        ops.append(('s', sf))
+        tree = f"[{tree} + -{sf}]"
+    prefix = '-'.join(reversed([m for k, m in ops if k == 'p'])) or None
+    return {'prefix': prefix, 'roots': roots, 'suffixes': sufs, 'ops': ops, 'tree': tree}
 
 
 def canon_morphs(arr):
@@ -230,6 +350,7 @@ def main():
     ap.add_argument('--kaikki-extract', default=None, help='kaikki extract JSON from extract_kaikki.py')
     ap.add_argument('--out', required=True)
     ap.add_argument('--report', default=None)
+    ap.add_argument('--emit-tree', action='store_true', help='emit bracketed attachment order as optional element [5]')
     args = ap.parse_args()
 
     target = set(json.load(open(args.target, encoding='utf-8')))
@@ -273,7 +394,8 @@ def main():
             for related, pos in vals:
                 if rel in AFFIX_PREFIX:
                     a = strip_hyphens(related)
-                    if 2 <= len(a) <= AFFIX_MAX and term.startswith(a): prefixes.append((pos, a))
+                    if 2 <= len(a) <= AFFIX_MAX and any(term.startswith(pf) for pf in prefix_surface_candidates(a)):
+                        prefixes.append((pos, a))
                 elif rel in AFFIX_SUFFIX:
                     a = strip_hyphens(related)
                     if 2 <= len(a) <= AFFIX_MAX and term.endswith(a): suffixes.append((pos, a))
@@ -299,7 +421,8 @@ def main():
                 if 2 <= len(a) <= AFFIX_MAX and term.endswith(a): suffixes.append((pos, a))
             elif raw_rel.endswith('-'):
                 a = strip_hyphens(raw_rel)
-                if 2 <= len(a) <= AFFIX_MAX and term.startswith(a): prefixes.append((pos, a))
+                if 2 <= len(a) <= AFFIX_MAX and any(term.startswith(pf) for pf in prefix_surface_candidates(a)):
+                    prefixes.append((pos, a))
             else:
                 s = strip_hyphens(raw_rel)
                 if is_word(s) and s in oewn_all: stems.append(s)
@@ -339,36 +462,12 @@ def main():
             if not decomp['suffixes'] and not decomp['prefix'] and decomp['kind'] == 'derivation':
                 stats['prefix_only'] += 1
 
-    # Recursive expansion through other data entries.
+    # Recursive expansion through other data entries (preserving attachment tree order).
     def expand(term, stack):
-        if term in stack or term not in raw:
-            return None
-        d = raw[term]
-        stack = stack | {term}
-        roots, pres, sufs = [], [], []
-        if d['kind'] == 'compound':
-            for c in d['roots']:
-                sub = expand(c, stack)
-                if sub:
-                    roots += sub['roots']; sufs += sub['suffixes']
-                    if sub['prefix']: pres.append(sub['prefix'])
-                else:
-                    roots.append(c)
-            return {'prefix': '-'.join(pres) or None, 'roots': roots, 'suffixes': sufs}
-        for r in d['roots']:
-            sub = expand(r, stack)
-            if sub:
-                roots += sub['roots']; sufs += sub['suffixes']
-                if sub['prefix']: pres.append(sub['prefix'])
-            else:
-                roots.append(r)
-        if d['prefix']: pres.append(d['prefix'])
-        sufs += d['suffixes']
-        if not roots:
-            return None
-        return {'prefix': '-'.join(pres) or None, 'roots': roots, 'suffixes': sufs}
+        return expand_with_tree(term, raw, stack)
 
     words = {}
+    trees = {}
     for term in raw:
         ex = expand(term, frozenset())
         if not ex:
@@ -378,6 +477,8 @@ def main():
         if all((r in oewn_all or r in raw or r in target) for r in ex['roots']):
             conf = 0.95
         words[term] = [ex['prefix'], ex['roots'], ex['suffixes'], conf]
+        if args.emit_tree and ex.get('tree'):
+            trees[term] = ex['tree']
         stats['words'] += 1
 
     # MorphoLex (CC BY-NC-SA 4.0) fills common derived words that Wiktionary lacks.
@@ -479,16 +580,19 @@ def main():
     stats['family_added'] = 0
     for w, val in words.items():
         fam = fam_list(w)
-        if fam:
-            fw = [x for x in fam if x and x != w and x not in val[1]][:12]
-            if fw:
-                val.append(fw)
-                stats['family_added'] += 1
+        fw = [x for x in fam if x and x != w and x not in val[1]][:12] if fam else []
+        if fw:
+            val.append(fw)
+            stats['family_added'] += 1
+        elif args.emit_tree and w in trees:
+            val.append([])
+        if args.emit_tree and w in trees:
+            val.append(trees[w])
 
     out = {
         'meta': {
             'version': 1,
-            'built': '2026-11-04',
+            'built': time.strftime('%Y-%m-%d'),
             'sources': [
                 'etymology-db 2023-12 (CC BY-SA 3.0, from Wiktionary)',
                 'Open English WordNet 2025 (CC BY 4.0 + Princeton WordNet License)',
@@ -497,7 +601,7 @@ def main():
                 'kaikki.org English Wiktionary extract (CC BY-SA 3.0 + GFDL; strict subset)',
             ],
             'words': len(words),
-            'schema': '[prefix|null, roots[], suffixes[], confidence, family[]?]',
+            'schema': '[prefix|null, roots[], suffixes[], confidence, family[]?, tree?]',
         },
         'words': words,
     }

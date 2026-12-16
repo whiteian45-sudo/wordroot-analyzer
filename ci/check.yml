@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
       - name: 数据许可审计
         run: node wr_license_audit.js
       - name: 守护清单
@@ -24,3 +27,11 @@ jobs:
         run: node test_health.js
       - name: 词源审计
         run: node test_decompose.js --audit --brief
+      - name: 权威优先级
+        run: node test_authority.js
+      - name: 查词辅助
+        run: node test_lookup.js
+      - name: 词根增强单元测试
+        run: node tests/enhancements.test.js
+      - name: morph 构建脚本单元测试
+        run: python -m unittest discover -s tests -p "test_*.py" -v

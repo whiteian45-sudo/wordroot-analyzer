@@ -75,7 +75,7 @@
   /* Typography */
   --font-serif: "Fraunces", "Noto Serif SC", "Songti SC", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "IBM Plex Mono", "Noto Sans SC", "PingFang SC", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Spatial & Motion */
   --shell-w: 1140px;
@@ -608,6 +608,7 @@ body.has-result .search-stage { padding-top: 22px; padding-bottom: 14px; }
     max-height: calc(100vh - 108px);
     overflow-y: auto;
     padding-left: 24px;
+    padding-bottom: 36px;
     border-left: 1px solid var(--line-2);
     scrollbar-width: thin;
     scrollbar-color: var(--scroll-thumb-c) transparent;
@@ -792,6 +793,8 @@ body.has-result .search-stage { padding-top: 22px; padding-bottom: 14px; }
 }
 .meaning.sec-flash > .label, .atlas-block.sec-flash > .label { color: var(--accent); }
 .etym-q { color: var(--accent); font-family: var(--font-serif); font-style: italic; }
+.etym-ref { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line-2); }
+.etym .cog { margin: 0 2px; padding: 0 6px; font-size: 13px; }
 .eq { color: var(--accent); font-weight: 600; }
 
 /* ============================================================
@@ -1108,10 +1111,11 @@ html[data-lang="en"] .ex-zh, html[data-lang="en"] .trans-btn { display: none; }
   padding-top: 2px;
 }
 .atlas-zh { font-size: calc(14.5px * var(--fs-scale)); color: var(--text); font-weight: 500; }
-.atlas-en { font-size: calc(13px * var(--fs-scale)); color: var(--sub); line-height: 1.55; margin-top: 2px; }
+.atlas-en { font-size: calc(13px * var(--fs-scale)); color: var(--sub); line-height: 1.55; margin-top: 2px; word-spacing: 0.14em; }
 .atlas-audio-row { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 .atlas-audio { font-size: 11.5px; padding: 3px 9px; }
 .atlas-sub { margin-top: 16px; font-size: 11.5px; color: var(--sub); font-weight: 600; letter-spacing: 0.05em; }
+.atlas-block > .label + .atlas-sub { margin-top: 4px; }
 .atlas-cols, .atlas-fams { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 8px; }
 .atlas-col {
   display: inline-flex;
@@ -1123,7 +1127,7 @@ html[data-lang="en"] .ex-zh, html[data-lang="en"] .trans-btn { display: none; }
   border: 1px solid var(--line-2);
   font-size: 13px;
 }
-.atlas-col b { color: var(--text); font-weight: 600; }
+.atlas-col b { color: var(--text); font-weight: 600; word-spacing: 0.14em; }
 .atlas-col span { color: var(--sub); font-size: 12px; }
 .atlas-fam { font-size: 13px; }
 .atlas-ex {
@@ -1132,7 +1136,7 @@ html[data-lang="en"] .ex-zh, html[data-lang="en"] .trans-btn { display: none; }
   background: var(--surface-subtle);
   border-radius: var(--r-sm);
 }
-.atlas-ex-en { font-size: calc(14px * var(--fs-scale)); line-height: 1.65; color: var(--text); }
+.atlas-ex-en { font-size: calc(14px * var(--fs-scale)); line-height: 1.65; color: var(--text); word-spacing: 0.14em; }
 .atlas-ex-en .h-btn { margin-left: 8px; padding: 2px 8px; font-size: 11px; }
 .atlas-ex-zh { font-size: calc(12.5px * var(--fs-scale)); color: var(--sub); margin-top: 4px; }
 .atlas-tip {
@@ -1144,8 +1148,11 @@ html[data-lang="en"] .ex-zh, html[data-lang="en"] .trans-btn { display: none; }
   font-size: calc(13px * var(--fs-scale));
   color: var(--text);
   line-height: 1.6;
+  word-spacing: 0.12em;
 }
 .atlas-src { margin-top: 12px; font-family: var(--font-mono); font-size: 10.5px; color: var(--sub); opacity: 0.7; }
+.atlas-src-inline { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line-1); }
+.ex-en-txt, .def-en-body, .def-main, .def-more-row, .layer-meaning, .h-s, .pref-key-row, .eq-sum, .para, .sided-en, .etym, .memo-box { word-spacing: 0.14em; }
 
 /* AI Memo & Deep Dive Markdown */
 .memo-wrap { margin-top: 16px; }
@@ -1398,6 +1405,44 @@ html[data-lang="en"] .ex-zh, html[data-lang="en"] .trans-btn { display: none; }
   padding: 1px 6px;
 }
 .morph-logic-body { flex: 1; min-width: 220px; }
+.layer-stem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--sub);
+}
+.layer-stem .cog {
+  font-size: 11.5px;
+  padding: 0 5px;
+  margin: 0;
+}
+.deriv-tree {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.deriv-body { flex: 1; min-width: 220px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.deriv-expr, .deriv-alt code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.deriv-chain { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; font-size: 12.5px; color: var(--sub); }
+.deriv-chain b { color: var(--text); font-weight: 600; }
+.deriv-chain .cog { margin: 0; padding: 0 6px; font-size: 12px; }
+.deriv-arr { color: var(--sub); opacity: 0.7; }
+.deriv-alt { width: 100%; font-size: 12px; color: var(--sub); margin-top: 2px; }
 .etym-chain-sub {
   margin-top: 4px;
   margin-bottom: 10px;
@@ -2580,4 +2625,120 @@ body.has-result #home-overview { display: none; }
 @media (max-width: 820px) {
   .ho-grid { grid-template-columns: 1fr; }
 }
+
+/* COCA Frequency & Register Badges */
+.badge.coca-rank {
+  background: var(--surface-subtle);
+  color: var(--sub);
+  border-color: var(--line-2);
+  font-weight: 600;
+}
+.badge.coca-reg { border-color: transparent; font-weight: 600; }
+.badge.coca-reg.reg-a { color: #1D4E89; background: rgba(29, 78, 137, 0.10); }
+.badge.coca-reg.reg-s { color: #15684E; background: rgba(21, 104, 78, 0.10); }
+.badge.coca-reg.reg-f { color: #6B3B8E; background: rgba(107, 59, 142, 0.10); }
+.badge.coca-reg.reg-n,
+.badge.coca-reg.reg-m { color: #8E5B08; background: rgba(142, 91, 8, 0.10); }
+:root[data-theme="dark"] .badge.coca-reg.reg-a { color: #79ADEB; background: rgba(121, 173, 235, 0.14); }
+:root[data-theme="dark"] .badge.coca-reg.reg-s { color: #70CCA8; background: rgba(112, 204, 168, 0.14); }
+:root[data-theme="dark"] .badge.coca-reg.reg-f { color: #C5A3EB; background: rgba(197, 163, 235, 0.14); }
+:root[data-theme="dark"] .badge.coca-reg.reg-n,
+:root[data-theme="dark"] .badge.coca-reg.reg-m { color: #E4B75B; background: rgba(228, 183, 91, 0.14); }
+
+/* Macmillan Get It Right & Collocations inside Word Guide */
+.mac-col-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 6px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.mac-col-lbl {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 500;
+  margin-right: 2px;
+}
+.mac-gir {
+  margin-top: 7px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--gold-bg, rgba(180, 130, 35, 0.08));
+  border: 1px solid var(--warn-line, rgba(180, 130, 35, 0.25));
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.mac-gir-rule { color: var(--text); margin-bottom: 4px; }
+.mac-gir-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold, #a66d14);
+  margin-right: 6px;
+}
+.mac-gir-pair { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; }
+.mac-gir-bad { color: #B91C1C; text-decoration: line-through; opacity: .88; }
+.mac-gir-ok { color: #15803D; font-weight: 500; }
+:root[data-theme="dark"] .mac-gir-bad { color: #FCA5A5; }
+:root[data-theme="dark"] .mac-gir-ok { color: #6EE7B7; }
+
+/* UTRW Synonym Discrimination Box */
+.utrw-box { margin-top: 14px; }
+.utrw-core { font-size: 13px; color: var(--sub); margin: 4px 0 6px; line-height: 1.55; }
+.utrw-peers { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.cog.utrw-cur {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: default;
+}
+.utrw-notes { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.utrw-note-row { font-size: 12.8px; line-height: 1.55; color: var(--text); }
+.utrw-note-row b { color: var(--accent); font-weight: 600; margin-right: 4px; }
+.utrw-group + .utrw-group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-2);
+}
+
+/* Modern-to-Classical Dual-Layer Root Bridge */
+.core-bridge {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px dashed var(--line-2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.core-bridge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  font-size: 12.8px;
+  line-height: 1.55;
+}
+.core-bridge-lbl {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.core-bridge-arr { color: var(--sub); font-size: 12px; }
+.core-bridge-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.core-bridge-gloss { color: var(--sub); font-size: 12px; }
 

@@ -328,8 +328,9 @@ EXPLAIN_SYSTEM = (
     '语域**必须依据素材里的【词频】来判**：标着不在最常用 9000 词族内、或第 7~9 级的，'
     '就是罕见/正式词，口语与新闻栏必须如实写少见或几乎不用，**不要因为它是书面语就打成高频**；'
 
-    '易混词要给出"核心差异"而不是同义反复，**至少两个学习者最容易混的常见近义词**——'
-    '**本任务不提供同义词表，直接用你自己可靠的高频近义词**（例如讲 redound 就该对比 '
+    '易混词要给出"核心差异"而不是同义反复，**至少两个学习者最容易混的常见近义词**：'
+    '如果素材里给了【易混辨析素材】，优先依据它对比核心差异（不足 3 个再用你可靠的词汇知识补齐常见混淆词）；'
+    '未提供辨析素材时再用你自己可靠的高频近义词（例如讲 redound 就该对比 '
     'result in / contribute to / benefit / accrue，而不是 react / reverberate 这种语义很远的；'
     '讲 gory 就该对比 bloody / gruesome / grisly / macabre），'
     '差异里点明语气、强度或"结果归属"这类结构差别。\n'
@@ -361,8 +362,9 @@ EXPLAIN_SYSTEM_EN = (
     '(e.g. just "a gory accident"), or too few, or unnatural, you MAY write your own examples — they must be '
     'complete, natural, idiomatic, grammatically correct sentences; never invent odd collocations. Mix them with '
     'the material ones.\n'
-    'C. INFERENCE — collocations, register and near-synonyms: the materials usually only give a synonym list, so '
-    'you MAY use your own reliable lexical knowledge here (that is the point of this explanation). Keep it '
+    'C. INFERENCE — collocations, register and near-synonyms: when [Confusable Nuances] is given in the '
+    'materials, prioritize it to explain core differences (supplement to 3-5 rows with common confusables); '
+    'otherwise use your own reliable lexical knowledge. Keep it '
     'accurate and common: three true collocations beat six obscure ones; register should say how natural the '
     'word is in film reviews / news / literature / speech; near-synonyms need a one-line "core difference" each, '
     'and must include at least two common confusables (not just the obscure words in the synonym list).\n'
@@ -603,6 +605,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 'stress': _has('stress.json'),
                 'forms': _has('forms.json'),
                 'collins': _has('collins.json'),
+                'coca': _has('coca.json'),
+                'utrw': _has('utrw.json'),
+                'macmillan': _has('macmillan.json'),
+                'mw': _has('mw.json'),
                 'atlas': _has('atlas.json'),
                 'atlas_media': os.path.isdir(os.path.join(DIR, 'atlas_media')),
                 'dict_db': bool(_dict_db_path()),
@@ -725,6 +731,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     exs.append(en + (' —— ' + zh if zh else ''))
             add('例句素材（来自词典，可能只是片段）', exs)
             add('搭配素材（词典里的短语，可直接用作【常见搭配】）', body.get('colloc'))
+            add('易混辨析素材（来自权威同义辨析词典，可直接用来写【易混词】）', body.get('nuances'))
             add('同义词', body.get('syn'))
             add('反义词', body.get('ant'))
             if not blocks:

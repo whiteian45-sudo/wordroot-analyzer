@@ -38,6 +38,10 @@ ex.json
 us_ipa.json
 forms.json
 collins.json
+coca.json
+utrw.json
+macmillan.json
+mw.json
 *.bak
 
 # 用户查词历史与收藏（本地服务自动写入项目目录，属个人数据，勿提交）

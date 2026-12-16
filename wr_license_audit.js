@@ -14,7 +14,7 @@ try {
 }
 
 const forbidden = [
-  { re: /(^|\/)(oxford|etym|thes|ex|us_ipa|forms|collins)\.json$/i, why: '商业词典派生数据' },
+  { re: /(^|\/)(oxford|etym|thes|ex|us_ipa|forms|collins|coca|utrw|macmillan|mw)\.json$/i, why: '商业词典派生数据' },
   { re: /(^|\/)morph\.json$/i, why: '本地生成形态库（含 MorphoLex 非商业数据）' },
   { re: /(^|\/)(history|favs|study)\.json$/i, why: '用户本地状态' },
   { re: /(^|\/)dict\.db$/i, why: '本地生成词典数据库' },

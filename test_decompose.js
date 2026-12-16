@@ -188,12 +188,15 @@ function canonSuf(arr) {
   for (const x of arr) {
     if (x === 'ability') out.push('able', 'ity');
     else if (x === 'ibility') out.push('ible', 'ity');
+    else if (x === 'ization') out.push('ize', 'ation');
+    else if (x === 'isation') out.push('ise', 'ation');
     else out.push(x);
   }
   return out;
 }
 function matchRate(cms, ems) {
-  const a = canonSuf(cms), b = canonSuf(ems);
+  const a = canonSuf(cms).map(x => String(x).toLowerCase());
+  const b = canonSuf(ems).map(x => String(x).toLowerCase());
   let m = 0;
   for (const cm of a) {
     const ok = b.some(em => em === cm || (em.length >= 2 && cm.length >= 2 && (em.startsWith(cm) || cm.startsWith(em))));

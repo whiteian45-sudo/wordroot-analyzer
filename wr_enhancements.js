@@ -51,6 +51,14 @@
     s = s.replace(/[（(][^（）()]*变体[^（）()]*[）)]/g, '');
     s = s.replace(/[（(]variant of [^）)]+[）)]/gi, '');
     if (!enMode) {
+      // Strip parenthetical etymology notes & embedded trailing etymology tails
+      // (e.g. "拿，取 拉丁语 capere（意为“拿、取”）", "千年（拉丁语 mille...）")
+      const etymKw = '(?:拉丁语|希腊语|古英语|古法语|古诺斯语|日耳曼语|法语|德语|意大利语|西班牙语|荷兰语|阿拉伯语|梵语|印欧语|中世纪|中古|源自|同源)';
+      s = s.replace(new RegExp('[（(][^（）()]*' + etymKw + '[^（）()]*[）)]', 'g'), '').trim();
+      const strippedEtym = s.replace(new RegExp('\\s*' + etymKw + '\\s*(?:词根\\s*)?[A-Za-zÀ-ÿ\\u0370-\\u03FF*\\-\']+.*$'), '').trim();
+      if (strippedEtym && (strippedEtym.match(/[（(]/g) || []).length === (strippedEtym.match(/[）)]/g) || []).length) {
+        s = strippedEtym;
+      }
       // Strip noisy grammatical boilerplate prefixes from suffix glosses
       s = s.replace(/^(名词|动词|形容词|副词|数词)后缀[，,、：:\s]*/g, '');
       s = s.replace(/^表(示)?/g, '');
@@ -63,6 +71,7 @@
     // Keep concise first 2 senses if very long
     const parts = s.split(/[，,；;]/).map(function (p) { return p.trim(); }).filter(Boolean);
     if (parts.length > 2) s = parts.slice(0, 2).join('、');
+    else if (parts.length === 2 && !enMode) s = parts.join('、');
     return s;
   }
 
@@ -87,10 +96,19 @@
       if (cleanR) semParts.push(cleanR);
     });
     (bd.suffixes || []).forEach(function (s) {
-      const cleanS = cleanGloss(gl(s.m, s.meaning), enMode) || s.meaning || '';
+      const rawS = gl(s.m, s.meaning) || s.meaning || '';
+      const cleanS = cleanGloss(rawS, enMode);
       const mLabel = '-' + String(s.m || '').replace(/^-/, '');
-      eqParts.push(mLabel + (cleanS ? ' (' + cleanS + ')' : ''));
-      if (cleanS) semParts.push(cleanS);
+      if (cleanS) {
+        eqParts.push(mLabel + ' (' + cleanS + ')');
+        semParts.push(cleanS);
+      } else {
+        const posOnly = enMode
+          ? (/^(noun|verb|adj\.?|adjective|adv\.?|adverb)/i.exec(rawS) || [])[1] || ''
+          : (/^(名词|动词|形容词|副词|数词)/.exec(rawS) || [])[1] || '';
+        const fallbackLabel = posOnly || rawS;
+        eqParts.push(mLabel + (fallbackLabel ? ' (' + fallbackLabel + ')' : ''));
+      }
     });
     if (bd.unknown) {
       eqParts.push(bd.unknown + (enMode ? ' (unparsed)' : ' (未识别)'));
@@ -357,6 +375,307 @@
     return { nextIdx: end, done: end >= words.length, indexedCount: indexedCount };
   }
 
+  /* ---------- 8. Atlas Definition, Collocation Phrase Index & Summary Quality ---------- */
+  function normalizeAtlasDef(atlasEntry, enMode) {
+    if (!atlasEntry || !Array.isArray(atlasEntry.senses) || !atlasEntry.senses.length) return null;
+    const list = atlasEntry.senses.filter(function (s) { return s && (s.zh || s.en); });
+    if (!list.length) return null;
+    const first = list[0];
+    const pos = String(first.pos || '').trim();
+    const zh = enMode ? String(first.en || first.zh || '').trim() : String(first.zh || first.en || '').trim();
+    const enDef = (!enMode && first.en) ? String(first.en).trim() : '';
+    const senses = list.length > 1
+      ? list.map(function (s) {
+          const p = s.pos ? String(s.pos).trim() + ' ' : '';
+          return {
+            zh: (p + String(s.zh || s.en || '').trim()).trim(),
+            en: (p + String(s.en || s.zh || '').trim()).trim()
+          };
+        })
+      : null;
+    return { pos: pos, zh: zh, enDef: enDef, senses: senses };
+  }
+
+  function buildAtlasCollocIndex(atlasWords) {
+    const idx = Object.create(null);
+    if (!atlasWords || typeof atlasWords !== 'object') return idx;
+    const keys = Object.keys(atlasWords);
+    for (let i = 0; i < keys.length; i++) {
+      const head = keys[i];
+      const entry = atlasWords[head];
+      if (!entry || !Array.isArray(entry.col)) continue;
+      for (let j = 0; j < entry.col.length; j++) {
+        const raw = String(entry.col[j] || '');
+        const sep = raw.indexOf('｜');
+        const phr = (sep >= 0 ? raw.slice(0, sep) : raw).trim();
+        const zh = (sep >= 0 ? raw.slice(sep + 1) : '').trim();
+        if (!phr || phr.indexOf(' ') < 0) continue;
+        const norm = phr.toLowerCase().replace(/[ \t]+/g, ' ');
+        if (!idx[norm]) {
+          idx[norm] = { phrase: phr, zh: zh, parent: head };
+        }
+      }
+    }
+    return idx;
+  }
+
+  function lookupAtlasPhrase(phrase, collocIndex) {
+    if (!phrase || !collocIndex) return null;
+    const key = String(phrase).trim().toLowerCase().replace(/[ \t]+/g, ' ');
+    return collocIndex[key] || null;
+  }
+
+  function isPureMorphSummary(summary) {
+    return /^词根\s*·\s*/.test(String(summary || '').trim());
+  }
+
+  /* ---------- 9. True Derivational Order Tree (Derivational Brackets & Step Sequence) ---------- */
+  const _INFLECT_SUF = { s: 1, es: 1, ed: 1, ing: 1, er: 1, est: 1 };
+  const _NEG_ADJ_PRE = { in: 1, im: 1, il: 1, ir: 1, un: 1, non: 1 };
+  const _VERB_PRE = { re: 1, dis: 1, mis: 1, over: 1, under: 1, un: 1, out: 1, pre: 1 };
+
+  function _joinSufCands(stem, suf, targetWord) {
+    const out = [];
+    const add = function (x) { if (x && out.indexOf(x) < 0) out.push(x); };
+    add(stem + suf);
+    if (stem.endsWith('e')) add(stem.slice(0, -1) + suf);
+    if (stem.endsWith('y')) add(stem.slice(0, -1) + 'i' + suf);
+    if (suf === 'ity' && stem.endsWith('le')) add(stem.slice(0, -2) + 'il' + suf);
+    if (/([b-df-hj-np-tv-z])\1$/.test(stem)) add(stem.slice(0, -1) + suf);
+    if (/(?:qu|[^aeiou])[aeiou][bdfgmnprt]$/.test(stem) && /^[aeiouy]/.test(suf)) {
+      const dblStem = stem + stem.slice(-1);
+      if (!targetWord || targetWord.indexOf(dblStem) >= 0) {
+        add(dblStem + suf);
+      }
+    }
+    return out;
+  }
+
+  function _joinPreCands(pre, stem, isBareRoot) {
+    const out = [pre + stem];
+    if (isBareRoot && !stem.endsWith('e')) out.push(pre + stem + 'e');
+    return out;
+  }
+
+  function _pickBestCand(cands, targetWord, lexScoreFn) {
+    let best = cands[0];
+    let bestScore = -1;
+    for (let i = 0; i < cands.length; i++) {
+      const c = cands[i];
+      if (targetWord && c === targetWord) return { stem: c, lex: Math.max(2, lexScoreFn(c)) };
+      const sc = lexScoreFn(c);
+      if (sc > bestScore) { bestScore = sc; best = c; }
+    }
+    return { stem: best, lex: Math.max(0, bestScore) };
+  }
+
+  function _posMatches(posStr, want) {
+    if (!posStr || !want || want === '*') return false;
+    const parts = String(posStr).split('/');
+    const wants = String(want).split('/');
+    for (let i = 0; i < wants.length; i++) {
+      if (wants[i] !== '*' && parts.indexOf(wants[i]) >= 0) return true;
+    }
+    return false;
+  }
+
+  function resolveDerivationOrder(bd, targetWord, lexScoreFn, posFn, sufPosTable) {
+    if (!bd) return null;
+    const roots = (bd.roots || []).filter(function (r) { return r && r.m; });
+    const sufs = (bd.suffixes || []).filter(function (s) { return s && s.m; });
+    const hasPre = !!(bd.prefix && bd.prefix.m);
+    if (!roots.length || !sufs.length) return null;
+    if (!hasPre && sufs.length < 2) return null;
+
+    const lex = typeof lexScoreFn === 'function' ? lexScoreFn : function () { return 0; };
+    const getPos = typeof posFn === 'function' ? posFn : function () { return ''; };
+    const spTbl = sufPosTable || {};
+    const target = String(targetWord || '').toLowerCase();
+
+    const preParts = hasPre ? String(bd.prefix.m).split('-').filter(Boolean) : [];
+    if (hasPre && (!preParts.length || preParts.length > 2)) return null;
+
+    const rootSurface = roots.map(function (r) { return String(r.m || '').toLowerCase(); }).join('');
+    const rootExpr = roots.map(function (r) { return r.m; }).join(' + ');
+    const rootLex = lex(rootSurface);
+
+    if (!hasPre) {
+      let curStem = rootSurface;
+      let curExpr = rootExpr;
+      const chain = rootLex >= 1 ? [rootSurface] : [];
+      const ops = [];
+      for (let i = 0; i < sufs.length; i++) {
+        const sm = sufs[i].m;
+        const isLast = (i === sufs.length - 1);
+        const picked = isLast && target
+          ? { stem: target, lex: lex(target) }
+          : _pickBestCand(_joinSufCands(curStem, sm, target), target, lex);
+        const wrapped = (i > 0 || roots.length > 1) ? '[' + curExpr + ']' : curExpr;
+        curExpr = wrapped + ' + -' + sm;
+        curStem = picked.stem;
+        if ((picked.lex >= 1 || isLast) && curStem && chain[chain.length - 1] !== curStem) chain.push(curStem);
+        ops.push({ kind: 'suf', sufIdx: i, m: sm, outStem: curStem, lexHit: picked.lex >= 1, outermost: isLast });
+      }
+      return { ops: ops, expr: curExpr, chain: chain, allIntermediateHit: true, altExpr: '', altChain: null };
+    }
+
+    // Build all valid interleavings of prefixes (inner -> outer) with suffixes (0..k-1)
+    const schedules = [];
+    const k = sufs.length;
+    if (preParts.length === 1) {
+      for (let at = 0; at <= k; at++) {
+        schedules.push([{ preIdx: 0, at: at }]);
+      }
+    } else {
+      // preParts[1] is inner, preParts[0] is outer: inner attaches at <= outer at
+      for (let i = 0; i <= k; i++) {
+        for (let j = i; j <= k; j++) {
+          schedules.push([{ preIdx: 1, at: i }, { preIdx: 0, at: j }]);
+        }
+      }
+    }
+
+    function evalSchedule(sched) {
+      const ops = [];
+      let curStem = rootSurface;
+      let curExpr = rootExpr;
+      let curPos = getPos(rootSurface);
+      let isBareRoot = true;
+      let score = 0;
+      let allIntermediateHit = true;
+      const chain = rootLex >= 1 ? [rootSurface] : [];
+
+      let sIdx = 0;
+      let pIdx = 0;
+      const totalOps = k + sched.length;
+
+      function applyPrefix(preIdx) {
+        const pm = preParts[preIdx];
+        const isLast = (ops.length === totalOps - 1);
+        const picked = isLast && target
+          ? { stem: target, lex: lex(target) }
+          : _pickBestCand(_joinPreCands(pm, curStem, isBareRoot), target, lex);
+
+        if (!isLast) {
+          if (picked.lex >= 2) score += 10 + picked.lex;
+          else if (picked.lex === 1) score += 4;
+          else { score -= 15; allIntermediateHit = false; }
+        }
+
+        // POS & linguistic heuristics
+        const nextSuf = sIdx < k ? sufs[sIdx].m : '';
+        if (nextSuf && _INFLECT_SUF[nextSuf]) score += 4;
+        if (_VERB_PRE[pm]) {
+          if (_posMatches(curPos, 'v')) score += 3;
+          else if (/^(?:re|mis|dis)$/.test(pm) && _posMatches(curPos, 'n') && !_posMatches(curPos, 'v')) score -= 3;
+        }
+        if (_NEG_ADJ_PRE[pm] && _posMatches(curPos, 'a')) score += 3;
+        if (_NEG_ADJ_PRE[pm] && nextSuf && /^(?:ity|ness)$/.test(nextSuf) && _posMatches(curPos, 'n') && !_posMatches(curPos, 'a')) {
+          score -= 2;
+        }
+
+        const wrapped = (ops.length > 0 || roots.length > 1) ? '[' + curExpr + ']' : curExpr;
+        curExpr = pm + '- + ' + wrapped;
+        curStem = picked.stem;
+        curPos = isLast ? getPos(target) : getPos(curStem);
+        isBareRoot = false;
+        if (picked.lex >= 1 && curStem && chain[chain.length - 1] !== curStem) chain.push(curStem);
+        ops.push({
+          kind: 'pre',
+          preIdx: preIdx,
+          m: pm,
+          outStem: curStem,
+          lexHit: picked.lex >= 1,
+          outermost: isLast
+        });
+      }
+
+      function applySuffix(idx) {
+        const sm = sufs[idx].m;
+        const isLast = (ops.length === totalOps - 1);
+        const picked = isLast && target
+          ? { stem: target, lex: lex(target) }
+          : _pickBestCand(_joinSufCands(curStem, sm, target), target, lex);
+
+        if (!isLast) {
+          if (picked.lex >= 2) score += 10 + picked.lex;
+          else if (picked.lex === 1) score += 4;
+          else { score -= 15; allIntermediateHit = false; }
+        }
+
+        const sp = spTbl[sm];
+        if (sp && curPos) {
+          if (sp[0] !== '*' && _posMatches(curPos, sp[0])) score += 3;
+          else if (sp[0] !== '*') score -= 4;
+        }
+
+        const wrapped = (ops.length > 0 || roots.length > 1) ? '[' + curExpr + ']' : curExpr;
+        curExpr = wrapped + ' + -' + sm;
+        curStem = picked.stem;
+        curPos = isLast ? getPos(target) : (getPos(curStem) || (sp && sp[1] !== '*' ? sp[1] : ''));
+        isBareRoot = false;
+        if (picked.lex >= 1 && curStem && chain[chain.length - 1] !== curStem) chain.push(curStem);
+        ops.push({
+          kind: 'suf',
+          sufIdx: idx,
+          m: sm,
+          outStem: curStem,
+          lexHit: picked.lex >= 1,
+          outermost: isLast
+        });
+      }
+
+      while (sIdx < k || pIdx < sched.length) {
+        if (pIdx < sched.length && sched[pIdx].at === sIdx) {
+          applyPrefix(sched[pIdx].preIdx);
+          pIdx++;
+        } else {
+          applySuffix(sIdx);
+          sIdx++;
+        }
+      }
+
+      if (target && chain[chain.length - 1] !== target) chain.push(target);
+      return {
+        ops: ops,
+        expr: curExpr,
+        chain: chain,
+        score: score,
+        allIntermediateHit: allIntermediateHit,
+        preAttachPos: sched.map(function (x) { return x.at; }).join(',')
+      };
+    }
+
+    const evaluated = schedules.map(evalSchedule);
+    evaluated.sort(function (a, b) {
+      return (b.allIntermediateHit - a.allIntermediateHit)
+        || (b.score - a.score)
+        || (a.preAttachPos < b.preAttachPos ? -1 : 1);
+    });
+
+    const best = evaluated[0];
+    if (!best) return null;
+    // Detect genuine dual-tree ambiguity (e.g. unlockable: un + [lock + able] vs [un + lock] + able)
+    let alt = null;
+    if (evaluated.length > 1 && best.allIntermediateHit) {
+      const cand = evaluated[1];
+      if (cand.allIntermediateHit && (best.score - cand.score) <= 4 && cand.expr !== best.expr) {
+        // Require the differing prefix isn't simply skipping inflectional suffix
+        const hasInflect = sufs.some(function (s) { return !!_INFLECT_SUF[s.m]; });
+        if (!hasInflect) alt = cand;
+      }
+    }
+
+    return {
+      ops: best.ops,
+      expr: best.expr,
+      chain: best.chain,
+      allIntermediateHit: best.allIntermediateHit,
+      altExpr: alt ? alt.expr : '',
+      altChain: alt ? alt.chain : null
+    };
+  }
+
   return {
     SVG: SVG,
     cleanGloss: cleanGloss,
@@ -366,6 +685,11 @@
     pickDailyRoot: pickDailyRoot,
     buildMorphemeHint: buildMorphemeHint,
     extractAtlasPos: extractAtlasPos,
-    indexAtlasWordsBatch: indexAtlasWordsBatch
+    indexAtlasWordsBatch: indexAtlasWordsBatch,
+    normalizeAtlasDef: normalizeAtlasDef,
+    buildAtlasCollocIndex: buildAtlasCollocIndex,
+    lookupAtlasPhrase: lookupAtlasPhrase,
+    isPureMorphSummary: isPureMorphSummary,
+    resolveDerivationOrder: resolveDerivationOrder
   };
 });

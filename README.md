@@ -40,10 +40,13 @@ python server.py
 
 **查词**
 
-- 词根词缀分解：词素 / 构词层 / 词源三列合一——三色标注词素，构词层给顺序和词性，词源列给「← 语言 原词」；有 `morph.json` 时优先采用开放词源/词法数据验证过的拆解（约 22.8 万词），缺词回落规则引擎
+- 词根词缀分解：词素 / 构词层 / 词源三列合一——三色标注词素，构词层给顺序和词性，词源列给「← 语言 原词」；有 `morph.json` 时优先采用开放词源/词法数据验证过的拆解（约 23 万词），带构词树（前缀/后缀的附着顺序），缺词回落规则引擎
 - 派生词族：数据层带 OEWN/UniMorph 派生关系，卡片底部可点击跳转（nationalize ↔ nationalization、footballer ↔ football）；词光区块里的「词族」来自 Word Atlas，是另一套数据
 - 词源(Etymonline)：保留整段词源叙述；逐词素的来源已经并入上面的三列表
 - 同源词 / 同根词 / 同缀词：点一下跳到同词素的其他词
+- 同义词辨析：卡片底部给同义词组的共性说明与逐词差异（来自 USE THE RIGHT WORD），一个词属于多组时全部列出；深度讲解也会优先引用这份辨析素材
+- 词频与语域徽章：卡片词头显示 BNC-COCA 千词族等级、COCA 语料库排名与主要语域（学术/口语/文学/新闻/期刊）
+- 常见误用与搭配：麦克米伦的 *Get it right* 误用提醒（正误对照）和高频搭配、柯林斯搭配模式、韦氏派生词形
 - 拼写纠错：查不到的词会提示相近候选（比如 recieve → receive）
 - 段落模式：贴一段话，点词看拆解，结果在右侧抽屉里展开
 - 短语卡：输入 `give up` 这类短语，给中文释义并反查库里含它的例句
@@ -120,6 +123,12 @@ Ollama 默认监听 `127.0.0.1:11434`。server.py 默认用上面这个模型，
 | `thes.json` | 约 7.3 万词 | 近义词 / 反义词 | ❌ |
 | `ex.json` | — | 朗文 / 柯林斯补充例句 | ❌ |
 | `us_ipa.json` | 约 12.6 万词 | 美音音标 | ❌ |
+| `forms.json` | — | 词形屈折变化与反查（过去式 / 分词 / 比较级 / 复数） | ❌ |
+| `collins.json` | — | 柯林斯星级词频 / 语法搭配模式 / 整句双解 | ❌ |
+| `coca.json` | 约 5.4 万词 | COCA 60000 词频排名、主要语域与占比、词性 | ❌ |
+| `utrw.json` | 896 组 / 5011 词 | USE THE RIGHT WORD 同义词组、共性说明与逐词差异 | ❌ |
+| `macmillan.json` | 540 词 | 麦克米伦 *Get it right* 误用提醒与高频搭配 | ❌ |
+| `mw.json` | 约 2.35 万词 | 韦氏高阶词性、派生词形与同义指向 | ❌ |
 | `ecdict.json` | 约 76 万词 | 全量英汉词典，兜底用 | ✅ 64MB |
 | `dict.db` | 约 98 万条 | 由 `build_dict_db.py` 把 ecdict / oxford / thes 转成的 SQLite，供 `/lookup` 按词秒查 | ❌ |
 | 内置规则引擎 | — | 词根词缀表（词根 3145 条 + 前缀 / 后缀 / 基本词表）和逐词切分表（5668 条），全在 `index.html` 里，最后兜底 | ✅ |
@@ -184,8 +193,8 @@ python -I wr_atlas_build.py <上游>/data/word-atlas.json atlas.json --index <�
 - `bnc.json` 来自 [The BNC-COCA Lists](https://github.com/wen-zhi/the-bnc-coca-lists) —— Paul Nation 编制的学术词频表（按词族分级），公开发布，可随仓库分发
 - `stress.json` 由 CMU 发音词典（CMUdict，BSD 许可）派生，标注主重音位置，可随仓库分发
 - `atlas.json` / `atlas_media/` 来自 [designfuchen/word-atlas](https://github.com/designfuchen/word-atlas)，内容以 **CC BY 4.0** 提供，署名 “Word Atlas contributors”；本项目做了字段裁剪、键名归一和合并，未逐条人工审校。插画与录音不随仓库分发，由 `wr_atlas_media.py` 按需下载
-- `morph.json` 由 `wr_build_morph.py` 从 [etymology-db](https://github.com/droher/etymology-db)（**CC BY-SA 3.0**，基于 Wiktionary）、[Open English WordNet 2025](https://en-word.net/)（**CC BY 4.0** + Princeton WordNet License）、[MorphoLex-en](https://github.com/hugomailhot/MorphoLex-en)（**CC BY-NC-SA 4.0**，非商业 + 相同方式共享）、[UniMorph English](https://github.com/unimorph/eng)（**CC BY-SA 3.0**）和 [kaikki.org](https://kaikki.org/dictionary/English/index.html) 英文 Wiktionary 提取（**CC BY-SA 3.0 + GFDL**，只取经 OEWN 词族/实词校验的严格子集）生成：先按真实词源关系取出词根/词缀/复合成分，再用英文拼写规则做表面重建校验（e-drop、y→i、-able/-ible + -ity 等），只有能拼回原词的才落库；随后递归展开已知派生词（nationalization → nation+al+ize+ation）。MorphoLex 补常见派生词，只用于本地非商业使用。约 22.8 万词；置信度按 enhanced 精修链 / BNC / atlas / OEWN 校准，低于 0.85 的冷僻条目在 App 里回落到规则引擎；常用词还附 OEWN/UniMorph 派生词族，只保留常用词集合内的直接派生（过滤冷僻/间接噪音），卡片里显示「派生词族」。本地生成、**不入库**（见 `.gitignore`），缺了整体回落到规则引擎
-- **标 ❌ 的几个文件没有放进仓库**：`oxford.json` / `etym.json` / `thes.json` / `ex.json` 都是从商业版权词典（牛津高阶、Etymonline、朗文、柯林斯）派生的，公开分发不合适；`us_ipa.json` 的数据源本身是公开仓库，只是配套脚本没打包。
+- `morph.json` 由 `wr_build_morph.py` 从 [etymology-db](https://github.com/droher/etymology-db)（**CC BY-SA 3.0**，基于 Wiktionary）、[Open English WordNet 2025](https://en-word.net/)（**CC BY 4.0** + Princeton WordNet License）、[MorphoLex-en](https://github.com/hugomailhot/MorphoLex-en)（**CC BY-NC-SA 4.0**，非商业 + 相同方式共享）、[UniMorph English](https://github.com/unimorph/eng)（**CC BY-SA 3.0**）和 [kaikki.org](https://kaikki.org/dictionary/English/index.html) 英文 Wiktionary 提取（**CC BY-SA 3.0 + GFDL**，只取经 OEWN 词族/实词校验的严格子集）生成：先按真实词源关系取出词根/词缀/复合成分，再用英文拼写规则做表面重建校验（e-drop、y→i、-able/-ible + -ity 等），只有能拼回原词的才落库；随后递归展开已知派生词（nationalization → nation+al+ize+ation）。MorphoLex 补常见派生词，只用于本地非商业使用。约 23 万词；置信度按 enhanced 精修链 / BNC / atlas / OEWN 校准，低于 0.85 的冷僻条目在 App 里回落到规则引擎；常用词还附 OEWN/UniMorph 派生词族，只保留常用词集合内的直接派生（过滤冷僻/间接噪音），卡片里显示「派生词族」。`--emit-tree` 会为词条附带构词树（第 6 个元素），卡片优先用它展示前缀/后缀附着顺序。本地生成、**不入库**（见 `.gitignore`），缺了整体回落到规则引擎
+- **标 ❌ 的几个文件没有放进仓库**：`oxford.json` / `etym.json` / `thes.json` / `ex.json` / `forms.json` / `collins.json` / `coca.json` / `utrw.json` / `macmillan.json` / `mw.json` 都是从商业版权词典（牛津高阶、Etymonline、朗文、柯林斯、COCA、Macmillan、Merriam-Webster、USE THE RIGHT WORD 等）派生的，公开分发不合适；`us_ipa.json` 的数据源本身是公开仓库，只是配套脚本没打包。这些本地文件分别由 `wr_extract_*.py` 从本地 MDX 提取，命令和字段说明见 `DATA.md` 与各脚本头部。`us_ipa.json` 缺失只保留英音。
 
 缺了它们**不影响启动和核心功能** —— 拆解（引擎 + 词根表）、释义与音标（靠 `enhanced` + `ecdict`）、同根词、拼写纠错、段落模式、发音都正常。前端对每个数据文件是单独容错的，缺了只是对应区块不显示：
 
@@ -196,31 +205,42 @@ python -I wr_atlas_build.py <上游>/data/word-atlas.json atlas.json --index <�
 | `thes.json` | 「近义词 / 反义词」 |
 | `ex.json` | 朗文 / 柯林斯补充例句 |
 | `us_ipa.json` | 美音音标（只保留英音） |
+| `forms.json` | 词形屈折变化表与反查 |
+| `collins.json` | 柯林斯星级、语法搭配模式、整句双解 |
+| `coca.json` | COCA 排名与语域徽章、词频排序校准、讲解素材里的 COCA 语域 |
+| `utrw.json` | 同义词辨析区块与深度讲解的易混辨析素材 |
+| `macmillan.json` | 常见误用提醒（Get it right）与高频搭配 |
+| `mw.json` | 韦氏词性、派生词形与同义指向（词性回落与派生候选） |
 | `bnc.json` | 词频目录、BNC 词频自测 |
 | `atlas.json` | 词光数据块（分级 / 搭配 / 词族 / 雅思例句）、词光分级目录 |
 | `atlas_media/` | 卡片里的插画不显示；英美音、例句朗读回退到 TTS |
-| `morph.json` | 数据优先的词根/词缀/复合拆解（约 22.8 万词）；缺了全部回落到规则引擎 |
+| `morph.json` | 数据优先的词根/词缀/复合拆解（约 23 万词）与构词树；缺了全部回落到规则引擎 |
 | `stress.json` | 重音位置提示 |
 
 想用上全部功能，可以自备这些数据，或者换成开放许可的数据源（[Wiktionary](https://kaikki.org/dictionary/English/)、WordNet 等）自己重建。
 
-**形态数据 `morph.json`（本地）**：不入库，缺失时自动回落到规则引擎。重建链路是 `wr_morph_prepare.py`（生成 target/OEWN 中间表）→ `wr_extract_kaikki.py`（流式提取 kaikki）→ `wr_build_morph.py`（合并五套开放数据、表面重建校验、置信度校准、词族过滤）；依赖见 `requirements-morph.txt`，完整命令见 `DATA.md`。
+**形态数据 `morph.json`（本地）**：不入库，缺失时自动回落到规则引擎。重建链路是 `wr_morph_prepare.py`（生成 target/OEWN 中间表）→ `wr_extract_kaikki.py`（流式提取 kaikki）→ `wr_build_morph.py`（合并五套开放数据、表面重建校验、置信度校准、词族过滤，`--emit-tree` 附带构词树）；依赖见 `requirements-morph.txt`，完整命令见 `DATA.md`。
 
 ## 开发 / 回归
 
-改拆解引擎或词素表后跑一遍回归（Windows 直接双击 `回归.bat`，等价于依次执行下面三条）：
+改拆解引擎或词素表后跑一遍回归（Windows 直接双击 `回归.bat`，等价于依次执行下面七条）：
 
 ```bash
-node test_decompose.js --guard         # 守护清单：813 个已验证词的拆解结果不许回退
+node test_decompose.js --guard         # 守护清单：1061 个已验证词的拆解结果不许回退
 node test_decompose.js --audit --brief # 词源审计：以 enhanced 自带词源为基准，分层看总量
 node test_health.js                    # 一体化体检：表完整性、原型链、渲染冒烟、覆盖率、性能
+node test_authority.js                 # 权威优先级：WORD_SPLIT 与 morph 数据层不被改写
+node test_lookup.js                    # 查词辅助：拼写纠错、BNC 排序、词形还原边界
+node tests/enhancements.test.js        # 词根增强纯逻辑单元测试
+python -m unittest discover -s tests -p "test_*.py"   # morph 构建脚本单元测试
 ```
 
-三条的职责：`--guard` 防回归（任何一批改动不许把已验证的词改坏）、`--audit` 看进度、
-`test_health.js` 防脏数据（重复 key、原型链 `constructor` 陷阱、行尾混用、渲染冒烟）。
-任何一批改动三查不过就回滚，这是既有惯例。
+前五条的职责：`--guard` 防回归（任何一批改动不许把已验证的词改坏）、`--audit` 看进度、
+`test_health.js` 防脏数据（重复 key、原型链 `constructor` 陷阱、行尾混用、渲染冒烟）、
+`test_authority.js` / `test_lookup.js` 防止数据层被评分/词性改写和查词辅助回归。
+任何一批改动回归不过就回滚，这是既有惯例。
 
-CI 模板在 `ci/check.yml`（许可审计 → 守护 → 体检 → 审计）。GitHub 只允许带 `workflow` 权限的 token 推送 `.github/workflows/`，当前 token 没这个权限；需要时把它复制成 `.github/workflows/check.yml` 再推。
+CI 模板在 `ci/check.yml`（许可审计 → 守护 → 体检 → 审计 → 权威优先级 → 查词辅助 → 两个单元测试）。GitHub 只允许带 `workflow` 权限的 token 推送 `.github/workflows/`，当前 token 没这个权限；需要时把它复制成 `.github/workflows/check.yml` 再推。
 
 **行尾**：`index.html` 必须全 CRLF —— 补丁脚本按 CRLF 切片，`test_health.js` 也会把孤立 LF
 当致命错误。仓库内归一化成 LF 存、检出一律还原成 CRLF（见 `.gitattributes`），
@@ -235,16 +255,23 @@ CI 模板在 `ci/check.yml`（许可审计 → 守护 → 体检 → 审计）�
 | `test_ui.js` | 真机 UI 验证（需主服务在跑 + Chrome） |
 | `test_lazy.js` | 按需词典 / 自动纠错 / 直接输入 的端到端验证（需主服务在跑 + Chrome） |
 | `test_atlas.js` | 词光词库结构、媒体覆盖、与 enhanced 重合度体检 |
-| `wr_enhancements.js` | 浏览器 / Node 共用的纯逻辑：线性 SVG 图标、构成逻辑清洗、学习统计、每日词根、词素提示、词光倒排索引 |
-| `tests/enhancements.test.js` | `wr_enhancements.js` 的单元测试（`node --test tests/`） |
+| `test_authority.js` | 权威优先级：WORD_SPLIT 与 morph 数据层的读法不得被评分/词性接管改写 |
+| `test_lookup.js` | 拼写纠错召回、BNC 排序、词形还原 `lemmaOf` 边界 |
+| `wr_enhancements.js` | 浏览器 / Node 共用的纯逻辑：线性 SVG 图标、构成逻辑清洗、学习统计、每日词根、词素提示、词光倒排索引、构词树排序 |
+| `tests/enhancements.test.js` | `wr_enhancements.js` 的单元测试（`node tests/enhancements.test.js`） |
+| `tests/test_wr_build_morph.py` | `wr_build_morph.py` 的单元测试（前缀同化、拉丁词干交替、构词树） |
 | `wr_atlas_build.py` | 从上游 `word-atlas.json` 生成 `atlas.json`（含媒体位标记） |
 | `wr_atlas_media.py` | 下载插画 / 英美音 / 例句朗读到 `atlas_media/`，支持断点续跑 |
 | `wr_morph_prepare.py` | 从 enhanced/BNC/atlas + OEWN 原始目录生成 target / OEWN 中间表 |
 | `wr_extract_kaikki.py` | 流式扫描 kaikki 英文 JSONL，按目标词提取拆解候选/词族（本地大文件） |
+| `wr_extract_coca.py` | 从本地 COCA 60000 MDX 提取词频排名/语域/词性到 `coca.json` |
+| `wr_extract_utrw.py` | 从本地 USE THE RIGHT WORD MDX 提取同义辨析组到 `utrw.json` |
+| `wr_extract_macmillan.py` | 从本地 Macmillan 2e MDX 提取误用提醒与搭配到 `macmillan.json` |
+| `wr_extract_mw.py` | 从本地韦氏高阶 MDX 提取词性/派生词形/同义指向到 `mw.json` |
 | `wr_build_morph.py` | 合并 etymology-db/OEWN/MorphoLex/UniMorph/kaikki，生成 `morph.json`（本地不入库） |
 | `wr_license_audit.js` | 提交前扫描 `git ls-files`，防止版权/本地数据入库（CI 也跑） |
 | `tune_scoring.js` | 拆解评分调参实验（结论：调参解不了误拆，靠拦截表） |
-| `guard_words.json` | 守护清单数据（转正 727 / partial 16 / 防误伤 50 / 基本词 15） |
+| `guard_words.json` | 守护清单数据（1061 词） |
 | `docs/audit_report.md` | `--audit` 的输出存档 |
 | `wr_gap_batch.js` | 缺口词注入批次：自动挑「拆不出」的词、加整词词根、自带自测（由无到有>0、丢失=0 才写盘） |
 | `wr_split_table.js` | 从 enhanced 词源链生成逐词切分表 `WORD_SPLIT` |
