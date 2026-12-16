@@ -21830,6 +21830,9 @@ function layerSteps(bd, w, chainMap) {
   } else {
     for (const s of sufSteps) steps.push(s);
     if (preStep) steps.push(preStep);
+    if (storedTree && (bd.prefix || sufSteps.length)) {
+      steps._deriv = { tree: storedTree, expr: storedTree, chain: [], altExpr: '' };
+    }
   }
   return steps;
 }
