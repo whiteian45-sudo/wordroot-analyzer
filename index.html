@@ -22134,17 +22134,32 @@ function morphBlockHTML(w, bd) {
   return h;
 }
 
+/* enhanced 空 breakdown 词里，morph 数据层（≥0.85）命中后逐词人工筛过的白名单（2026-12-16）。
+   只放词源/切分站得住的条目；未列入的一律回落到规则引擎，避免 cursive→curse+ive、
+   esthetic→es+thet+ic、fortnight→fort+night、redoubtable→redoubt+able 这类错拆上卡片。 */
+const ENHANCED_MORPH_OK = new Set(('adverb,affiliation,affliction,afresh,aggrieved,agnostic,aground,airlift,alphabetical,ambulatory,arboretum,armory,aseptic,augury,auspicious,autocrat,backhand,beautify,betoken,bisect,blackball,cleaver,cohabit,conversant,countermand,crematorium,dauntless,debase,decelerate,deckhand,defame,defoliant,defoliate,delimit,distillation,distracted,dolorous,drawbridge,dumpy,earthenware,eclecticism,edgy,enmesh,ensnare,entrap,escapism,eugenic,existentialist,expiation,explicate,favourite,fishmonger,flywheel,forecourt,frivolity,frogman,frumpy,gemstone,grandstand,hardtop,haystack,headrest,herbivorous,herewith,hexagon,holograph,hotelier,hotplate,humpback,hydroxide,hyphenate,impious,impure,inanity,indenture,inglorious,inoffensive,instate,interment,interrogative,invulnerable,iodide,ironclad,landmass,liberality,lucky,madcap,marred,meteorology,mighty,minibus,misappropriate,modish,monotony,neurosis,nonporous,omnipotent,omnivorous,oration,outwit,phonetic,pitiless,pontificate,psychoanalyst,quintet,racketeer,reaper,recant,refine,refraction,restful,restiveness,retell,reverent,scanty,seaport,showpiece,sickbay,slangy,sledding,speciality,stratify,stuffy,suburbanite,temperance,theocracy,thereto,throughput,typist,unaided,uncharitable,unscented,valorous,vestment,vocalization,waylay,weathering,willing,windbag,woodcut,zealotry').split(','));
+/* 这些词连规则引擎也会误拆（cursive→curse+ive、illusive→illus+ive、pathologic→patholog+ic），
+   又没有可靠候选，干脆不显示分解块（宁缺勿错）。 */
+const ENHANCED_MORPH_BLOCK = new Set(('cursive,illusive,pathologic').split(','));
+
 /* enhanced 词自带 breakdown 为空的兜底（theocracy 等）：跑引擎拆解，质量达标才渲染。
    门槛从严，只放可靠拆解，避免把基本词（air/bread）或错拆（beautify→be+aut+ify、
    rescission→re+sci+s+sion）显示出来。不达标返回空串，保持原样。 */
 function enhancedMorphFallback(w) {
-  const bd = decompose(w, 0) || partialDecompose(w);
+  const wl = String(w || '').toLowerCase();
+  if (ENHANCED_MORPH_BLOCK.has(wl)) return '';
+  let bd = decompose(w, 0);
+  if (bd && bd.dataSource && !ENHANCED_MORPH_OK.has(wl)) {
+    bd = wordSplitToBd(w) || layeredParse(w, 0, false) || partialDecompose(w);
+  } else if (!bd) {
+    bd = partialDecompose(w);
+  }
   if (!bd || !(bd.roots || []).length) return '';
   if (bd.unknown) return '';                                     // 1. 必须全识别
   const nPre = bd.prefix ? 1 : 0;
   const chunks = nPre + (bd.roots || []).length + (bd.suffixes || []).length;
   if (chunks < 2) return '';                                     // 2. 至少2个词素
-  if (bd.dataSource) return morphBlockHTML(w, bd);               // 数据层（≥0.85 高置信）直接放行，不拦截合法派生基本词
+  if (bd.dataSource) return morphBlockHTML(w, bd);               // 数据层（≥0.85 高置信）经白名单放行
   if (bd.roots.some(r => r.isBase)) return '';                   // 3. 规则引擎兜底：词根不能是基本词
   if (bd.roots.some(r => r.m.length < 3)) return '';             // 4. 词根至少3字符
   if (w.length < 6) return '';                                   // 5. 短词不自动拆
